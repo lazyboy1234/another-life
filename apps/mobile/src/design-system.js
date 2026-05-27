@@ -1,71 +1,82 @@
 /**
- * DESIGN SYSTEM — Another Life (BitLife-style, kid-friendly)
+ * DESIGN SYSTEM — Another Life (Painterly Storybook)
  *
- * Visual DNA: White background, colorful accents, big touch targets,
- * simple text-based events, playful but readable. NOT dark/techy/premium.
- * Think: Duolingo meets BitLife meets a children's book.
+ * Visual DNA: Parchment paper textures, serif typography, gold ornamental
+ * accents, burgundy primary actions, oil-portrait character art, ornate
+ * frames and dividers. Think: illuminated manuscript meets life simulator.
  *
- * Reference: BitLife iOS app (Candywriter)
- * Target: Kids 10-16, casual mobile gamers
+ * Reference: Claude Design prototype (storybook-styled, not flat BitLife)
  */
 
 // ─── Colors ──────────────────────────────────────────────────────────────────
 
 export const COLORS = {
-  // Backgrounds
-  bg: '#FFFFFF',
-  bgSecondary: '#F8FAFC',    // very light gray for cards
-  bgDark: '#1E293B',         // only for modals/overlays
+  // Paper backgrounds
+  paper: '#F2E9D8',
+  paperWarm: '#E8DCC4',
+  paperDeep: '#D9C9A8',
 
-  // Primary action (Age Up button)
-  green: '#22C55E',
-  greenDark: '#16A34A',
+  // Ink / text
+  ink: '#1F1A14',
+  inkSoft: '#4A3F30',
+  inkMuted: '#8A7A60',
 
-  // Tab bar / category colors (solid, saturated, kid-friendly)
-  career: '#3B82F6',         // blue
-  relationships: '#EC4899',  // pink
-  crime: '#EF4444',          // red
-  activities: '#F59E0B',     // amber/gold
-  wealth: '#10B981',         // emerald
-  politics: '#6366F1',       // indigo
-  fame: '#F97316',           // orange
-  royalty: '#A855F7',        // purple
-  sports: '#14B8A6',         // teal
-  education: '#8B5CF6',      // violet
-  mafia: '#64748B',          // slate
+  // Primary accent
+  burgundy: '#6E1F2A',
+  burgundyDeep: '#4A1218',
+
+  // Gold ornamental
+  gold: '#B5894A',
+  goldLight: '#D4B070',
+  goldDeep: '#8A6328',
+
+  // Secondary accents
+  sage: '#5C7A55',
+  terracotta: '#B7572F',
+  plum: '#5B3F5C',
+  cobalt: '#2E4870',
 
   // Stats
-  health: '#22C55E',         // green
-  happiness: '#06B6D4',      // cyan
-  smarts: '#F59E0B',         // amber
-  looks: '#A855F7',          // purple
+  health: '#7A9F6E',
+  happiness: '#B7572F',
+  smarts: '#7A6CA4',
+  looks: '#D4A862',
 
-  // Text
-  textPrimary: '#0F172A',    // near-black
-  textSecondary: '#64748B',  // gray
-  textMuted: '#94A3B8',      // light gray
+  // Outer frame / device bg
+  frameBg: '#1a1612',
+  frameBgGrad: '#0f0c08',
 
   // Borders
-  border: '#E2E8F0',
-  borderLight: '#F1F5F9',
+  border: 'rgba(138,99,40,0.3)',
+  borderStrong: 'rgba(138,99,40,0.5)',
+  borderGold: 'rgba(212,168,98,0.6)',
+
+  // Overlays
+  overlay: 'rgba(15,10,5,0.55)',
+
+  // Error / negative
+  error: '#8C2F39',
 };
 
 // ─── Typography ──────────────────────────────────────────────────────────────
 
 export const TYPE = {
-  // System font stack — no custom fonts needed
-  family: undefined, // uses RN default (San Francisco on iOS, Roboto on Android)
+  serif: 'CormorantGaramond_400Regular',
+  serifItalic: 'CormorantGaramond_400Regular_Italic',
+  serifBold: 'CormorantGaramond_700Bold',
+  display: 'DMSerifDisplay_400Regular',
+  sans: undefined, // system default (Manrope-like)
 
   // Scale
-  hero: 32,          // age number, big stats
-  title: 22,         // screen titles
-  subtitle: 16,      // section headers
-  body: 15,          // event text, descriptions
-  caption: 12,       // labels, timestamps
-  tiny: 10,          // badges
+  hero: 52,
+  title: 24,
+  subtitle: 18,
+  body: 16,
+  caption: 13,
+  tiny: 10,
 
-  // Weights
-  bold: '800',
+  // Weights (for system font fallback)
+  bold: '700',
   semibold: '600',
   regular: '400',
 };
@@ -73,56 +84,31 @@ export const TYPE = {
 // ─── Layout ──────────────────────────────────────────────────────────────────
 
 export const LAYOUT = {
-  // Spacing
   screenPadding: 20,
   cardPadding: 16,
-  sectionGap: 20,
-  itemGap: 12,
+  sectionGap: 16,
+  itemGap: 10,
 
-  // Radii
-  cardRadius: 16,
-  buttonRadius: 50,  // fully rounded pill buttons
-  chipRadius: 20,
-  barRadius: 8,
+  // Radii (subtle, not pill-shaped)
+  cardRadius: 6,
+  buttonRadius: 4,
+  chipRadius: 3,
+  barRadius: 999,
 
   // Sizes
-  ageButtonSize: 72,
-  tabBarHeight: 64,
+  portraitSize: 168,
+  portraitFrameSize: 180,
   statBarHeight: 10,
-  avatarSize: 80,
-  touchTarget: 48,   // minimum tap target for kids
+  touchTarget: 48,
 };
 
-// ─── Component Patterns ──────────────────────────────────────────────────────
+// ─── Category Meta (storybook labels) ────────────────────────────────────────
 
-/**
- * MAIN LIFE SCREEN LAYOUT (top to bottom):
- * 1. Avatar (emoji or simple illustration) + Name + Age badge
- * 2. 4 stat bars (horizontal, colored, with labels)
- * 3. Event feed (scrolling text list — most recent at top)
- * 4. Big green circular AGE UP button (fixed at bottom-center, above tab bar)
- * 5. Bottom tab bar (5 colored icons, no labels)
- *
- * EVENT ITEM:
- * - Simple row: age badge (small circle) + text
- * - White bg, subtle bottom border
- * - Choices: 2-3 pill buttons below event text
- *
- * STAT BAR:
- * - Full-width, 10px tall, rounded
- * - Colored fill on light gray track
- * - Label left, value right
- *
- * BOTTOM TAB BAR:
- * - 5 tabs: Career, People, Crime, Activities, Wealth
- * - Each is a colored circle with white Lucide icon inside
- * - Active tab slightly larger + shadow
- * - Fixed at bottom, white bg, subtle top border
- *
- * SUB-SCREENS (Career, Crime, etc):
- * - White bg
- * - Colored header bar (category color, 60px, white text)
- * - Content is simple list items (not cards)
- * - Actions are pill buttons (category color bg, white text)
- * - Back arrow top-left
- */
+export const CATEGORY_META = {
+  occupation: { label: 'Occupation', subtitle: 'Work, study, advance', color: COLORS.cobalt },
+  relations: { label: 'Relationships', subtitle: 'Family, friends, love', color: COLORS.terracotta },
+  mind: { label: 'Mind & Body', subtitle: 'Health and the inner life', color: COLORS.sage },
+  pastimes: { label: 'Pastimes', subtitle: 'What you do for yourself', color: COLORS.goldDeep },
+  assets: { label: 'Assets', subtitle: 'Money, property, lottery', color: COLORS.gold },
+  crime: { label: 'Mischief', subtitle: 'Risks. Some greater than others.', color: COLORS.burgundy },
+};

@@ -47,9 +47,9 @@ export default function EducationScreen() {
   const isEnrolled = !!currentSchool;
 
   return (
-    <View style={{ flex: 1, backgroundColor: "#FFFFFF", paddingTop: insets.top }}>
+    <View style={{ flex: 1, backgroundColor: '#F2E9D8', paddingTop: insets.top }}>
       {/* Header */}
-      <View style={{ backgroundColor: VIOLET, paddingHorizontal: 16, paddingVertical: 14, flexDirection: "row", alignItems: "center", gap: 12 }}>
+      <View style={{ backgroundColor: '#F2E9D8', paddingHorizontal: 16, paddingVertical: 14, flexDirection: "row", alignItems: "center", gap: 12 }}>
         <Pressable onPress={() => router.back()} hitSlop={8}>
           <ArrowLeft size={22} color="#FFFFFF" strokeWidth={2} />
         </Pressable>
@@ -83,7 +83,7 @@ export default function EducationScreen() {
                 <>
                   <Pressable
                     onPress={() => showResult(eduStudyHarder?.())}
-                    style={{ backgroundColor: VIOLET, borderRadius: 10, paddingVertical: 12, alignItems: "center" }}
+                    style={{ backgroundColor: '#F2E9D8', borderRadius: 10, paddingVertical: 12, alignItems: "center" }}
                   >
                     <Text style={{ color: "#FFFFFF", fontWeight: "700", fontSize: 14 }}>Study Harder</Text>
                   </Pressable>

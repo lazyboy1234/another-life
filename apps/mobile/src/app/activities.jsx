@@ -1,46 +1,49 @@
-import { useState } from "react";
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useRouter } from "expo-router";
-import { ArrowLeft, Dices } from "lucide-react-native";
-import { useGameStore } from "../store/gameStore";
+import { useState } from 'react';
+import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
+import { useGameStore } from '../store/gameStore';
+import { COLORS } from '../design-system';
+import { OrnamentDivider, TinyCaps, GoldRule } from '../components/Illustrations';
 import {
   MIND_BODY_ACTIVITIES,
   NIGHTLIFE,
   VACATIONS,
   PLASTIC_SURGERY,
   HOBBIES,
-} from "../systems/activities";
-
-const AMBER = "#F59E0B";
+} from '../systems/activities';
 
 const SUBSTANCES_LIST = [
-  { type: "cigarettes", label: "Cigarettes", minAge: 14, cost: 10 },
-  { type: "alcohol", label: "Alcohol", minAge: 18, cost: 40 },
-  { type: "marijuana", label: "Marijuana", minAge: 18, cost: 30 },
-  { type: "hard_drugs", label: "Hard Drugs", minAge: 18, cost: 300 },
+  { type: 'cigarettes', label: 'Cigarettes', minAge: 14, cost: 10 },
+  { type: 'alcohol', label: 'Alcohol', minAge: 18, cost: 40 },
+  { type: 'marijuana', label: 'Marijuana', minAge: 18, cost: 30 },
+  { type: 'hard_drugs', label: 'Hard Drugs', minAge: 18, cost: 300 },
 ];
 
 function Section({ title, children }) {
   return (
-    <View style={s.section}>
-      <Text style={s.sectionTitle}>{title}</Text>
-      <View style={s.sectionBody}>{children}</View>
+    <View style={st.section}>
+      <GoldRule label={title} />
+      <View style={{ marginTop: 10 }}>{children}</View>
     </View>
   );
 }
 
 function Row({ label, right, onPress, disabled }) {
   return (
-    <Pressable style={s.row} onPress={disabled ? undefined : onPress} disabled={disabled}>
-      <Text style={[s.rowLabel, disabled && s.rowDisabled]}>{label}</Text>
-      <Text style={[s.rowRight, disabled && s.rowDisabled]}>{right}</Text>
+    <Pressable
+      style={({ pressed }) => [st.row, pressed && !disabled && { backgroundColor: 'rgba(255,250,240,0.95)' }]}
+      onPress={disabled ? undefined : onPress}
+      disabled={disabled}
+    >
+      <Text style={[st.rowLabel, disabled && st.rowDisabled]}>{label}</Text>
+      <Text style={[st.rowRight, disabled && st.rowDisabled]}>{right}</Text>
     </Pressable>
   );
 }
 
 function AgeGate({ age: minAge }) {
-  return <Text style={s.ageGate}>Unlocks at age {minAge}</Text>;
+  return <Text style={st.ageGate}>Unlocks at age {minAge}</Text>;
 }
 
 export default function ActivitiesScreen() {
@@ -49,9 +52,8 @@ export default function ActivitiesScreen() {
   const [vacDays, setVacDays] = useState(7);
 
   const age = useGameStore((s) => s.age);
-  const money = useGameStore((s) => s.money);
-  const drivingLicense = useGameStore((s) => s.drivingLicense);
   const hobbies = useGameStore((s) => s.hobbies);
+  const drivingLicense = useGameStore((s) => s.drivingLicense);
   const doMindBodyActivity = useGameStore((s) => s.doMindBodyActivity);
   const doNightlife = useGameStore((s) => s.doNightlife);
   const takeVacation = useGameStore((s) => s.takeVacation);
@@ -63,86 +65,65 @@ export default function ActivitiesScreen() {
 
   const show = (r) => {
     if (!r) return;
-    Alert.alert(r.title || (r.ok ? "Success" : "Failed"), r.outcome || "");
-    if (r.died) router.replace("/death");
+    Alert.alert(r.title || (r.ok ? 'Success' : 'Failed'), r.outcome || '');
+    if (r.died) router.replace('/death');
   };
 
   return (
-    <View style={[s.container, { paddingTop: insets.top }]}>
+    <View style={[st.container, { paddingTop: insets.top }]}>
       {/* Header */}
-      <View style={s.header}>
+      <View style={st.header}>
         <Pressable onPress={() => router.back()} hitSlop={12}>
-          <ArrowLeft size={22} color="#FFF" />
+          <Text style={st.backBtn}>‹ Back</Text>
         </Pressable>
-        <Text style={s.headerTitle}>Activities</Text>
-        <Dices size={22} color="#FFF" />
+        <View style={{ alignItems: 'center' }}>
+          <TinyCaps>Index of</TinyCaps>
+          <Text style={st.headerTitle}>Pursuits</Text>
+        </View>
+        <View style={{ width: 50 }} />
       </View>
+      <View style={{ paddingHorizontal: 18 }}><OrnamentDivider width={300} /></View>
 
-      <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}>
-        {/* Mind & Body */}
+      <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 32, paddingHorizontal: 18 }}>
         <Section title="Mind & Body">
           {MIND_BODY_ACTIVITIES.map((a) =>
             age < a.minAge ? (
               <AgeGate key={a.id} age={a.minAge} />
             ) : (
-              <Row
-                key={a.id}
-                label={`${a.emoji} ${a.label}`}
-                right={a.cost > 0 ? `$${a.cost}` : "Free"}
-                onPress={() => show(doMindBodyActivity(a.id))}
-              />
+              <Row key={a.id} label={`${a.emoji} ${a.label}`} right={a.cost > 0 ? `§${a.cost}` : 'Free'} onPress={() => show(doMindBodyActivity(a.id))} />
             )
           )}
         </Section>
 
-        {/* Nightlife */}
         <Section title="Nightlife">
           {NIGHTLIFE.map((a) =>
             age < a.minAge ? (
               <AgeGate key={a.id} age={a.minAge} />
             ) : (
-              <Row
-                key={a.id}
-                label={`${a.emoji} ${a.label}`}
-                right={`$${a.cost}`}
-                onPress={() => show(doNightlife(a.id))}
-              />
+              <Row key={a.id} label={`${a.emoji} ${a.label}`} right={`§${a.cost}`} onPress={() => show(doNightlife(a.id))} />
             )
           )}
         </Section>
 
-        {/* Vacations */}
         <Section title="Vacations">
           {age < 18 ? (
             <AgeGate age={18} />
           ) : (
             <>
-              <View style={s.dayPicker}>
+              <View style={st.dayPicker}>
                 {[3, 7, 14].map((d) => (
-                  <Pressable
-                    key={d}
-                    onPress={() => setVacDays(d)}
-                    style={[s.dayBtn, vacDays === d && s.dayBtnActive]}
-                  >
-                    <Text style={[s.dayBtnText, vacDays === d && s.dayBtnTextActive]}>
-                      {d} days
-                    </Text>
+                  <Pressable key={d} onPress={() => setVacDays(d)} style={[st.dayBtn, vacDays === d && st.dayBtnActive]}>
+                    <Text style={[st.dayBtnText, vacDays === d && st.dayBtnTextActive]}>{d} days</Text>
                   </Pressable>
                 ))}
               </View>
               {VACATIONS.map((v) => (
-                <Row
-                  key={v.city}
-                  label={`${v.emoji} ${v.city}`}
-                  right={`$${(v.costPerDay * vacDays).toLocaleString()}`}
-                  onPress={() => show(takeVacation(v.city, vacDays))}
-                />
+                <Row key={v.city} label={`${v.emoji} ${v.city}`} right={`§${(v.costPerDay * vacDays).toLocaleString()}`} onPress={() => show(takeVacation(v.city, vacDays))} />
               ))}
             </>
           )}
         </Section>
 
-        {/* Plastic Surgery */}
         <Section title="Plastic Surgery">
           {age < 18 ? (
             <AgeGate age={18} />
@@ -151,23 +132,18 @@ export default function ActivitiesScreen() {
               <Row
                 key={p.id}
                 label={`💉 ${p.label}`}
-                right={`$${p.cost.toLocaleString()} · ${(p.botchRate * 100).toFixed(0)}% risk`}
+                right={`§${p.cost.toLocaleString()} · ${(p.botchRate * 100).toFixed(0)}% risk`}
                 onPress={() =>
-                  Alert.alert(
-                    p.label,
-                    `Cost: $${p.cost.toLocaleString()}\nBotch: ${(p.botchRate * 100).toFixed(0)}%\nDeath: ${(p.deathRate * 100).toFixed(1)}%`,
-                    [
-                      { text: "Cancel" },
-                      { text: "Proceed", onPress: () => show(getPlasticSurgery(p.id)) },
-                    ]
-                  )
+                  Alert.alert(p.label, `Cost: §${p.cost.toLocaleString()}\nRisk: ${(p.botchRate * 100).toFixed(0)}%`, [
+                    { text: 'Cancel' },
+                    { text: 'Proceed', onPress: () => show(getPlasticSurgery(p.id)) },
+                  ])
                 }
               />
             ))
           )}
         </Section>
 
-        {/* Hobbies */}
         <Section title="Hobbies">
           {HOBBIES.map((h) => {
             const active = hobbies.some((ho) => ho.id === h.id);
@@ -175,7 +151,7 @@ export default function ActivitiesScreen() {
               <Row
                 key={h.id}
                 label={`${h.emoji} ${h.label}`}
-                right={active ? "Active ✓" : `+${h.statKey} · ${h.cost > 0 ? `$${h.cost}` : "Free"}`}
+                right={active ? 'Active ✓' : `${h.cost > 0 ? `§${h.cost}` : 'Free'}`}
                 onPress={() => show(pickHobby(h.id))}
                 disabled={active}
               />
@@ -183,50 +159,33 @@ export default function ActivitiesScreen() {
           })}
         </Section>
 
-        {/* Substances */}
         <Section title="Substances">
           {SUBSTANCES_LIST.map((sub) =>
             age < sub.minAge ? (
               <AgeGate key={sub.type} age={sub.minAge} />
             ) : (
-              <Row
-                key={sub.type}
-                label={sub.label}
-                right={`$${sub.cost}`}
-                onPress={() => show(takeSubstance(sub.type))}
-              />
+              <Row key={sub.type} label={sub.label} right={`§${sub.cost}`} onPress={() => show(takeSubstance(sub.type))} />
             )
           )}
         </Section>
 
-        {/* Lottery */}
         <Section title="Lottery">
           {age < 18 ? (
             <AgeGate age={18} />
           ) : (
             [1, 5, 10].map((n) => (
-              <Row
-                key={n}
-                label={`🎟️ ${n} Ticket${n > 1 ? "s" : ""}`}
-                right={`$${n * 5}`}
-                onPress={() => show(buyLotteryTicket(n))}
-              />
+              <Row key={n} label={`🎟️ ${n} Ticket${n > 1 ? 's' : ''}`} right={`§${n * 5}`} onPress={() => show(buyLotteryTicket(n))} />
             ))
           )}
         </Section>
 
-        {/* License */}
         <Section title="Driver's License">
           {drivingLicense ? (
-            <Text style={s.licensed}>🚗 You have your license ✓</Text>
+            <Text style={st.licensed}>🚗 You have your license ✓</Text>
           ) : age < 16 ? (
             <AgeGate age={16} />
           ) : (
-            <Row
-              label="🚗 Take Driving Test"
-              right="$75"
-              onPress={() => show(getDriversLicense())}
-            />
+            <Row label="🚗 Take Driving Test" right="§75" onPress={() => show(getDriversLicense())} />
           )}
         </Section>
       </ScrollView>
@@ -234,49 +193,58 @@ export default function ActivitiesScreen() {
   );
 }
 
-const s = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#FFFFFF" },
+const st = StyleSheet.create({
+  container: { flex: 1, backgroundColor: COLORS.paper },
   header: {
-    backgroundColor: AMBER,
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-    gap: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    paddingVertical: 12,
   },
-  headerTitle: { flex: 1, color: "#FFF", fontSize: 20, fontWeight: "800" },
-  section: { paddingHorizontal: 20, marginTop: 20 },
-  sectionTitle: {
-    fontSize: 14,
-    fontWeight: "700",
-    color: "#64748B",
-    textTransform: "uppercase",
+  backBtn: {
+    fontSize: 15,
+    fontWeight: '600',
+    color: COLORS.inkSoft,
+    textTransform: 'uppercase',
     letterSpacing: 0.5,
-    marginBottom: 8,
   },
-  sectionBody: { borderTopWidth: 1, borderTopColor: "#E2E8F0" },
+  headerTitle: {
+    fontSize: 20,
+    fontWeight: '400',
+    color: COLORS.ink,
+  },
+  section: { marginTop: 20 },
   row: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    paddingVertical: 14,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 12,
+    paddingHorizontal: 10,
     borderBottomWidth: 1,
-    borderBottomColor: "#F1F5F9",
+    borderBottomColor: 'rgba(138,99,40,0.15)',
     minHeight: 48,
+    backgroundColor: 'rgba(255,250,240,0.5)',
+    borderRadius: 3,
+    marginBottom: 4,
+    borderWidth: 1,
+    borderColor: COLORS.border,
   },
-  rowLabel: { fontSize: 15, color: "#0F172A", fontWeight: "500" },
-  rowRight: { fontSize: 13, color: "#64748B", fontWeight: "600" },
-  rowDisabled: { color: "#94A3B8" },
-  ageGate: { color: "#94A3B8", fontSize: 13, paddingVertical: 10, fontStyle: "italic" },
-  dayPicker: { flexDirection: "row", gap: 8, paddingVertical: 10 },
+  rowLabel: { fontSize: 15, color: COLORS.ink, flex: 1 },
+  rowRight: { fontSize: 13, color: COLORS.goldDeep, fontWeight: '600' },
+  rowDisabled: { color: COLORS.inkMuted },
+  ageGate: { color: COLORS.inkMuted, fontSize: 13, paddingVertical: 10, fontStyle: 'italic' },
+  dayPicker: { flexDirection: 'row', gap: 8, paddingVertical: 10 },
   dayBtn: {
     paddingHorizontal: 14,
     paddingVertical: 6,
-    borderRadius: 16,
-    backgroundColor: "#F1F5F9",
+    borderRadius: 3,
+    backgroundColor: 'rgba(255,250,240,0.5)',
+    borderWidth: 1,
+    borderColor: COLORS.border,
   },
-  dayBtnActive: { backgroundColor: AMBER },
-  dayBtnText: { fontSize: 13, fontWeight: "600", color: "#64748B" },
-  dayBtnTextActive: { color: "#FFF" },
-  licensed: { fontSize: 15, color: "#22C55E", fontWeight: "700", paddingVertical: 12 },
+  dayBtnActive: { backgroundColor: COLORS.burgundy, borderColor: COLORS.burgundy },
+  dayBtnText: { fontSize: 13, fontWeight: '600', color: COLORS.inkSoft },
+  dayBtnTextActive: { color: '#f4e6c0' },
+  licensed: { fontSize: 15, color: COLORS.sage, fontWeight: '600', paddingVertical: 12 },
 });

@@ -29,7 +29,7 @@ function Pill({ label, onPress, color = EMERALD }) {
         backgroundColor: color,
         paddingHorizontal: 16,
         paddingVertical: 10,
-        borderRadius: 50,
+        borderRadius: 4,
         minHeight: 40,
         justifyContent: "center",
         alignItems: "center",
@@ -48,7 +48,7 @@ function SellPill({ onPress }) {
         backgroundColor: "#F3F4F6",
         paddingHorizontal: 12,
         paddingVertical: 6,
-        borderRadius: 50,
+        borderRadius: 4,
       }}
     >
       <Text style={{ color: "#EF4444", fontSize: 12, fontWeight: "600" }}>Sell</Text>
@@ -121,9 +121,9 @@ export default function AssetsScreen() {
   };
 
   return (
-    <View style={{ flex: 1, backgroundColor: "#FFFFFF", paddingTop: insets.top }}>
+    <View style={{ flex: 1, backgroundColor: '#F2E9D8', paddingTop: insets.top }}>
       {/* Header */}
-      <View style={{ backgroundColor: EMERALD, flexDirection: "row", alignItems: "center", paddingHorizontal: 16, paddingVertical: 14 }}>
+      <View style={{ backgroundColor: '#F2E9D8', flexDirection: "row", alignItems: "center", paddingHorizontal: 16, paddingVertical: 14 }}>
         <Pressable onPress={() => router.back()} hitSlop={12}>
           <ArrowLeft size={22} color="#FFFFFF" strokeWidth={2.5} />
         </Pressable>
@@ -213,7 +213,7 @@ export default function AssetsScreen() {
                   </View>
                   <Pressable
                     onPress={() => Alert.alert(`Withdraw from ${inv.name}?`, `Value: $${inv.currentValue.toLocaleString()}`, [{ text: "Cancel" }, { text: "Withdraw", onPress: () => showResult(withdrawInvestment(inv.instanceId)) }])}
-                    style={{ backgroundColor: "#F3F4F6", paddingHorizontal: 12, paddingVertical: 6, borderRadius: 50 }}
+                    style={{ backgroundColor: "#F3F4F6", paddingHorizontal: 12, paddingVertical: 6, borderRadius: 4 }}
                   >
                     <Text style={{ color: "#F59E0B", fontSize: 12, fontWeight: "600" }}>Withdraw</Text>
                   </Pressable>
@@ -242,7 +242,7 @@ export default function AssetsScreen() {
 
         {/* Investment Picker */}
         {investPicker && (
-          <View style={{ backgroundColor: "#F8FAFC", borderRadius: 12, padding: 14, marginBottom: 20 }}>
+          <View style={{ backgroundColor: "#F8FAFC", borderRadius: 4, padding: 14, marginBottom: 20 }}>
             <Text style={{ fontSize: 14, fontWeight: "700", color: "#0F172A", marginBottom: 10 }}>Choose Investment</Text>
             {INVESTMENT_VEHICLES.map((v) => (
               <View key={v.id} style={{ marginBottom: 10 }}>
@@ -254,7 +254,7 @@ export default function AssetsScreen() {
                       key={amt}
                       onPress={() => doInvest(v.id, amt)}
                       disabled={money < amt || amt < v.minBuy}
-                      style={{ backgroundColor: money < amt || amt < v.minBuy ? "#E2E8F0" : `${EMERALD}22`, borderRadius: 50, paddingHorizontal: 10, paddingVertical: 5, opacity: money < amt || amt < v.minBuy ? 0.4 : 1 }}
+                      style={{ backgroundColor: money < amt || amt < v.minBuy ? "#E2E8F0" : `${EMERALD}22`, borderRadius: 4, paddingHorizontal: 10, paddingVertical: 5, opacity: money < amt || amt < v.minBuy ? 0.4 : 1 }}
                     >
                       <Text style={{ color: EMERALD, fontSize: 11, fontWeight: "700" }}>{fmt(amt)}</Text>
                     </Pressable>
@@ -262,7 +262,7 @@ export default function AssetsScreen() {
                   <Pressable
                     onPress={() => doInvest(v.id, money)}
                     disabled={money < v.minBuy}
-                    style={{ backgroundColor: money < v.minBuy ? "#E2E8F0" : "#FEF2F2", borderRadius: 50, paddingHorizontal: 10, paddingVertical: 5, opacity: money < v.minBuy ? 0.4 : 1 }}
+                    style={{ backgroundColor: money < v.minBuy ? "#E2E8F0" : "#FEF2F2", borderRadius: 4, paddingHorizontal: 10, paddingVertical: 5, opacity: money < v.minBuy ? 0.4 : 1 }}
                   >
                     <Text style={{ color: "#EF4444", fontSize: 11, fontWeight: "700" }}>All In</Text>
                   </Pressable>
@@ -288,7 +288,7 @@ export default function AssetsScreen() {
                     if (payAmt <= 0) { Alert.alert("No Funds"); return; }
                     Alert.alert("Pay Debt", `Remaining: $${d.remaining.toLocaleString()}`, [{ text: "Cancel" }, { text: "$1K", onPress: () => showResult(payDebt(d.instanceId, 1000)) }, { text: "All", onPress: () => showResult(payDebt(d.instanceId, payAmt)) }]);
                   }}
-                  style={{ backgroundColor: "#F3F4F6", paddingHorizontal: 12, paddingVertical: 6, borderRadius: 50 }}
+                  style={{ backgroundColor: "#F3F4F6", paddingHorizontal: 12, paddingVertical: 6, borderRadius: 4 }}
                 >
                   <Text style={{ color: EMERALD, fontSize: 12, fontWeight: "600" }}>Pay</Text>
                 </Pressable>

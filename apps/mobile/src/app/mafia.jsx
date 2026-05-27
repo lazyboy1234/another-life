@@ -82,9 +82,9 @@ export default function MafiaScreen() {
   }
 
   return (
-    <View style={{ flex: 1, backgroundColor: "#FFFFFF", paddingTop: insets.top }}>
+    <View style={{ flex: 1, backgroundColor: '#F2E9D8', paddingTop: insets.top }}>
       {/* Header */}
-      <View style={{ backgroundColor: SLATE, paddingHorizontal: 20, paddingVertical: 14, flexDirection: "row", alignItems: "center" }}>
+      <View style={{ backgroundColor: '#F2E9D8', paddingHorizontal: 20, paddingVertical: 14, flexDirection: "row", alignItems: "center" }}>
         <Pressable onPress={() => router.back()} style={{ marginRight: 12 }}>
           <ArrowLeft size={22} color="#FFFFFF" strokeWidth={2} />
         </Pressable>
@@ -130,7 +130,7 @@ export default function MafiaScreen() {
                       style={{
                         paddingHorizontal: 12,
                         paddingVertical: 6,
-                        borderRadius: 16,
+                        borderRadius: 4,
                         borderWidth: 1,
                         borderColor: selectedMember === m.id ? SLATE : BORDER,
                         backgroundColor: selectedMember === m.id ? "#F1F5F9" : "#FFFFFF",

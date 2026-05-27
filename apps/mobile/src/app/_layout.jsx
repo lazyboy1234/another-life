@@ -64,13 +64,13 @@ export default function RootLayout() {
   return (
     <AppErrorBoundary>
       <QueryClientProvider client={queryClient}>
-        <GestureHandlerRootView style={{ flex: 1, backgroundColor: "#0A0A0F" }}>
-          <StatusBar style="light" />
+        <GestureHandlerRootView style={{ flex: 1, backgroundColor: "#F2E9D8" }}>
+          <StatusBar style="dark" />
           <Stack
             screenOptions={{
               headerShown: false,
               animation: "fade",
-              contentStyle: { backgroundColor: "#0A0A0F" },
+              contentStyle: { backgroundColor: "#F2E9D8" },
             }}
             initialRouteName="index"
           >

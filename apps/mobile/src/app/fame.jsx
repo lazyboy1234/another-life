@@ -33,9 +33,9 @@ export default function FameScreen() {
   const eligibleDeals = BRAND_DEALS.filter((d) => fame >= d.minFame);
 
   return (
-    <View style={{ flex: 1, backgroundColor: "#FFFFFF" }}>
+    <View style={{ flex: 1, backgroundColor: '#F2E9D8' }}>
       {/* Header */}
-      <View style={{ backgroundColor: ORANGE, paddingTop: insets.top, paddingBottom: 14, paddingHorizontal: 20, flexDirection: "row", alignItems: "center", gap: 12 }}>
+      <View style={{ backgroundColor: '#F2E9D8', paddingTop: insets.top, paddingBottom: 14, paddingHorizontal: 20, flexDirection: "row", alignItems: "center", gap: 12 }}>
         <Pressable onPress={() => router.back()} hitSlop={12}>
           <ArrowLeft size={22} color="#FFFFFF" strokeWidth={2.5} />
         </Pressable>
@@ -68,7 +68,7 @@ export default function FameScreen() {
                 { label: "Podcast", onPress: () => showResult(doTalkShow()) },
                 { label: "Social Media", onPress: () => Alert.alert("Post", "Choose platform", [{ text: "Cancel" }, { text: "Instagram", onPress: () => showResult(postOnSocialMedia("instagram")) }, { text: "TikTok", onPress: () => showResult(postOnSocialMedia("tiktok")) }, { text: "YouTube", onPress: () => showResult(postOnSocialMedia("youtube")) }]) },
               ].map((a) => (
-                <Pressable key={a.label} onPress={a.onPress} style={({ pressed }) => ({ backgroundColor: pressed ? ORANGE : "#FFF7ED", borderWidth: 1, borderColor: ORANGE, borderRadius: 50, paddingHorizontal: 16, paddingVertical: 10 })}>
+                <Pressable key={a.label} onPress={a.onPress} style={({ pressed }) => ({ backgroundColor: pressed ? ORANGE : "#FFF7ED", borderWidth: 1, borderColor: ORANGE, borderRadius: 4, paddingHorizontal: 16, paddingVertical: 10 })}>
                   <Text style={{ color: ORANGE, fontSize: 13, fontWeight: "700" }}>{a.label}</Text>
                 </Pressable>
               ))}
@@ -80,7 +80,7 @@ export default function FameScreen() {
                 <Text style={{ fontSize: 14, fontWeight: "700", color: "#0F172A", marginBottom: 10 }}>Brand Deals</Text>
                 <View style={{ gap: 8, marginBottom: 24 }}>
                   {eligibleDeals.map((deal) => (
-                    <Pressable key={deal.id} onPress={() => showResult(doCommercial(deal.id))} style={({ pressed }) => ({ backgroundColor: pressed ? "#FFF7ED" : "#F8FAFC", borderWidth: 1, borderColor: "#E2E8F0", borderRadius: 12, padding: 14, flexDirection: "row", justifyContent: "space-between", alignItems: "center" })}>
+                    <Pressable key={deal.id} onPress={() => showResult(doCommercial(deal.id))} style={({ pressed }) => ({ backgroundColor: pressed ? "#FFF7ED" : "#F8FAFC", borderWidth: 1, borderColor: "#E2E8F0", borderRadius: 4, padding: 14, flexDirection: "row", justifyContent: "space-between", alignItems: "center" })}>
                       <Text style={{ color: "#0F172A", fontSize: 14, fontWeight: "600" }}>{deal.emoji} {deal.label}</Text>
                       <Text style={{ color: ORANGE, fontSize: 14, fontWeight: "800" }}>${deal.basePay >= 1000000 ? `${(deal.basePay / 1000000).toFixed(1)}M` : deal.basePay >= 1000 ? `${Math.round(deal.basePay / 1000)}K` : deal.basePay}</Text>
                     </Pressable>
@@ -97,11 +97,11 @@ export default function FameScreen() {
                   {activeScandals.map((scandal) => {
                     const def = SCANDAL_TYPES.find((s) => s.id === scandal.type) || SCANDAL_TYPES[0];
                     return (
-                      <View key={scandal.id} style={{ backgroundColor: "#FEF2F2", borderWidth: 1, borderColor: "#FECACA", borderRadius: 12, padding: 14 }}>
+                      <View key={scandal.id} style={{ backgroundColor: "#FEF2F2", borderWidth: 1, borderColor: "#FECACA", borderRadius: 4, padding: 14 }}>
                         <Text style={{ color: "#0F172A", fontSize: 14, fontWeight: "700", marginBottom: 8 }}>{def.emoji} {def.label}</Text>
                         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
                           {["Apologize", "Deny", "Ignore", "Deflect"].map((r) => (
-                            <Pressable key={r} onPress={() => showResult(handleScandal(scandal.id, r.toLowerCase()))} style={{ backgroundColor: "#FFFFFF", borderWidth: 1, borderColor: "#E2E8F0", borderRadius: 50, paddingHorizontal: 12, paddingVertical: 6 }}>
+                            <Pressable key={r} onPress={() => showResult(handleScandal(scandal.id, r.toLowerCase()))} style={{ backgroundColor: '#F2E9D8', borderWidth: 1, borderColor: "#E2E8F0", borderRadius: 4, paddingHorizontal: 12, paddingVertical: 6 }}>
                               <Text style={{ color: "#64748B", fontSize: 12, fontWeight: "600" }}>{r}</Text>
                             </Pressable>
                           ))}
@@ -114,7 +114,7 @@ export default function FameScreen() {
             )}
 
             {/* Retire */}
-            <Pressable onPress={() => Alert.alert("Retire?", "Fame will decay rapidly. Are you sure?", [{ text: "Cancel" }, { text: "Retire", style: "destructive", onPress: () => showResult(retireFromPublicLife()) }])} style={({ pressed }) => ({ backgroundColor: pressed ? "#FEF2F2" : "#FFFFFF", borderWidth: 1, borderColor: "#EF4444", borderRadius: 50, paddingVertical: 12, alignItems: "center" })}>
+            <Pressable onPress={() => Alert.alert("Retire?", "Fame will decay rapidly. Are you sure?", [{ text: "Cancel" }, { text: "Retire", style: "destructive", onPress: () => showResult(retireFromPublicLife()) }])} style={({ pressed }) => ({ backgroundColor: pressed ? "#FEF2F2" : "#FFFFFF", borderWidth: 1, borderColor: "#EF4444", borderRadius: 4, paddingVertical: 12, alignItems: "center" })}>
               <Text style={{ color: "#EF4444", fontSize: 14, fontWeight: "700" }}>Retire from Public Life</Text>
             </Pressable>
           </>

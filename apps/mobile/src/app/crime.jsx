@@ -205,12 +205,12 @@ function StatBox({ label, value }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#F2E9D8',
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: RED,
+    backgroundColor: '#F2E9D8',
     paddingHorizontal: 16,
     paddingVertical: 14,
     gap: 10,
@@ -243,7 +243,7 @@ const styles = StyleSheet.create({
   tooYoungText: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#64748B',
+    color: '#4A3F30',
     textAlign: 'center',
   },
   statsRow: {
@@ -258,18 +258,18 @@ const styles = StyleSheet.create({
   statBoxValue: {
     fontSize: 22,
     fontWeight: '800',
-    color: '#0F172A',
+    color: '#1F1A14',
   },
   statBoxLabel: {
     fontSize: 11,
     fontWeight: '600',
-    color: '#94A3B8',
+    color: '#8A7A60',
     marginTop: 2,
   },
   sectionTitle: {
     fontSize: 16,
     fontWeight: '800',
-    color: '#0F172A',
+    color: '#1F1A14',
     marginBottom: 12,
     marginTop: 8,
   },
@@ -284,15 +284,15 @@ const styles = StyleSheet.create({
   crimeName: {
     fontSize: 15,
     fontWeight: '600',
-    color: '#0F172A',
+    color: '#1F1A14',
   },
   crimeMeta: {
     fontSize: 13,
-    color: '#64748B',
+    color: '#4A3F30',
   },
   pillBtn: {
-    backgroundColor: RED,
-    borderRadius: 50,
+    backgroundColor: '#F2E9D8',
+    borderRadius: 4,
     paddingVertical: 14,
     paddingHorizontal: 20,
     marginBottom: 10,
@@ -312,7 +312,7 @@ const styles = StyleSheet.create({
   gangInfo: {
     fontSize: 15,
     fontWeight: '600',
-    color: '#0F172A',
+    color: '#1F1A14',
     marginBottom: 10,
   },
   lawsuitRow: {

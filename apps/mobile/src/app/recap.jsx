@@ -6,13 +6,13 @@ import { useGameStore } from "../store/gameStore";
 import { computeAchievements } from "../data/achievements";
 import * as Haptics from "expo-haptics";
 
-const NEON_PURPLE = "#8B5CF6";
-const NEON_CYAN = "#06B6D4";
-const NEON_PINK = "#EC4899";
-const NEON_GREEN = "#10B981";
-const BG = "#0A0A0F";
-const CARD_BG = "#111827";
-const BORDER = "rgba(139,92,246,0.25)";
+const NEON_PURPLE = '#7A6CA4';
+const NEON_CYAN = '#B7572F';
+const NEON_PINK = '#7A9F6E';
+const NEON_GREEN = '#D4A862';
+const BG = '#1a1612';
+const CARD_BG = 'rgba(255,250,240,0.06)';
+const BORDER = 'rgba(138,99,40,0.3)';
 
 const STAT_CONFIG = [
   { key: "health", label: "Health", color: NEON_PINK },
@@ -75,7 +75,7 @@ function AchievementBadge({ achievement, delay }) {
       <Text style={{ fontSize: 32, marginBottom: 6 }}>{achievement.emoji}</Text>
       <Text
         style={{
-          color: "#F9FAFB",
+          color: '#F2E9D8',
           fontSize: 12,
           fontWeight: "700",
           textAlign: "center",
@@ -86,7 +86,7 @@ function AchievementBadge({ achievement, delay }) {
       </Text>
       <Text
         style={{
-          color: "#6B7280",
+          color: '#8A7A60',
           fontSize: 11,
           textAlign: "center",
           lineHeight: 16,
@@ -118,8 +118,8 @@ function StatRow({ label, color, value }) {
           marginBottom: 4,
         }}
       >
-        <Text style={{ color: "#9CA3AF", fontSize: 13 }}>{label}</Text>
-        <Text style={{ color: "#F9FAFB", fontSize: 13, fontWeight: "700" }}>
+        <Text style={{ color: '#8A7A60', fontSize: 13 }}>{label}</Text>
+        <Text style={{ color: '#F2E9D8', fontSize: 13, fontWeight: "700" }}>
           {Math.round(value)}
         </Text>
       </View>
@@ -270,7 +270,7 @@ export default function RecapScreen() {
         <View style={{ flex: 1 }}>
           <Text
             style={{
-              color: "#6B7280",
+              color: '#8A7A60',
               fontSize: 11,
               fontWeight: "600",
               letterSpacing: 3,
@@ -279,7 +279,7 @@ export default function RecapScreen() {
           >
             Life Recap
           </Text>
-          <Text style={{ color: "#F9FAFB", fontSize: 20, fontWeight: "800" }}>
+          <Text style={{ color: '#F2E9D8', fontSize: 20, fontWeight: "800" }}>
             {name} {flag}
           </Text>
         </View>
@@ -323,7 +323,7 @@ export default function RecapScreen() {
         >
           <Text
             style={{
-              color: "#F9FAFB",
+              color: '#F2E9D8',
               fontSize: 14,
               fontWeight: "700",
               marginBottom: 14,
@@ -355,7 +355,7 @@ export default function RecapScreen() {
         >
           <Text
             style={{
-              color: "#F9FAFB",
+              color: '#F2E9D8',
               fontSize: 14,
               fontWeight: "700",
               marginBottom: 14,
@@ -416,7 +416,7 @@ export default function RecapScreen() {
               >
                 <Text
                   style={{
-                    color: "#6B7280",
+                    color: '#8A7A60',
                     fontSize: 11,
                     fontWeight: "500",
                     marginBottom: 4,
@@ -439,14 +439,14 @@ export default function RecapScreen() {
           <View style={{ marginBottom: 16 }}>
             <Text
               style={{
-                color: "#F9FAFB",
+                color: '#F2E9D8',
                 fontSize: 14,
                 fontWeight: "700",
                 marginBottom: 14,
               }}
             >
               🏆 Achievements Unlocked{" "}
-              <Text style={{ color: "#6B7280", fontWeight: "500" }}>
+              <Text style={{ color: '#8A7A60', fontWeight: "500" }}>
                 ({achievements.length})
               </Text>
             </Text>
@@ -478,7 +478,7 @@ export default function RecapScreen() {
           >
             <Text
               style={{
-                color: "#F9FAFB",
+                color: '#F2E9D8',
                 fontSize: 14,
                 fontWeight: "700",
                 marginBottom: 14,
@@ -507,7 +507,7 @@ export default function RecapScreen() {
                   <Text style={{ fontSize: 16 }}>{entry.emoji}</Text>
                   <Text
                     style={{
-                      color: "#F9FAFB",
+                      color: '#F2E9D8',
                       fontSize: 13,
                       fontWeight: "700",
                       flex: 1,
@@ -523,14 +523,14 @@ export default function RecapScreen() {
                       paddingVertical: 3,
                     }}
                   >
-                    <Text style={{ color: "#6B7280", fontSize: 11 }}>
+                    <Text style={{ color: '#8A7A60', fontSize: 11 }}>
                       Age {entry.age}
                     </Text>
                   </View>
                 </View>
                 <Text
                   style={{
-                    color: "#9CA3AF",
+                    color: '#8A7A60',
                     fontSize: 12,
                     marginLeft: 24,
                     lineHeight: 18,
@@ -541,7 +541,7 @@ export default function RecapScreen() {
                 </Text>
                 <Text
                   style={{
-                    color: "#6B7280",
+                    color: '#8A7A60',
                     fontSize: 12,
                     marginLeft: 24,
                     marginTop: 2,

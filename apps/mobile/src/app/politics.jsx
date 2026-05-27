@@ -196,10 +196,10 @@ export default function PoliticsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#F2E9D8',
   },
   header: {
-    backgroundColor: INDIGO,
+    backgroundColor: '#F2E9D8',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -216,8 +216,8 @@ const styles = StyleSheet.create({
   },
   officeCard: {
     borderWidth: 1,
-    borderColor: '#E2E8F0',
-    borderRadius: 16,
+    borderColor: 'rgba(138,99,40,0.3)',
+    borderRadius: 4,
     padding: 16,
     marginBottom: 16,
   },
@@ -230,7 +230,7 @@ const styles = StyleSheet.create({
   officeTitle: {
     fontSize: 18,
     fontWeight: '800',
-    color: '#0F172A',
+    color: '#1F1A14',
   },
   partyLabel: {
     fontSize: 13,
@@ -248,13 +248,13 @@ const styles = StyleSheet.create({
   },
   officeStatLabel: {
     fontSize: 11,
-    color: '#64748B',
+    color: '#4A3F30',
     marginBottom: 2,
   },
   officeStatValue: {
     fontSize: 15,
     fontWeight: '800',
-    color: '#0F172A',
+    color: '#1F1A14',
   },
   actionsRow: {
     flexDirection: 'row',
@@ -263,10 +263,10 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   pill: {
-    backgroundColor: INDIGO,
+    backgroundColor: '#F2E9D8',
     paddingHorizontal: 18,
     paddingVertical: 10,
-    borderRadius: 50,
+    borderRadius: 4,
     minHeight: 40,
     justifyContent: 'center',
   },
@@ -287,12 +287,12 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 16,
     fontWeight: '800',
-    color: '#0F172A',
+    color: '#1F1A14',
     marginBottom: 12,
   },
   emptyText: {
     fontSize: 14,
-    color: '#64748B',
+    color: '#4A3F30',
     lineHeight: 20,
   },
   officeRow: {
@@ -300,16 +300,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 14,
     borderBottomWidth: 1,
-    borderBottomColor: '#F1F5F9',
+    borderBottomColor: 'rgba(138,99,40,0.15)',
   },
   officeRowTitle: {
     fontSize: 15,
     fontWeight: '700',
-    color: '#0F172A',
+    color: '#1F1A14',
   },
   officeRowSub: {
     fontSize: 12,
-    color: '#64748B',
+    color: '#4A3F30',
     marginTop: 2,
   },
   officeRowSalary: {

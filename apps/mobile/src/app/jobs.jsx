@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { Alert, Pressable, ScrollView, Text, View, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { ArrowLeft, Briefcase } from 'lucide-react-native';
+import { Briefcase } from 'lucide-react-native';
+import { SubScreenLayout } from '../components/SubScreenLayout';
+import { COLORS } from '../design-system';
 import { useGameStore } from '../store/gameStore';
 import { JOBS, EDUCATION_LEVELS } from '../systems/career';
-
-const BLUE = '#3B82F6';
 
 const CATEGORY_LABELS = {
   blue_collar: 'Blue Collar',
@@ -105,15 +105,7 @@ export default function JobsScreen() {
   const categories = [...new Set(eligibleJobs.map((j) => j.category))];
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top }]}>
-      {/* Header */}
-      <View style={styles.header}>
-        <Pressable onPress={() => router.back()} style={styles.backBtn}>
-          <ArrowLeft size={20} color="#FFFFFF" />
-        </Pressable>
-        <Text style={styles.headerTitle}>Career</Text>
-      </View>
-
+    <SubScreenLayout title="Career" subtitle="Occupation">
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 24 }]}>
         {age < 16 ? (
           <View style={styles.messageBox}>
@@ -216,77 +208,76 @@ export default function JobsScreen() {
           </>
         )}
       </ScrollView>
-    </View>
+    </SubScreenLayout>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
-  header: {
-    height: 60,
-    backgroundColor: BLUE,
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-  },
-  backBtn: { marginRight: 12, padding: 4 },
-  headerTitle: { color: '#FFFFFF', fontSize: 18, fontWeight: '700' },
+  container: { flex: 1, backgroundColor: COLORS.paper },
   content: { padding: 20 },
   messageBox: { alignItems: 'center', paddingVertical: 60, gap: 8 },
-  messageText: { fontSize: 18, fontWeight: '700', color: '#0F172A' },
-  messageSubtext: { fontSize: 14, color: '#64748B' },
+  messageText: { fontSize: 18, fontWeight: '600', color: COLORS.ink },
+  messageSubtext: { fontSize: 14, color: COLORS.inkSoft, fontStyle: 'italic' },
   card: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(255,250,240,0.55)',
     borderWidth: 1,
-    borderColor: '#E2E8F0',
-    borderRadius: 12,
+    borderColor: COLORS.border,
+    borderRadius: 4,
     padding: 16,
     marginBottom: 12,
   },
-  cardLabel: { fontSize: 12, fontWeight: '600', color: '#64748B', marginBottom: 4 },
-  jobTitle: { fontSize: 16, fontWeight: '800', color: '#0F172A' },
-  jobSalary: { fontSize: 14, fontWeight: '600', color: BLUE, marginTop: 2 },
-  jobMeta: { fontSize: 13, color: '#64748B', marginTop: 4 },
-  eduLine: { fontSize: 13, color: '#64748B', marginBottom: 8 },
+  cardLabel: { fontSize: 10, fontWeight: '600', color: COLORS.inkMuted, textTransform: 'uppercase', letterSpacing: 2, marginBottom: 4 },
+  jobTitle: { fontSize: 18, fontWeight: '400', color: COLORS.ink },
+  jobSalary: { fontSize: 14, fontWeight: '600', color: COLORS.goldDeep, marginTop: 2 },
+  jobMeta: { fontSize: 13, color: COLORS.inkSoft, marginTop: 4, fontStyle: 'italic' },
+  eduLine: { fontSize: 13, color: COLORS.inkSoft, marginBottom: 8, fontStyle: 'italic' },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginVertical: 12 },
   pill: {
-    backgroundColor: BLUE,
-    borderRadius: 50,
-    paddingHorizontal: 16,
+    backgroundColor: COLORS.burgundy,
+    borderRadius: 4,
+    paddingHorizontal: 14,
     paddingVertical: 10,
     minHeight: 40,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  pillText: { color: '#FFFFFF', fontSize: 13, fontWeight: '600' },
+  pillText: { color: '#f4e6c0', fontSize: 13, fontWeight: '600' },
   filterRow: { marginBottom: 12 },
   filterChip: {
-    backgroundColor: '#F1F5F9',
-    borderRadius: 20,
+    backgroundColor: 'rgba(255,250,240,0.5)',
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 3,
     paddingHorizontal: 12,
     paddingVertical: 6,
     marginRight: 8,
   },
-  filterChipActive: { backgroundColor: BLUE },
-  filterChipText: { fontSize: 12, fontWeight: '600', color: '#64748B' },
-  filterChipTextActive: { color: '#FFFFFF' },
-  listings: { gap: 8 },
+  filterChipActive: { backgroundColor: COLORS.burgundy, borderColor: COLORS.burgundy },
+  filterChipText: { fontSize: 12, fontWeight: '600', color: COLORS.inkSoft },
+  filterChipTextActive: { color: '#f4e6c0' },
+  listings: { gap: 4 },
   jobRow: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 12,
-    paddingHorizontal: 12,
+    paddingHorizontal: 10,
     borderBottomWidth: 1,
-    borderBottomColor: '#F1F5F9',
+    borderBottomColor: 'rgba(138,99,40,0.15)',
+    backgroundColor: 'rgba(255,250,240,0.5)',
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 3,
   },
-  jobRowTitle: { fontSize: 14, fontWeight: '700', color: '#0F172A' },
-  jobRowSalary: { fontSize: 12, color: BLUE, marginTop: 2 },
+  jobRowTitle: { fontSize: 15, fontWeight: '500', color: COLORS.ink },
+  jobRowSalary: { fontSize: 12, color: COLORS.goldDeep, marginTop: 2, fontWeight: '600' },
   catTag: {
-    backgroundColor: '#EFF6FF',
-    borderRadius: 12,
+    backgroundColor: 'rgba(138,99,40,0.1)',
+    borderRadius: 3,
     paddingHorizontal: 8,
     paddingVertical: 3,
+    borderWidth: 1,
+    borderColor: COLORS.border,
   },
-  catTagText: { fontSize: 10, fontWeight: '600', color: BLUE },
-  emptyText: { fontSize: 13, color: '#94A3B8', textAlign: 'center', paddingVertical: 20 },
+  catTagText: { fontSize: 10, fontWeight: '600', color: COLORS.goldDeep },
+  emptyText: { fontSize: 13, color: COLORS.inkMuted, textAlign: 'center', paddingVertical: 20, fontStyle: 'italic' },
 });

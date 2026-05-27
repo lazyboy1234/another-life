@@ -35,9 +35,9 @@ export default function RoyaltyScreen() {
   const isRoyal = !!royalTitle && !isExiled && !hasAbdicated;
 
   return (
-    <View style={{ flex: 1, backgroundColor: "#FFFFFF" }}>
+    <View style={{ flex: 1, backgroundColor: '#F2E9D8' }}>
       {/* Header */}
-      <View style={{ backgroundColor: PURPLE, paddingTop: insets.top + 12, paddingBottom: 14, paddingHorizontal: 20, flexDirection: "row", alignItems: "center", gap: 14 }}>
+      <View style={{ backgroundColor: '#F2E9D8', paddingTop: insets.top + 12, paddingBottom: 14, paddingHorizontal: 20, flexDirection: "row", alignItems: "center", gap: 14 }}>
         <Pressable onPress={() => router.back()} hitSlop={12}>
           <ArrowLeft size={22} color="#FFFFFF" strokeWidth={2} />
         </Pressable>
@@ -72,7 +72,7 @@ export default function RoyaltyScreen() {
             <View style={{ gap: 10 }}>
               <Pressable
                 onPress={() => showResult(publicService())}
-                style={{ backgroundColor: PURPLE, borderRadius: 50, paddingVertical: 14, alignItems: "center" }}
+                style={{ backgroundColor: '#F2E9D8', borderRadius: 4, paddingVertical: 14, alignItems: "center" }}
               >
                 <Text style={{ color: "#FFFFFF", fontSize: 15, fontWeight: "700" }}>Public Service</Text>
               </Pressable>
@@ -85,7 +85,7 @@ export default function RoyaltyScreen() {
                       { text: "Execute", style: "destructive", onPress: () => showResult(executeSubject("a subject")) },
                     ]);
                   }}
-                  style={{ backgroundColor: "#EF4444", borderRadius: 50, paddingVertical: 14, alignItems: "center" }}
+                  style={{ backgroundColor: "#EF4444", borderRadius: 4, paddingVertical: 14, alignItems: "center" }}
                 >
                   <Text style={{ color: "#FFFFFF", fontSize: 15, fontWeight: "700" }}>Execute</Text>
                 </Pressable>
@@ -99,7 +99,7 @@ export default function RoyaltyScreen() {
                   ]);
                 }}
                 disabled={age < 18}
-                style={{ borderWidth: 1.5, borderColor: "#E2E8F0", borderRadius: 50, paddingVertical: 14, alignItems: "center", opacity: age < 18 ? 0.4 : 1 }}
+                style={{ borderWidth: 1.5, borderColor: "#E2E8F0", borderRadius: 4, paddingVertical: 14, alignItems: "center", opacity: age < 18 ? 0.4 : 1 }}
               >
                 <Text style={{ color: "#64748B", fontSize: 15, fontWeight: "600" }}>Abdicate</Text>
               </Pressable>

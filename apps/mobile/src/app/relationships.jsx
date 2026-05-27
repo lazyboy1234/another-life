@@ -167,10 +167,10 @@ export default function RelationshipsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#F2E9D8',
   },
   header: {
-    backgroundColor: PINK,
+    backgroundColor: '#F2E9D8',
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 20,
@@ -194,7 +194,7 @@ const styles = StyleSheet.create({
   stat: {
     fontSize: 13,
     fontWeight: '600',
-    color: '#64748B',
+    color: '#4A3F30',
   },
   notice: {
     fontSize: 14,
@@ -209,10 +209,10 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   pill: {
-    backgroundColor: PINK,
+    backgroundColor: '#F2E9D8',
     paddingHorizontal: 16,
     paddingVertical: 10,
-    borderRadius: 50,
+    borderRadius: 4,
   },
   pillText: {
     color: '#FFFFFF',
@@ -221,14 +221,14 @@ const styles = StyleSheet.create({
   },
   empty: {
     fontSize: 15,
-    color: '#94A3B8',
+    color: '#8A7A60',
     textAlign: 'center',
     marginTop: 40,
   },
   personRow: {
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#F1F5F9',
+    borderBottomColor: 'rgba(138,99,40,0.15)',
   },
   personInfo: {
     flexDirection: 'row',
@@ -239,11 +239,11 @@ const styles = StyleSheet.create({
   personName: {
     fontSize: 15,
     fontWeight: '700',
-    color: '#0F172A',
+    color: '#1F1A14',
   },
   personType: {
     fontSize: 12,
-    color: '#94A3B8',
+    color: '#8A7A60',
     textTransform: 'capitalize',
   },
   moodBarTrack: {
