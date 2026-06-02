@@ -444,7 +444,9 @@ export function Layout({ children }: { children: ReactNode }) {
         {import.meta.env.DEV ? (
           <script type="module" src="/src/__create/dev-error-overlay.js"></script>
         ) : null}
-        <link rel="icon" href="/src/__create/favicon.png" />
+        <title>Another Life — A Storybook Life Simulator</title>
+        <meta name="description" content="Live another life. A storybook BitLife-style life simulator — born random, make choices, write your story." />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         {/* AdSense */}
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6411504152179716" crossOrigin="anonymous"></script>
         {LoadFontsSSR ? <LoadFontsSSR /> : null}

@@ -112,6 +112,43 @@ function useIsMobile(bp = 480) {
   return m;
 }
 
+function useIsWide(bp = 900) {
+  const [w, setW] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia(`(min-width: ${bp}px)`);
+    setW(mq.matches);
+    const h = (e) => setW(e.matches);
+    mq.addEventListener("change", h);
+    return () => mq.removeEventListener("change", h);
+  }, [bp]);
+  return w;
+}
+
+function Logo({ size = 72 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" style={{ filter: "drop-shadow(0 4px 10px rgba(92,32,40,0.18))" }}>
+      <path d="M32 7 L57 32 L32 57 L7 32 Z" fill={MAROON} stroke={GOLD} strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M32 13 L51 32 L32 51 L13 32 Z" fill="none" stroke={GOLD} strokeWidth="1" opacity="0.45" />
+      <path d="M32 27 C26.5 23.5 19.5 23.5 15.5 25.5 L15.5 41 C19.5 39 26.5 39 32 42.5 Z" fill={CREAM} />
+      <path d="M32 27 C37.5 23.5 44.5 23.5 48.5 25.5 L48.5 41 C44.5 39 37.5 39 32 42.5 Z" fill={CREAM} />
+      <line x1="32" y1="27" x2="32" y2="42.5" stroke={GOLD} strokeWidth="1.3" />
+      <path d="M20 29 C24 28 28 28 30 30" stroke={GOLD} strokeWidth="0.8" fill="none" opacity="0.6" />
+      <path d="M34 30 C36 28 40 28 44 29" stroke={GOLD} strokeWidth="0.8" fill="none" opacity="0.6" />
+      <circle cx="32" cy="16" r="1.7" fill={GOLD} />
+    </svg>
+  );
+}
+
+function stageLabel(a) {
+  if (a < 13) return "Childhood 🧸";
+  if (a < 20) return "Teenager 🎒";
+  if (a < 30) return "Young Adult 🔥";
+  if (a < 50) return "Adult 💼";
+  if (a < 65) return "Middle Age ⚡";
+  if (a < 80) return "Elder 🌿";
+  return "Legend 🌟";
+}
+
 function DiamondDivider() {
   return (
     <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 12, margin: "20px 0" }}>
@@ -217,7 +254,8 @@ function BirthScreen({ onBorn, onBegin, born, charData, mobile }) {
   return (
     <div style={{ minHeight: "100vh", background: CREAM, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "48px 24px", fontFamily: '"Cormorant Garamond", serif', position: "relative" }}>
       <CornerOrnaments />
-      <div style={{ width: "100%", maxWidth: 400, textAlign: "center" }}>
+      <div style={{ width: "100%", maxWidth: 440, textAlign: "center" }}>
+        <div style={{ marginBottom: 20, display: "flex", justifyContent: "center" }}><Logo size={mobile ? 76 : 92} /></div>
         <div style={{ fontSize: 13, letterSpacing: 4, textTransform: "uppercase", color: GOLD, marginBottom: 16, fontWeight: 500 }}>A Storybook Life Simulator</div>
         <div style={{ marginBottom: 32 }}>
           <div style={{ fontSize: mobile ? 40 : 56, fontWeight: 700, color: TEXT_DARK, lineHeight: 1.1, fontFamily: '"Playfair Display", serif' }}>Another</div>
@@ -1283,8 +1321,115 @@ function RecapScreen({ onPlayAgain, mobile }) {
   );
 }
 
+function CharacterSidebar({ tab, onSelect, onSave, onLoad }) {
+  const age = useGameStore((s) => s.age);
+  const name = useGameStore((s) => s.name);
+  const flag = useGameStore((s) => s.flag);
+  const country = useGameStore((s) => s.country);
+  const stats = useGameStore((s) => s.stats);
+  const money = useGameStore((s) => s.money);
+  const netWorth = useGameStore((s) => s.netWorth);
+  const relationship = useGameStore((s) => s.relationship);
+  return (
+    <div>
+      <div style={{ background: CARD_WHITE, border: `1px solid ${CARD_BORDER}`, borderRadius: 16, padding: 20, marginBottom: 16, boxShadow: CARD_SHADOW, textAlign: "center" }}>
+        <Portrait seed={name} age={age} size={96} />
+        <div style={{ fontSize: 20, fontWeight: 800, color: TEXT_DARK, marginTop: 12, fontFamily: '"Cormorant Garamond", serif' }}>{name} {flag}</div>
+        <div style={{ fontSize: 13, color: TEXT_MUTED, marginBottom: 10 }}>{country} · {relationship}</div>
+        <div style={{ display: "inline-block", background: CREAM, border: `1px solid ${CARD_BORDER}`, borderRadius: 20, padding: "4px 14px", fontSize: 12, color: TEXT_BODY }}>{stageLabel(age)} · Age {age}</div>
+      </div>
+      <SectionCard title="Life Stats">
+        <StatBar label="Health" emoji="❤️" color={STAT_HEALTH} value={stats.health} />
+        <StatBar label="Happiness" emoji="😄" color={STAT_HAPPY} value={stats.happiness} />
+        <StatBar label="Smarts" emoji="🧠" color={STAT_SMARTS} value={stats.smarts} />
+        <StatBar label="Looks" emoji="✨" color={STAT_LOOKS} value={stats.looks} />
+      </SectionCard>
+      <div style={{ background: CARD_WHITE, border: `1px solid ${CARD_BORDER}`, borderRadius: 16, padding: 16, marginBottom: 16, boxShadow: CARD_SHADOW, display: "flex", justifyContent: "space-between" }}>
+        <div><div style={{ color: TEXT_MUTED, fontSize: 11 }}>Cash</div><div style={{ color: SUCCESS_GREEN, fontSize: 16, fontWeight: 800 }}>{fmt(money || 0)}</div></div>
+        <div style={{ textAlign: "right" }}><div style={{ color: TEXT_MUTED, fontSize: 11 }}>Net Worth</div><div style={{ color: (netWorth || 0) >= 0 ? TEXT_DARK : STAT_HEALTH, fontSize: 16, fontWeight: 800 }}>{(netWorth || 0) < 0 ? "-" : ""}{fmt(Math.abs(netWorth || 0))}</div></div>
+      </div>
+      <nav style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 16 }}>
+        {TABS.map((t) => (
+          <button key={t.id} onClick={() => onSelect(t.id)} style={{ display: "flex", alignItems: "center", gap: 12, background: tab === t.id ? MAROON : CARD_WHITE, border: `1px solid ${tab === t.id ? MAROON : CARD_BORDER}`, borderRadius: 12, padding: "12px 16px", color: tab === t.id ? CREAM : TEXT_BODY, fontSize: 14, fontWeight: 600, cursor: "pointer", textAlign: "left", transition: "background 0.15s" }}>
+            <span style={{ fontSize: 18 }}>{t.emoji}</span> {t.label}
+          </button>
+        ))}
+      </nav>
+      <div style={{ display: "flex", gap: 8 }}>
+        <button onClick={onSave} style={{ flex: 1, background: CARD_WHITE, border: `1px solid ${CARD_BORDER}`, borderRadius: 10, padding: "10px", color: TEXT_BODY, fontSize: 12, fontWeight: 600, cursor: "pointer" }}>💾 Save</button>
+        <button onClick={onLoad} style={{ flex: 1, background: CARD_WHITE, border: `1px solid ${CARD_BORDER}`, borderRadius: 10, padding: "10px", color: TEXT_BODY, fontSize: 12, fontWeight: 600, cursor: "pointer" }}>📂 Load</button>
+      </div>
+    </div>
+  );
+}
+
+function LifeLog({ title = "The Story So Far", limit = 40 }) {
+  const lifeMoments = useGameStore((s) => s.lifeMoments) || [];
+  const moments = [...lifeMoments].reverse().slice(0, limit);
+  return (
+    <SectionCard title={title}>
+      {moments.length === 0 ? (
+        <div style={{ color: TEXT_MUTED, fontSize: 13, textAlign: "center", padding: 16, fontStyle: "italic" }}>Your story begins now. Age up to write the first chapter.</div>
+      ) : (
+        moments.map((m, i) => (
+          <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "7px 0", borderBottom: i < moments.length - 1 ? `1px solid ${CARD_BORDER}` : "none" }}>
+            <span style={{ color: TEXT_BODY, fontSize: 13 }}>{m.text}</span>
+            <span style={{ color: TEXT_MUTED, fontSize: 11, flexShrink: 0, marginLeft: 8 }}>Age {m.age}</span>
+          </div>
+        ))
+      )}
+    </SectionCard>
+  );
+}
+
+function AgeHero({ onAgeUp }) {
+  const age = useGameStore((s) => s.age);
+  const career = useGameStore((s) => s.career);
+  const education = useGameStore((s) => s.education);
+  return (
+    <div style={{ background: CARD_WHITE, border: `1px solid ${CARD_BORDER}`, borderRadius: 16, padding: "20px 24px", marginBottom: 20, boxShadow: CARD_SHADOW, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
+      <div>
+        <div style={{ color: GOLD, fontSize: 11, fontWeight: 600, letterSpacing: 3, textTransform: "uppercase" }}>{stageLabel(age)}</div>
+        <div style={{ fontSize: 44, fontWeight: 900, lineHeight: 1.05, color: MAROON, fontFamily: '"Cormorant Garamond", serif' }}>Age {age}</div>
+        <div style={{ color: TEXT_MUTED, fontSize: 13, marginTop: 4 }}>{career.emoji} {career.label} · {education.emoji} {education.label}</div>
+      </div>
+      <button onClick={onAgeUp} style={{ background: MAROON, border: "none", borderRadius: 50, padding: "16px 36px", color: CREAM, fontSize: 18, fontWeight: 700, cursor: "pointer", boxShadow: "0 4px 16px rgba(92,32,40,0.25)", animation: "btn-pulse 2s infinite", whiteSpace: "nowrap" }}>⚡ Age +1</button>
+    </div>
+  );
+}
+
+function LifeDashboard() {
+  const career = useGameStore((s) => s.career);
+  const education = useGameStore((s) => s.education);
+  const relationship = useGameStore((s) => s.relationship);
+  const currentJob = useGameStore((s) => s.currentJob);
+  const children = useGameStore((s) => s.children) || [];
+  const partner = useGameStore((s) => s.partner);
+  const cards = [
+    { label: "Career", value: currentJob ? currentJob.title : career.label, emoji: currentJob ? "💼" : career.emoji, color: STAT_SMARTS },
+    { label: "Education", value: education.label, emoji: education.emoji, color: STAT_HAPPY },
+    { label: "Relationship", value: partner ? partner.name : relationship, emoji: "❤️", color: STAT_LOOKS },
+    { label: "Family", value: `${children.length} ${children.length === 1 ? "child" : "children"}`, emoji: "👨‍👩‍👧", color: SUCCESS_GREEN },
+  ];
+  return (
+    <div>
+      <GoldRule label="Where Things Stand" />
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 16 }}>
+        {cards.map((c) => (
+          <div key={c.label} style={{ background: CARD_WHITE, border: `1px solid ${CARD_BORDER}`, borderRadius: 14, padding: 16, boxShadow: CARD_SHADOW }}>
+            <div style={{ color: TEXT_MUTED, fontSize: 11, letterSpacing: 1, textTransform: "uppercase", marginBottom: 6 }}>{c.emoji} {c.label}</div>
+            <div style={{ color: c.color, fontSize: 16, fontWeight: 700 }}>{c.value}</div>
+          </div>
+        ))}
+      </div>
+      <div style={{ textAlign: "center", color: TEXT_MUTED, fontSize: 13, fontStyle: "italic", padding: "8px 0" }}>Use the tabs to live your life — or age up to see what fate has written.</div>
+    </div>
+  );
+}
+
 export default function AnotherLife() {
   const mobile = useIsMobile();
+  const wide = useIsWide();
   const [phase, setPhase] = useState(PHASES.BIRTH);
   const [tab, setTab] = useState("life");
   const [born, setBorn] = useState(false);
@@ -1397,7 +1542,7 @@ export default function AnotherLife() {
     justifyContent: "center",
     alignItems: "flex-start",
     padding: phase === PHASES.BIRTH ? 0 : "24px 16px",
-    paddingBottom: phase === PHASES.LIFE ? 80 : 24,
+    paddingBottom: phase === PHASES.LIFE && !wide ? 80 : 24,
   };
 
   return (
@@ -1421,7 +1566,26 @@ export default function AnotherLife() {
         <BirthScreen onBorn={handleBorn} onBegin={handleBegin} born={born} charData={born ? { name, country, flag } : null} mobile={mobile} />
       )}
 
-      {phase === PHASES.LIFE && (
+      {phase === PHASES.LIFE && wide && (
+        <div style={{ width: "100%", maxWidth: 1240, display: "grid", gridTemplateColumns: "300px minmax(0, 1fr) 340px", gap: 24, alignItems: "start" }}>
+          <div style={{ position: "sticky", top: 24 }}>
+            <CharacterSidebar tab={tab} onSelect={setTab} onSave={handleSave} onLoad={handleLoad} />
+          </div>
+          <div>
+            <AgeHero onAgeUp={handleAgeUp} />
+            {tab === "life" && <LifeDashboard />}
+            {tab === "job" && <JobPanel showAlert={showAlert} />}
+            {tab === "assets" && <AssetsPanel showAlert={showAlert} />}
+            {tab === "relationships" && <RelationshipsPanel showAlert={showAlert} />}
+            {tab === "activities" && <ActivitiesPanel showAlert={showAlert} />}
+          </div>
+          <div style={{ position: "sticky", top: 24 }}>
+            <LifeLog />
+          </div>
+        </div>
+      )}
+
+      {phase === PHASES.LIFE && !wide && (
         <div style={{ width: "100%", maxWidth: 520 }}>
           {tab === "life" && (
             <div>
@@ -1460,7 +1624,7 @@ export default function AnotherLife() {
         <RecapScreen onPlayAgain={handlePlayAgain} mobile={mobile} />
       )}
 
-      <TabBar active={tab} onSelect={setTab} phase={phase} />
+      {!wide && <TabBar active={tab} onSelect={setTab} phase={phase} />}
     </div>
   );
 }
