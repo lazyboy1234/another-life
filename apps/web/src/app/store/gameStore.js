@@ -165,11 +165,43 @@ function moneyToWealth(money) {
   return clamp(Math.round(v));
 }
 
+function eventRequiresMet(req, ctx) {
+  if (!req) return true;
+  // Function form: requires: (ctx) => boolean
+  if (typeof req === "function") {
+    try { return !!req(ctx); } catch { return false; }
+  }
+  // Object form: requires: { kids: true } | { married: true } | { career: 3 }
+  if (typeof req === "object") {
+    for (const [key, need] of Object.entries(req)) {
+      if (key === "kids" || key === "children") {
+        const hasKids = (ctx.children?.length || 0) > 0;
+        if (need ? !hasKids : hasKids) return false;
+      } else if (key === "married") {
+        const isMarried = !!ctx.marriedTo || /married/i.test(ctx.relationship || "");
+        if (need ? !isMarried : isMarried) return false;
+      } else if (key === "career") {
+        const tier = ctx.career?.tier ?? 0;
+        if (tier < need) return false;
+      } else {
+        const val = ctx[key];
+        if (typeof need === "boolean") {
+          if (need ? !val : val) return false;
+        } else if ((val ?? 0) < need) {
+          return false;
+        }
+      }
+    }
+    return true;
+  }
+  return true;
+}
+
 function pickRandomEvent(age, usedIds, ctx) {
   const eligible = LIFE_EVENTS.filter((e) => {
     if (age < e.minAge || age > e.maxAge) return false;
     if (usedIds.includes(e.id)) return false;
-    if (e.requires && !e.requires(ctx)) return false;
+    if (!eventRequiresMet(e.requires, ctx)) return false;
     return true;
   });
   if (!eligible.length) return null;
@@ -199,8 +231,13 @@ function getDeathCause(stats, age) {
 
 function naturalLifeDrift(age, stats, money, career) {
   const yearlyIncome = career.salary || 0;
-  const yearlyExpense = 8000 + age * 120;
-  const moneyDelta = yearlyIncome - yearlyExpense + (Math.random() - 0.5) * 1500;
+  // Minors are dependents: parents cover living costs. They get a small,
+  // never-negative allowance instead of an adult cost-of-living bill.
+  const isDependent = age < 18;
+  const yearlyExpense = isDependent ? 0 : 8000 + age * 120;
+  const moneyDelta = isDependent
+    ? Math.round(Math.random() * 150)
+    : yearlyIncome - yearlyExpense + (Math.random() - 0.5) * 1500;
   const healthDecline =
     age > 60
       ? -1.5 - Math.random() * 0.8
@@ -732,12 +769,15 @@ export const useGameStore = create((set, get) => ({
       const id = getOrCreateDeviceId();
       const state = get();
       const gameState = { ...state, pendingEvent: null, hydrated: true };
-      await fetch(CLOUD_API, {
+      const res = await fetch(CLOUD_API, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id, gameState }),
       });
-    } catch {}
+      return res.ok;
+    } catch {
+      return false;
+    }
   },
 
   loadFromCloud: async () => {
@@ -746,8 +786,11 @@ export const useGameStore = create((set, get) => ({
       const res = await fetch(`${CLOUD_API}?id=${id}`);
       if (!res.ok) return false;
       const data = await res.json();
-      if (data && data.gameState && data.gameState.name) {
-        set({ ...DEFAULT_STATE, ...SLICE_DEFAULT_STATE, ...data.gameState, pendingEvent: null, hydrated: true });
+      // The saves API returns the gameState object directly; older shapes
+      // nested it under .gameState — accept either.
+      const gs = data && data.gameState ? data.gameState : data;
+      if (gs && gs.name) {
+        set({ ...DEFAULT_STATE, ...SLICE_DEFAULT_STATE, ...gs, pendingEvent: null, hydrated: true });
         persistState(get());
         return true;
       }

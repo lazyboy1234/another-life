@@ -441,7 +441,9 @@ export function Layout({ children }: { children: ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
-        <script type="module" src="/src/__create/dev-error-overlay.js"></script>
+        {import.meta.env.DEV ? (
+          <script type="module" src="/src/__create/dev-error-overlay.js"></script>
+        ) : null}
         <link rel="icon" href="/src/__create/favicon.png" />
         {/* AdSense */}
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6411504152179716" crossOrigin="anonymous"></script>

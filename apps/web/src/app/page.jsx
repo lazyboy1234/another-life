@@ -1307,6 +1307,13 @@ export default function AnotherLife() {
     hydrate();
   }, []);
 
+  // Auto-dismiss the notification toast (death is handled separately).
+  useEffect(() => {
+    if (!alert) return;
+    const t = setTimeout(() => setAlert(null), 2600);
+    return () => clearTimeout(t);
+  }, [alert]);
+
   useEffect(() => {
     if (hydrated && name && isAlive) {
       setPhase(PHASES.LIFE);
@@ -1362,8 +1369,12 @@ export default function AnotherLife() {
   };
 
   const handleSave = async () => {
-    await syncToCloud();
-    setAlert({ title: "Saved", msg: "Game saved to cloud! ✅", emoji: "💾" });
+    const ok = await syncToCloud();
+    if (ok) {
+      setAlert({ title: "Saved", msg: "Game saved to cloud! ✅", emoji: "💾" });
+    } else {
+      setAlert({ title: "Saved Locally", msg: "Saved on this device. Cloud sync unavailable.", emoji: "💾" });
+    }
   };
 
   const handleLoad = async () => {

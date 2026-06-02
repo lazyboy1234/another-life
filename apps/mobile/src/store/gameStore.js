@@ -190,11 +190,41 @@ function moneyToWealth(money) {
   return clamp(Math.round(v));
 }
 
+function eventRequiresMet(req, ctx) {
+  if (!req) return true;
+  if (typeof req === "function") {
+    try { return !!req(ctx); } catch { return false; }
+  }
+  if (typeof req === "object") {
+    for (const [key, need] of Object.entries(req)) {
+      if (key === "kids" || key === "children") {
+        const hasKids = (ctx.children?.length || 0) > 0;
+        if (need ? !hasKids : hasKids) return false;
+      } else if (key === "married") {
+        const isMarried = !!ctx.marriedTo || /married/i.test(ctx.relationship || "");
+        if (need ? !isMarried : isMarried) return false;
+      } else if (key === "career") {
+        const tier = ctx.career?.tier ?? 0;
+        if (tier < need) return false;
+      } else {
+        const val = ctx[key];
+        if (typeof need === "boolean") {
+          if (need ? !val : val) return false;
+        } else if ((val ?? 0) < need) {
+          return false;
+        }
+      }
+    }
+    return true;
+  }
+  return true;
+}
+
 function pickRandomEvent(age, usedIds, ctx) {
   const eligible = LIFE_EVENTS.filter((e) => {
     if (age < e.minAge || age > e.maxAge) return false;
     if (usedIds.includes(e.id)) return false;
-    if (e.requires && !e.requires(ctx)) return false;
+    if (!eventRequiresMet(e.requires, ctx)) return false;
     return true;
   });
   if (!eligible.length) return null;
@@ -225,8 +255,12 @@ function getDeathCause(stats, age) {
 function naturalLifeDrift(age, stats, money, career) {
   // Salary income + small expenses
   const yearlyIncome = career.salary || 0;
-  const yearlyExpense = 8000 + age * 120; // grows with age
-  const moneyDelta = yearlyIncome - yearlyExpense + (Math.random() - 0.5) * 1500;
+  // Minors are dependents: parents cover living costs. Small, never-negative allowance.
+  const isDependent = age < 18;
+  const yearlyExpense = isDependent ? 0 : 8000 + age * 120; // grows with age
+  const moneyDelta = isDependent
+    ? Math.round(Math.random() * 150)
+    : yearlyIncome - yearlyExpense + (Math.random() - 0.5) * 1500;
 
   // Natural health decline steepens with age
   const healthDecline =
@@ -1062,8 +1096,9 @@ export const useGameStore = create((set, get) => ({
       const res = await fetch(`${CLOUD_API}?id=${id}`);
       if (!res.ok) return false;
       const data = await res.json();
-      if (data && data.gameState && data.gameState.name) {
-        set({ ...DEFAULT_STATE, ...SLICE_DEFAULT_STATE, ...data.gameState, pendingEvent: null, hydrated: true });
+      const gs = data && data.gameState ? data.gameState : data;
+      if (gs && gs.name) {
+        set({ ...DEFAULT_STATE, ...SLICE_DEFAULT_STATE, ...gs, pendingEvent: null, hydrated: true });
         persistState(get());
         return true;
       }
