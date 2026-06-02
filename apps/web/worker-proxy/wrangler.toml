@@ -1,0 +1,8 @@
+name = "another-life-proxy"
+main = "index.js"
+compatibility_date = "2024-01-01"
+
+routes = [
+  { pattern = "anotherlife.tech/*", zone_id = "016a806f76cdca76ba9efa206e6a0768" },
+  { pattern = "www.anotherlife.tech/*", zone_id = "016a806f76cdca76ba9efa206e6a0768" }
+]

@@ -41,6 +41,20 @@ export const EDUCATION_LEVELS = {
 
 const STORAGE_KEY = "@another_life:save_v2";
 const ARCHIVE_KEY = "@another_life:archive_v2";
+const CLOUD_ID_KEY = "@another_life:cloud_device_id";
+const CLOUD_API = "https://anotherlife.tech/api/saves";
+
+async function getOrCreateDeviceId() {
+  let id = await AsyncStorage.getItem(CLOUD_ID_KEY);
+  if (!id) {
+    id = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+      const r = (Math.random() * 16) | 0;
+      return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+    });
+    await AsyncStorage.setItem(CLOUD_ID_KEY, id);
+  }
+  return id;
+}
 
 // Default state for all system slices — used to reset on new game / resetLife
 const SLICE_DEFAULT_STATE = {
@@ -445,7 +459,8 @@ export const useGameStore = create((set, get) => ({
     if (persisted && persisted.isAlive && persisted.name) {
       set({ ...DEFAULT_STATE, ...SLICE_DEFAULT_STATE, ...persisted, pendingEvent: null, hydrated: true });
     } else {
-      set({ hydrated: true });
+      const loaded = await get().loadFromCloud();
+      if (!loaded) set({ hydrated: true });
     }
   },
 
@@ -694,6 +709,7 @@ export const useGameStore = create((set, get) => ({
     try { tick.royaltyAnnualTick && tick.royaltyAnnualTick(); } catch (e) { console.warn("royaltyAnnualTick", e); }
 
     persistState(get());
+    get().syncToCloud();
 
     return { died: false, hasEvent: !!pendingEvent };
   },
@@ -1025,6 +1041,36 @@ export const useGameStore = create((set, get) => ({
     });
     persistState(get());
     return { ok: true, outcome, emoji };
+  },
+
+  syncToCloud: async () => {
+    try {
+      const id = await getOrCreateDeviceId();
+      const state = get();
+      const gameState = { ...state, pendingEvent: null, hydrated: true };
+      await fetch(CLOUD_API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, gameState }),
+      });
+    } catch {}
+  },
+
+  loadFromCloud: async () => {
+    try {
+      const id = await getOrCreateDeviceId();
+      const res = await fetch(`${CLOUD_API}?id=${id}`);
+      if (!res.ok) return false;
+      const data = await res.json();
+      if (data && data.gameState && data.gameState.name) {
+        set({ ...DEFAULT_STATE, ...SLICE_DEFAULT_STATE, ...data.gameState, pendingEvent: null, hydrated: true });
+        persistState(get());
+        return true;
+      }
+      return false;
+    } catch {
+      return false;
+    }
   },
 
   // Reset only the active life — archive stays

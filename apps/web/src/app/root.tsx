@@ -443,6 +443,8 @@ export function Layout({ children }: { children: ReactNode }) {
         <Links />
         <script type="module" src="/src/__create/dev-error-overlay.js"></script>
         <link rel="icon" href="/src/__create/favicon.png" />
+        {/* AdSense */}
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6411504152179716" crossOrigin="anonymous"></script>
         {LoadFontsSSR ? <LoadFontsSSR /> : null}
       </head>
       <body>
