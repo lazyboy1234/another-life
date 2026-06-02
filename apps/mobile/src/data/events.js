@@ -155,8 +155,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Try to mediate between them",
-        effects: { health: -4, happiness: -8 },
-        outcome: "You are ten years old. This was not your job. They didn't listen. Your stomach hurt for weeks.",
+        effects: { health: -4, happiness: -8, smarts: 5 },
+        outcome: "You are ten years old. This was not your job. They didn't listen. Your stomach hurt for weeks. You did, however, learn more about adult problems than any child should.",
       },
     ],
   },
@@ -360,8 +360,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Coast through with minimum effort",
-        effects: { happiness: 8, smarts: 3 },
-        outcome: "You graduated. Technically. You also partied enough to fill a memoir.",
+        effects: { happiness: 8, smarts: -5 },
+        outcome: "You graduated. Technically. You also partied enough to fill a memoir. The degree says very little about what you actually learned.",
       },
       {
         text: "Skip uni and learn a trade instead",
@@ -430,7 +430,7 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Talk them through it over the phone",
-        effects: { happiness: 3, smarts: 3 },
+        effects: { health: -4, happiness: 3 },
         outcome: "You helped — genuinely. You also got three hours of sleep and spent the next day in a fog.",
       },
       {
@@ -455,8 +455,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Negotiate hard for remote terms",
-        effects: { happiness: 4, smarts: 6 },
-        outcome: "You got the role on your terms. They subtly resented you for it during every all-hands meeting.",
+        effects: { happiness: 4, smarts: 6, looks: -4 },
+        outcome: "You got the role on your terms. They subtly resented you for it during every all-hands meeting, and your face became the least familiar one in the office.",
       },
       {
         text: "Turn it down — stability matters right now",
@@ -485,8 +485,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Stay and keep trying to fix it alone",
-        effects: { health: -5, happiness: -12 },
-        outcome: "Hope is not a strategy. You lost a year and some of yourself in the process.",
+        effects: { health: -5, happiness: -12, smarts: 4 },
+        outcome: "Hope is not a strategy. You lost a year and some of yourself in the process — though you emerged with a very clear picture of what you'll never tolerate again.",
       },
     ],
   },
@@ -500,8 +500,8 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Go all in on the hot coin",
-        effects: { happiness: -12, money: -10 },
-        outcome: "It crashed spectacularly within a month. Your friend has since stopped mentioning it.",
+        effects: { happiness: -12, smarts: 5, money: -10 },
+        outcome: "It crashed spectacularly within a month. Your friend has since stopped mentioning it. You now have an expensive and highly specific financial education.",
       },
       {
         text: "Diversify and invest steadily in index funds",
@@ -730,7 +730,7 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Give space and support from afar",
-        effects: { health: 8, happiness: 5, smarts: 5 },
+        effects: { health: 8, happiness: -5 },
         outcome: "There when needed, never underfoot. Your kid appreciates it. You miss more than you admit.",
       },
       {
@@ -805,8 +805,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "A call is enough — keep the distance",
-        effects: { happiness: 5, smarts: 5 },
-        outcome: "Warm, brief, complete. You remembered why the silence started. Also why you missed them.",
+        effects: { health: -3, happiness: 5 },
+        outcome: "Warm, brief, complete. You remembered why the silence started. Also why you missed them. The call left you more tired than you expected.",
       },
       {
         text: "Politely decline — let it stay a good memory",
@@ -1535,8 +1535,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Stay put and find meaning in mentoring others",
-        effects: { health: 5, happiness: 5, smarts: 5 },
-        outcome: "Noble and practical. The restlessness didn't fully leave. You poured it into someone else's career instead.",
+        effects: { health: 5, happiness: 5, smarts: -4 },
+        outcome: "Noble and practical. The restlessness didn't fully leave. You poured it into someone else's career instead, and found your own edge going a little blunt.",
       },
     ],
   },
@@ -1596,13 +1596,13 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Meet up for drinks",
-        effects: { health: -4, happiness: 12, money: -3000 },
+        effects: { health: -4, happiness: 12, money: -80 },
         outcome: "Three hours vanished. You picked up exactly where you left off. The tab was enthusiastic.",
       },
       {
         text: "Keep it to texts for now",
-        effects: { happiness: 5, smarts: 3 },
-        outcome: "Nice to know they're alive. The conversation petered out after two weeks. Life resumed.",
+        effects: { health: -3, happiness: 5 },
+        outcome: "Nice to know they're alive. The conversation petered out after two weeks. Life resumed. You're left wondering what a real catch-up would have felt like.",
       },
       {
         text: "Leave them on read",
@@ -1813,13 +1813,13 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Accept immediately and step up",
-        effects: { happiness: 10, smarts: 5, money: 12000 },
+        effects: { happiness: -6, smarts: 5, money: 12000 },
         outcome: "New title, new salary, new imposter syndrome. The trifecta. You googled 'how to be a manager' that night.",
       },
       {
         text: "Negotiate harder before accepting",
-        effects: { happiness: 6, smarts: 8, money: 18000 },
-        outcome: "They respected the ask and gave you $6k more. Your colleagues who didn't negotiate will never know.",
+        effects: { health: -5, smarts: 8, money: 18000 },
+        outcome: "They respected the ask and gave you $6k more. The negotiation cost you two sleepless nights and a week of careful relationship management.",
       },
       {
         text: "Turn it down — not ready for the pressure",
@@ -1883,8 +1883,8 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Be genuinely happy for them",
-        effects: { happiness: 8, smarts: 3 },
-        outcome: "Adulthood hits different when your friends start reproducing. You sent a thoughtful gift. It helped.",
+        effects: { health: -3, happiness: 8 },
+        outcome: "Adulthood hits different when your friends start reproducing. You sent a thoughtful gift. It helped — though your bank account felt the gesture.",
       },
       {
         text: "Spiral about your own life timeline",
@@ -2088,8 +2088,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Quietly bury it — tell no one",
-        effects: { happiness: -12, looks: -3, money: -5000 },
-        outcome: "The shame calcified. Your friends heard about a similar scam a year later and you said nothing. The secret cost more than the money did.",
+        effects: { happiness: -12, looks: 5, money: -5000 },
+        outcome: "The shame calcified. Your friends heard about a similar scam a year later and you said nothing — but you kept your dignity intact in public. The secret cost more than the money did.",
       },
     ],
   },
@@ -2164,7 +2164,7 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Vent about it to mutual friends",
-        effects: { happiness: -5, smarts: -3, looks: -5 },
+        effects: { happiness: 4, smarts: -3, looks: -5 },
         outcome: "It felt good for about a day. Then the version of events got back to them, distorted. The friendship was definitely over now, and you'd taken three others down with it.",
       },
     ],
@@ -2209,7 +2209,7 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Deflect with humour and schedule next week",
-        effects: { happiness: -5, smarts: -3, money: -3000 },
+        effects: { happiness: 5, smarts: -3, money: -3000 },
         outcome: "Your therapist sighed. You both knew you'd be back. The joke you made was genuinely funny, though. Small mercies. The bill arrived regardless.",
       },
       {
@@ -2352,19 +2352,19 @@ export const LIFE_EVENTS = [
     requires: {"career":2},
     choices: [
       {
-        text: "Be gracious and collaborative — play the long game",
-        effects: { happiness: 8, smarts: 5, money: 3000 },
-        outcome: "They respected your experience. You respected their energy. Good duo. The raise came six months later. Maturity is, occasionally, its own reward.",
+        text: "Be gracious and collaborate — play the long game",
+        effects: { happiness: -3, smarts: 6, money: 2000 },
+        outcome: "Swallowing your pride stung daily, but the raise came six months later. Maturity is, occasionally, its own reward.",
       },
       {
-        text: "Quietly seethe and do the minimum required",
-        effects: { health: -5, happiness: -10, money: -5000 },
-        outcome: "The bitterness showed. It always shows. The performance review was politely devastating. The bonus did not materialize.",
+        text: "Quietly do the minimum and clock out on time",
+        effects: { health: 4, happiness: -6, money: -3000 },
+        outcome: "You finally stopped overworking, which your body thanked you for — but the bitterness showed, and the bonus didn't materialise.",
       },
       {
         text: "Mentor them aggressively — make yourself indispensable",
         effects: { happiness: -5, smarts: 8, looks: -3 },
-        outcome: "You became their most valuable resource and their most exhausting one. They promoted someone else. You were too useful where you were.",
+        outcome: "You became their most valuable resource and their most exhausting one. They promoted someone else — you were too useful where you were.",
       },
     ],
   },
@@ -2919,8 +2919,8 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Pay off all your debt immediately",
-        effects: { happiness: 10, smarts: 6, money: 8 },
-        outcome: "The weight lifted instantly. You slept differently after that. The opportunity to invest the full sum: gone.",
+        effects: { happiness: 10, smarts: -5, money: 8 },
+        outcome: "The weight lifted instantly. You slept differently after that. The opportunity to invest the full sum: gone. Comfort has a price too.",
       },
       {
         text: "Invest it and pretend it doesn't exist",
@@ -3101,8 +3101,8 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "YOLO the savings in",
-        effects: { happiness: -12, smarts: -5, money: -14 },
-        outcome: "Down 80% by Tuesday. Your coworker conveniently stopped talking about crypto. You conveniently stopped checking your balance.",
+        effects: { happiness: -12, smarts: 6, money: -14 },
+        outcome: "Down 80% by Tuesday. Your coworker conveniently stopped talking about crypto. You conveniently stopped checking your balance. You did, however, become the most financially cautious person in any room.",
       },
       {
         text: "Put $500 in, keep the rest safe",
@@ -3363,8 +3363,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Fake an emergency and ghost the coffee",
-        effects: { happiness: -8, smarts: -3 },
-        outcome: "You avoided the pitch but now you're avoiding them. The friendship dies quietly in a fog of unread texts.",
+        effects: { health: 5, happiness: -8, smarts: -3 },
+        outcome: "You avoided the pitch and the awkward conversation. Now you're avoiding them entirely. The friendship dies quietly in a fog of unread texts — but your afternoon was free.",
       },
     ],
   },
@@ -3913,8 +3913,8 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Actually read the books and have opinions",
-        effects: { happiness: 6, smarts: 10 },
-        outcome: "You became the group's intellectual backbone. Also the one person who kills the vibe by having actual thoughts about the ending.",
+        effects: { happiness: 5, smarts: 10, looks: -3 },
+        outcome: "You became the group's intellectual backbone. Also the one person who kills the vibe by having actual thoughts about the ending. They started scheduling you last on the speaking order.",
       },
       {
         text: "Show up for the wine, skip the reading entirely",
@@ -3993,8 +3993,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Short walk instead — reset without losing the afternoon",
-        effects: { health: 5, happiness: 3, smarts: 3 },
-        outcome: "Twenty minutes around the block. Alertness restored. Knees submitted a formal complaint.",
+        effects: { health: 5, happiness: 3, smarts: 3, looks: -4 },
+        outcome: "Twenty minutes around the block. Alertness restored. Knees submitted a formal complaint, and you returned looking windswept in a way that generously could be called character.",
       },
     ],
   },
@@ -4038,8 +4038,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Ask to review the full list — something might be redundant",
-        effects: { health: 4, happiness: 6, smarts: 5 },
-        outcome: "Your doctor cut two pills. One was genuinely redundant, one required a slightly harder conversation. You left lighter and more confident. Advocate for yourself — it works.",
+        effects: { health: 4, happiness: 6, smarts: 5, money: -200 },
+        outcome: "Your doctor cut two pills. One was genuinely redundant, one required a slightly harder conversation. The extra appointment cost you an afternoon and a co-pay. You left lighter and more confident.",
       },
       {
         text: "Start skipping the ones with the worst side effects",
@@ -4063,8 +4063,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Crawl instead — you know it works",
-        effects: { health: 4, happiness: 3 },
-        outcome: "Efficient and flawless. Nobody clapped. The carpet remains unchallenged.",
+        effects: { health: 4, happiness: -4 },
+        outcome: "Efficient and flawless. Nobody clapped. The carpet remains unchallenged. Your parents exchanged a worried look.",
       },
     ],
   },
@@ -4078,13 +4078,13 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Say 'mama'",
-        effects: { happiness: 10, smarts: 2 },
-        outcome: "Mom cried. Dad pretended he wasn't jealous. He was deeply jealous. A lifelong dynamic is established.",
+        effects: { happiness: 10, smarts: 2, looks: -3 },
+        outcome: "Mom cried. Dad pretended he wasn't jealous. He was deeply jealous. You drooled through the entire triumphant moment and it's on camera forever.",
       },
       {
         text: "Say 'no'",
-        effects: { happiness: 4, smarts: 6 },
-        outcome: "Accurate. Powerful. Your parents exchanged a look that said 'we created a problem.' You'll use this word more than any other.",
+        effects: { health: -3, happiness: 4, smarts: 6 },
+        outcome: "Accurate. Powerful. Your parents exchanged a look that said 'we created a problem.' You'll use this word more than any other, and it will exhaust everyone around you.",
       },
       {
         text: "Say something nobody understands",
@@ -4128,8 +4128,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Keep them secret — some friendships are private",
-        effects: { happiness: 6, smarts: 6 },
-        outcome: "A rich inner world, quietly maintained. Your parents worry less. Mr. Bubbles prefers the privacy anyway.",
+        effects: { health: -3, happiness: 5, smarts: 6 },
+        outcome: "A rich inner world, quietly maintained. Your parents worry less. Mr. Bubbles keeps you up past bedtime with urgent gossip. You are tired and delighted.",
       },
     ],
   },
@@ -4143,8 +4143,8 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Negotiate turns — you swing, they count to thirty",
-        effects: { happiness: 6, smarts: 5 },
-        outcome: "You made a friend. They counted to twenty-six. Close enough. Diplomacy, with rounding.",
+        effects: { health: -3, happiness: 5, smarts: 5 },
+        outcome: "You made a friend. They counted to twenty-six. You got off the swing before you were ready to make good on the deal. Diplomacy has its costs.",
       },
       {
         text: "Refuse to move — possession is nine-tenths of the law",
@@ -4213,8 +4213,8 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Put it under the pillow and go straight to sleep",
-        effects: { happiness: 8, money: 5 },
-        outcome: "Five dollars in the morning. The tooth economy is booming. You did not ask questions.",
+        effects: { happiness: 8, smarts: -4, money: 5 },
+        outcome: "Five dollars in the morning. The tooth economy is booming. You did not ask questions, which will remain your policy on many things in life. Some answers cost more than they're worth.",
       },
       {
         text: "Try to stay awake and catch the fairy in the act",
@@ -4238,8 +4238,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Just your best friends — small, perfect, intentional",
-        effects: { happiness: 12, smarts: 3 },
-        outcome: "You got exactly what you wanted. Including presents specifically chosen by people who know you. The bar is now uncomfortably high for future birthdays.",
+        effects: { health: -4, happiness: 12, smarts: 3 },
+        outcome: "You got exactly what you wanted. Including presents specifically chosen by people who know you. You also stayed up far too late and paid for it the next day at school.",
       },
       {
         text: "Let mom invite whoever she wants",
@@ -4278,8 +4278,8 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Present your rock collection with authority",
-        effects: { happiness: 8, smarts: 5 },
-        outcome: "Three kids wanted to trade. You negotiated coolly. You are a rock mogul and a minor social theorist.",
+        effects: { health: -3, happiness: 8, smarts: 5 },
+        outcome: "Three kids wanted to trade. You negotiated coolly. You are a rock mogul and a minor social theorist. You also carried a very heavy bag all day and your shoulder knows it.",
       },
       {
         text: "Bring your pet hamster for maximum drama",
@@ -4363,8 +4363,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Stay inside with hot chocolate and a book",
-        effects: { happiness: 7, smarts: 5 },
-        outcome: "Warm, cozy, zero frostbite, maximum smugness. You watched the others through the window and felt both superior and quietly jealous.",
+        effects: { health: -3, happiness: 7, smarts: 5 },
+        outcome: "Warm, cozy, zero frostbite, maximum smugness. You watched the others through the window and felt both superior and quietly jealous. The FOMO sat in your chest all afternoon.",
       },
     ],
   },
@@ -4553,8 +4553,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Wave but keep your distance",
-        effects: { health: 5, happiness: 4 },
-        outcome: "Friendly but boundaried. They still wave. It still matters. You also still get to nap undisturbed at 2pm, which also matters.",
+        effects: { health: 4, happiness: 4, smarts: -4 },
+        outcome: "Friendly but boundaried. They still wave. It still matters. You also spend more time wondering what they're up to than you'd ever admit, which occupies mental space you could have used for other things.",
       },
       {
         text: "Invite them in for supervised craft afternoons",
@@ -4723,8 +4723,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Sway gently in your chair, eyes closed",
-        effects: { health: 4, happiness: 8 },
-        outcome: "The music moved through you. You were 25 again, just for a moment. Nobody filmed it, and that felt right too.",
+        effects: { health: 4, happiness: 8, looks: -4 },
+        outcome: "The music moved through you. You were 25 again, just for a moment. Nobody filmed it, and that felt right too. You also fell slightly asleep and your head drooped, which the grandkids filmed instead.",
       },
     ],
   },
@@ -4768,8 +4768,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Channel the feeling into actually acing the lab",
-        effects: { happiness: 5, smarts: 8 },
-        outcome: "Nothing impresses like competence. You got the highest mark in the class. They noticed. It was a very good week.",
+        effects: { health: -3, happiness: 5, smarts: 8 },
+        outcome: "Nothing impresses like competence. You got the highest mark in the class. They noticed. You also lay awake until 2am every night that week, vibrating with nervous energy. It was a very good and very exhausting week.",
       },
     ],
   },
@@ -4788,8 +4788,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Just ask them normally like a human",
-        effects: { happiness: 8, smarts: 5 },
-        outcome: "They appreciated the honesty. No spectacle needed. Your friends thought you were either brave or boring. Both are fine.",
+        effects: { happiness: 8, smarts: 5, looks: -3 },
+        outcome: "They appreciated the honesty. No spectacle needed. Your friends thought you were either brave or boring. Both are fine, though the rumour that you were too cheap to try a real proposal circulated for a week.",
       },
       {
         text: "Skip prom entirely",
@@ -4883,8 +4883,8 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Leave before it gets worse",
-        effects: { happiness: 4, smarts: 8 },
-        outcome: "Smart. Three people got grounded. You were not one of them. You also missed what everyone later described as the best two hours of the year.",
+        effects: { happiness: 4, smarts: 8, looks: -4 },
+        outcome: "Smart. Three people got grounded. You were not one of them. You also missed what everyone later described as the best two hours of the year, and you will hear about it for the rest of high school.",
       },
       {
         text: "Stay and try to manage the chaos",
@@ -4963,8 +4963,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Stick to covers — play it safe",
-        effects: { happiness: 6, smarts: 4 },
-        outcome: "Solid set. Nobody threw anything. Nobody discovered you either. That's the full price of safe.",
+        effects: { happiness: 6, smarts: 4, looks: -3 },
+        outcome: "Solid set. Nobody threw anything. Nobody discovered you either. You spent the drive home in a quiet that felt exactly like a missed chance. That's the full price of safe.",
       },
     ],
   },
@@ -5078,8 +5078,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Rush through it — ready for what's next",
-        effects: { happiness: 5, smarts: 6 },
-        outcome: "Eyes forward. The future was calling louder than nostalgia. You missed the moment but gained momentum. Whether that was the right call remains genuinely open.",
+        effects: { health: -3, happiness: 5, smarts: 6 },
+        outcome: "Eyes forward. The future was calling louder than nostalgia. You missed the moment but gained momentum. The weight of what you didn't feel doesn't hit you until a year later. Whether that was the right call remains genuinely open.",
       },
     ],
   },
@@ -5609,12 +5609,12 @@ export const LIFE_EVENTS = [
       {
         text: "Own it — laugh at yourself publicly",
         effects: { happiness: 8, smarts: -4, looks: 6 },
-        outcome: "You became the legend who didn't care. Respect multiplied. You also replayed it 200 times privately.",
+        outcome: "You became the legend who didn't care. Respect multiplied. You also replayed it 200 times privately and learned nothing useful.",
       },
       {
         text: "Beg them to delete it",
-        effects: { happiness: -8, smarts: -4, looks: -3 },
-        outcome: "The Streisand effect is real. It spread faster. Your dignity left the building.",
+        effects: { happiness: -6, smarts: 4, looks: -3 },
+        outcome: "The Streisand effect is real — it spread faster. But you learned exactly how the internet works, the hard and permanent way.",
       },
     ],
   },
@@ -5674,12 +5674,12 @@ export const LIFE_EVENTS = [
       {
         text: "Love it unconditionally and name it",
         effects: { happiness: 12, smarts: -3, money: -800 },
-        outcome: "You named it Gerald. Gerald got you through senior year. Gerald also needed two repairs you couldn't afford.",
+        outcome: "You named it Gerald. Gerald got you through senior year — and needed two repairs you couldn't afford.",
       },
       {
-        text: "Complain it's not good enough",
-        effects: { happiness: -6, smarts: -5, looks: -3 },
-        outcome: "Your parents reminded you they walked uphill both ways. You kept the car and kept complaining.",
+        text: "Refuse it and save for something better",
+        effects: { happiness: -8, smarts: 5, money: 1500 },
+        outcome: "A carless, bitter year — but you stayed disciplined and ended it with real money toward a car that didn't rattle.",
       },
     ],
   },
@@ -5843,8 +5843,8 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Play it safe — execute the fundamentals",
-        effects: { health: 5, happiness: 5, smarts: 3 },
-        outcome: "Solid, reliable, invisible. Your team appreciated it. No one made a highlight reel of your choices. You were fine with that.",
+        effects: { health: 5, happiness: 5, smarts: 3, looks: -4 },
+        outcome: "Solid, reliable, invisible. Your team appreciated it. No one made a highlight reel of your choices. You spent the post-game celebration slightly to the side of the glory, which you told yourself was fine.",
       },
       {
         text: "Go for broke — make the big play",
@@ -6053,8 +6053,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Use it mostly for the camera — document everything",
-        effects: { happiness: 7, smarts: 4, looks: 3 },
-        outcome: "Two thousand blurry photos in a month. Some were actually good. You developed an eye. Storage suffered.",
+        effects: { health: -3, happiness: 7, smarts: 4 },
+        outcome: "Two thousand blurry photos in a month. Some were actually good. You developed an eye. You also walked into three separate objects staring at the screen.",
       },
     ],
   },
@@ -6273,8 +6273,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Double down — confidence is a strategy",
-        effects: { happiness: -5, smarts: -6, looks: -3 },
-        outcome: "The lie got bigger. Then it collapsed. Spectacular public failure. You learned that confidence requires a foundation.",
+        effects: { health: 2, happiness: -5, smarts: -6, looks: -3 },
+        outcome: "The lie got bigger. Then it collapsed. Spectacular public failure. You at least got a brief rush from the audacity before it fell apart.",
       },
       {
         text: "Claim you left it at home — buy time",
@@ -6318,13 +6318,13 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Present a detailed PowerPoint with bullet points",
-        effects: { happiness: 6, smarts: 8, money: 5 },
-        outcome: "They were so impressed they agreed to a raise. You also spent four hours on a presentation for $5. Economist brain: developing.",
+        effects: { health: -4, happiness: 6, smarts: 8, money: 5 },
+        outcome: "They were so impressed they agreed to a raise. You also spent four hours on a presentation for $5, which wiped out your entire Friday afternoon. Economist brain: developing.",
       },
       {
         text: "Go on full chore strike until demands are met",
-        effects: { happiness: -5, smarts: -4, money: -2 },
-        outcome: "They called your bluff. Added new chores as consequence. You caved in 48 hours. Negotiation requires leverage.",
+        effects: { health: 3, happiness: -5, smarts: -4, money: -2 },
+        outcome: "They called your bluff. Added new chores as consequence. You did enjoy 48 hours of doing absolutely nothing. Then you caved. Negotiation requires leverage.",
       },
       {
         text: "Offer to take on extra chores for extra pay",
@@ -6448,8 +6448,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Like something back and let fate work",
-        effects: { happiness: 4, smarts: 5 },
-        outcome: "The slow game. Respectful. Also maddening. Nothing happened for two more weeks. Then something did.",
+        effects: { health: -3, happiness: 4, smarts: 5 },
+        outcome: "The slow game. Respectful. Also maddening. You spent two weeks refreshing their profile at midnight. Nothing happened, then something did.",
       },
       {
         text: "Overthink it into paralysis and do nothing",
@@ -6503,8 +6503,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Exchange numbers but keep expectations low",
-        effects: { happiness: 4, smarts: 5 },
-        outcome: "The texting thinned out by October. The friendship outlasted the feelings. Unexpected, but good.",
+        effects: { health: -2, happiness: 4, smarts: 5 },
+        outcome: "The texting thinned out by October. The friendship outlasted the feelings. You spent more nights than expected staring at your phone waiting for a reply. Unexpected, but good.",
       },
     ],
   },
@@ -6523,8 +6523,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Deny everything — aggressively",
-        effects: { happiness: -10, looks: -4 },
-        outcome: "They had screenshots. SCREENSHOTS. The denial added a second, bonus punishment. Dignity left the building.",
+        effects: { health: 2, happiness: -10, looks: -4 },
+        outcome: "They had screenshots. SCREENSHOTS. The denial added a second, bonus punishment. At least the outrage burned some adrenaline. Dignity left the building.",
       },
       {
         text: "Come clean quickly and redirect to the door",
@@ -6698,8 +6698,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Deny everything aggressively",
-        effects: { happiness: -10, smarts: -6, looks: -3 },
-        outcome: "They had evidence. Your denial upgraded the punishment. Zero plus a parent meeting plus a lecture about integrity.",
+        effects: { health: 2, happiness: -10, smarts: -6, looks: -3 },
+        outcome: "They had evidence. The denial upgraded your punishment. The indignation at least kept you warm during the parent meeting. Zero, plus a conference, plus a lecture on integrity.",
       },
       {
         text: "Come clean immediately and ask for a retake",
@@ -6898,8 +6898,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Stay in the back where you can breathe",
-        effects: { health: 5, happiness: 7 },
-        outcome: "You could actually hear the music. Novel concept at a concert. You also watched everyone else lose their minds from a safe distance.",
+        effects: { health: 5, happiness: 7, smarts: -3 },
+        outcome: "You could actually hear the music. Novel concept at a concert. You also watched everyone else lose their minds and spent the next week wondering if you played it too safe.",
       },
       {
         text: "Find a spot at the side — great view, easy escape",
@@ -6918,8 +6918,8 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Let them in — accept the guidance",
-        effects: { happiness: 8, smarts: 10 },
-        outcome: "They changed your trajectory. You still email them years later. It felt uncomfortable for the first month. Push through.",
+        effects: { health: -3, happiness: 8, smarts: 10 },
+        outcome: "They changed your trajectory. You still email them years later. It felt uncomfortable for the first month, cost you some lunch breaks, and was worth every one.",
       },
       {
         text: "Keep your walls up — too much, too fast",
@@ -6948,8 +6948,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Drive away and pray nobody saw",
-        effects: { happiness: -10, smarts: -6, money: -800 },
-        outcome: "The parking lot camera saw. Your insurance premium saw. Your parents saw. Hit and run has consequences that compound.",
+        effects: { health: 3, happiness: -10, smarts: -6, money: -800 },
+        outcome: "The parking lot camera saw. Your insurance premium saw. Your parents saw. Hit and run has consequences that compound. You at least enjoyed thirty guilt-soaked minutes of false hope.",
       },
       {
         text: "Find the owner and handle it in person, off the books",
@@ -7093,8 +7093,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Send it to your ex at 1am with no context",
-        effects: { happiness: -10, smarts: -5, looks: -5 },
-        outcome: "They left you on read. The playlist was genuinely fire though, and that's the saddest part.",
+        effects: { health: 2, happiness: -10, smarts: -5, looks: -5 },
+        outcome: "They left you on read. The playlist was genuinely fire though, and the brief moment of hitting send felt like agency. That's the saddest part.",
       },
       {
         text: "Post it publicly and let the algorithm do the rest",
@@ -7193,8 +7193,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Pretend everything is fine and search quietly",
-        effects: { health: -5, happiness: -8, smarts: -3 },
-        outcome: "Gerald turns up inside Tommy Perkins's lunchbox three hours later. Nobody is eating the tuna. Nobody is eating anything.",
+        effects: { health: -5, happiness: -8, smarts: -3, looks: 4 },
+        outcome: "Gerald turns up inside Tommy Perkins's lunchbox three hours later. Nobody is eating the tuna. Nobody is eating anything. You did maintain an impressive poker face the entire morning.",
       },
       {
         text: "Heroically announce the search and rally the class",
@@ -7408,8 +7408,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Dare it to show itself",
-        effects: { health: -100, happiness: -50 },
-        outcome: "It does. Turns out it was a very large raccoon. This is the last entry in your diary.",
+        effects: { health: -8, happiness: -4, smarts: 3 },
+        outcome: "A very large raccoon emerges from behind the bedskirt. You scream. Your parents find it mildly funny. You do not find it funny. You do learn, permanently, to check under the bed before bed.",
       },
     ],
   },
@@ -7558,8 +7558,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Pretend the note isn't yours",
-        effects: { happiness: -5, smarts: -8, looks: -3 },
-        outcome: "Your handwriting has a signature star where the 'i' should be. It is clearly yours. Mr. Delacroix simply waits.",
+        effects: { health: 3, happiness: -5, smarts: -8, looks: -3 },
+        outcome: "Your handwriting has a signature star where the 'i' should be. It is clearly yours. Mr. Delacroix simply waits. Your blood pressure, at least, gave you an excellent cardiovascular workout.",
       },
       {
         text: "Own it with complete, unexplained confidence",
@@ -7638,8 +7638,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Pretend Bubbles is sleeping — buy yourself some time",
-        effects: { health: -3, happiness: -10, smarts: -8 },
-        outcome: "This works for approximately four hours before the smell makes it untenable. The intervention is worse for the delay.",
+        effects: { health: -3, happiness: -10, smarts: -8, looks: 3 },
+        outcome: "This works for approximately four hours before the smell makes it untenable. The intervention is worse for the delay. You did spend those four hours in blissful, if delusional, denial.",
       },
       {
         text: "Hold a full funeral service with remarks",
@@ -7663,8 +7663,8 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Spell it confidently — commit to the version in your head",
-        effects: { happiness: -10, smarts: -5, looks: -8 },
-        outcome: "You miss on the second 's.' The auditorium is simultaneously quiet and devastating. Your confidence was not the issue.",
+        effects: { health: 3, happiness: -10, smarts: -5, looks: -8 },
+        outcome: "You miss on the second 's.' The auditorium is simultaneously quiet and devastating. Your confidence, at least, projected beautifully on the way down.",
       },
       {
         text: "Ask for it in a sentence and buy yourself time",
@@ -7713,8 +7713,8 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Take the dare — the fence is probably climbable",
-        effects: { health: -100, happiness: -50 },
-        outcome: "The fence is taller than it looked and the pool is smaller than the jump required. Your birthday party era ends here.",
+        effects: { health: -12, happiness: -5, looks: 4 },
+        outcome: "The fence is taller than it looked and the pool is smaller than the jump required. You land badly and become briefly legendary for the wrong reasons. The story outlives the bruises.",
       },
       {
         text: "Decline and absorb the mild social cost",
@@ -8158,8 +8158,8 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Engage sincerely",
-        effects: { happiness: 5, smarts: 8 },
-        outcome: "A surprisingly good conversation. You learn your parent was also lost at fifteen. Annoying but humanizing. You now owe them a real answer about college.",
+        effects: { health: -3, happiness: 5, smarts: 8 },
+        outcome: "A surprisingly good conversation. You learn your parent was also lost at fifteen. Annoying but humanizing. You now owe them a real answer about college, and they will collect.",
       },
       {
         text: "Give vague, optimistic answers",
@@ -8168,8 +8168,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Get defensive and storm off",
-        effects: { happiness: -8, smarts: -3 },
-        outcome: "You feel victorious in your room for about four minutes, then just sort of guilty. The conversation is rescheduled. It will be longer.",
+        effects: { health: 4, happiness: -8, smarts: -3 },
+        outcome: "You feel victorious in your room for about four minutes, then just sort of guilty. The conversation is rescheduled. It will be longer. You did at least get a solid stomp down the hallway out of it.",
       },
     ],
   },
@@ -8188,8 +8188,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Look away and take your honest C-minus",
-        effects: { happiness: 5, smarts: 8 },
-        outcome: "A C-minus, entirely your own, which feels weirdly better than you expected. You also now know which eleven chapters you should probably read.",
+        effects: { health: -3, happiness: 5, smarts: 8 },
+        outcome: "A C-minus, entirely your own, which feels weirdly better than you expected. You also now know which eleven chapters you should probably read, which cost you two sleepless catch-up nights.",
       },
       {
         text: "Report the offer to the teacher",
@@ -8233,8 +8233,8 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Climb it to impress everyone",
-        effects: { health: -100, happiness: 5 },
-        outcome: "The roof does not hold. You were right that it was structurally questionable. This is the last thing you are right about.",
+        effects: { health: -12, happiness: 5, smarts: -6 },
+        outcome: "The roof holds, barely. You are briefly a legend with scrapes on both palms. You make an enthusiastic case for luck being a skill. It is not a skill.",
       },
       {
         text: "Refuse and stand firm",
@@ -8243,8 +8243,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Suggest the parking garage next door instead",
-        effects: { happiness: 8, smarts: 5 },
-        outcome: "You redirect the group to the parking garage. Same vibes, three fewer floors of structural ambiguity. Leadership is mostly just redirecting energy.",
+        effects: { health: -3, happiness: 8, smarts: 5 },
+        outcome: "You redirect the group to the parking garage. Same vibes, three fewer floors of structural ambiguity. You also twist your ankle on a concrete curb on the way up, which no one will let you forget.",
       },
     ],
   },
@@ -8483,8 +8483,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Ask the loud chewer for a desk tour tip",
-        effects: { health: 5, happiness: 6, smarts: 3 },
-        outcome: "He turns out to be the most knowledgeable person in the building. The chewing is a burden you now carry with full context, which is somehow worse and better simultaneously.",
+        effects: { health: 5, happiness: 6, smarts: 3, looks: -4 },
+        outcome: "He turns out to be the most knowledgeable person in the building. The chewing is a burden you now carry with full context, which is somehow worse and better simultaneously. You spend the rest of the day wearing a fixed, listening smile that leaves your jaw aching.",
       },
     ],
   },
@@ -8883,7 +8883,7 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Talk them through it on the phone instead",
-        effects: { health: 5, happiness: 4, smarts: 5 },
+        effects: { health: 5, happiness: 4, smarts: 5, looks: -3 },
         outcome: "It's good enough. They feel heard. You stay in bed. You get some sleep, which is also a form of love — and you remain slightly aware that you chose the form of love that was more convenient for you.",
       },
       {
@@ -8903,8 +8903,8 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Use the last 4% to call someone in the group",
-        effects: { health: 5, happiness: 6, smarts: 4 },
-        outcome: "Your friend answers, finds you on Find My, and you're reunited outside the correct bar with six minutes to spare before last call. The phone dies mid-celebration, which is the correct ending.",
+        effects: { health: 5, happiness: 6, smarts: 4, looks: -3 },
+        outcome: "Your friend answers, finds you on Find My, and you're reunited outside the correct bar with six minutes to spare before last call. The phone dies mid-celebration. You also look slightly haggard from the twenty-minute solo wander. That's the correct ending.",
       },
       {
         text: "Ask a stranger for directions and trust a human",
@@ -8913,8 +8913,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Wander confidently in a seemingly correct direction",
-        effects: { health: -10, happiness: -6, money: -40 },
-        outcome: "Confident wandering lands you two neighborhoods over and eventually in a cab you didn't budget for. You arrive after last call, sober enough to feel the full humiliation.",
+        effects: { health: -10, happiness: -6, smarts: 3, money: -40 },
+        outcome: "Confident wandering lands you two neighborhoods over and eventually in a cab you didn't budget for. You arrive after last call, sober enough to feel the full humiliation. You did learn, empirically, that confidence is not a compass.",
       },
     ],
   },
@@ -8968,8 +8968,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Keep waiting for the genuinely right moment",
-        effects: { health: -5, happiness: -8 },
-        outcome: "Another six months pass. The ring develops a small dent from all the times you've nervously checked if it's still there. Your partner has started circling dates in magazines with a highlighter.",
+        effects: { health: -5, happiness: -8, smarts: 3 },
+        outcome: "Another six months pass. The ring develops a small dent from all the times you've nervously checked if it's still there. Your partner has started circling dates in magazines with a highlighter. You've given yourself more time to plan — though you're no closer to doing it.",
       },
     ],
   },
@@ -9453,8 +9453,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Start talking to your kid about trade school",
-        effects: { happiness: 6, smarts: 3, money: 5000 },
-        outcome: "Your eight-year-old says 'what's a trade?' and you realize you have ten years to figure out how to explain the economy — but at least you're ahead.",
+        effects: { happiness: 6, smarts: 3, money: -500 },
+        outcome: "Your eight-year-old says 'what's a trade?' and you realize you have ten years to figure out how to explain the economy. You spend the afternoon researching programs and have a long conversation that costs you nothing except an evening and a small stack of library books.",
       },
     ],
   },
@@ -9633,8 +9633,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Don't respond — let it be a nice thought",
-        effects: { happiness: 5, smarts: 3 },
-        outcome: "Some doors are better kept closed. You feel wise and only a little cowardly, which is an acceptable ratio.",
+        effects: { health: -3, happiness: 5, smarts: 3 },
+        outcome: "Some doors are better kept closed. You feel wise and only a little cowardly, which is an acceptable ratio. The wondering, however, takes up a quiet corner of your mind for longer than you'd prefer.",
       },
       {
         text: "Meet for coffee, no expectations",
@@ -9803,8 +9803,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Make it competitive — first catch wins",
-        effects: { health: 5, happiness: 6 },
-        outcome: "You both catch something. The competition is gentle and the victory is shared in a way that makes 'winning' beside the point.",
+        effects: { health: 5, happiness: 6, smarts: -4 },
+        outcome: "You both catch something. The competition is gentle and the victory is shared in a way that makes 'winning' beside the point. Later you realize you were so focused on the catch that you didn't ask any of the questions you'd been saving up.",
       },
     ],
   },
@@ -9878,8 +9878,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Ride steadily and enjoy the view",
-        effects: { health: 5, happiness: 12 },
-        outcome: "You arrive at the summit overlook with your pulse at a respectable rate and the whole valley below you. Some restraint rewards itself.",
+        effects: { health: 5, happiness: 12, money: -15 },
+        outcome: "You arrive at the summit overlook with your pulse at a respectable rate and the whole valley below you. You pull over for coffee at the overlook stand. Some restraint rewards itself — at mild expense.",
       },
       {
         text: "Pull over and take photos instead",
@@ -9938,13 +9938,13 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Write it only for your family",
-        effects: { happiness: 12, smarts: 5 },
-        outcome: "Your grandchildren read it in forty years and finally understand where the stubbornness comes from. You'll never know, which is probably for the best.",
+        effects: { health: -4, happiness: 12, smarts: 5 },
+        outcome: "Your grandchildren read it in forty years and finally understand where the stubbornness comes from. You'll never know, which is probably for the best. The evenings bent over the keyboard take a toll on your back that your doctor mentions with increasing frequency.",
       },
       {
         text: "Abandon it after one page",
-        effects: { happiness: -5, smarts: -3 },
-        outcome: "The document is saved as 'memoir draft 1 FINAL real.docx' and never opened again. The stories stay locked in, growing better with age, told only at dinner.",
+        effects: { happiness: -5, smarts: -3, money: 200 },
+        outcome: "The document is saved as 'memoir draft 1 FINAL real.docx' and never opened again. The stories stay locked in, growing better with age, told only at dinner. You spend the freed evenings on something that actually pays — which is its own kind of logic.",
       },
     ],
   },
@@ -9988,8 +9988,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Keep it brief and gracious",
-        effects: { happiness: 8, looks: 5 },
-        outcome: "Two minutes, two jokes, one clean exit. Elegant, like the best version of everything you've done here.",
+        effects: { happiness: 8, smarts: -3, looks: 5 },
+        outcome: "Two minutes, two jokes, one clean exit. Elegant, like the best version of everything you've done here. You leave wondering if brevity cost you something genuine — some acknowledgment that belonged in the room.",
       },
       {
         text: "Quietly panic and reconsider retiring",
@@ -10048,8 +10048,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Deny the recording is accurate",
-        effects: { health: -5, happiness: -8 },
-        outcome: "Your partner remains in the guest room. The recording is sent to two family members. You have created a narrative that will be retold at your expense for decades.",
+        effects: { health: -5, happiness: -8, smarts: 3 },
+        outcome: "Your partner remains in the guest room. The recording is sent to two family members. You have created a narrative that will be retold at your expense for decades. On the other hand, you've had more practice constructing an airtight alibi — for all the good it does you.",
       },
     ],
   },
@@ -10173,8 +10173,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Demand to see a senior physician",
-        effects: { health: -5, money: -150 },
-        outcome: "The senior physician is the same age as her, also calls you 'young man,' and charges a specialist copay. You feel correctly humbled.",
+        effects: { health: -5, smarts: 3, money: -150 },
+        outcome: "The senior physician is the same age as her, also calls you 'young man,' and charges a specialist copay. You feel correctly humbled — and at least you learned something about your own assumptions.",
       },
       {
         text: "Smile, comply, and quietly get a second opinion later",
@@ -10453,13 +10453,13 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Lie still and call for help",
-        effects: { health: -5, happiness: -8 },
-        outcome: "You are bruised and your pride is bruised worse, but you are examined, cleared, and given a non-slip mat with great ceremony.",
+        effects: { health: -5, happiness: -8, smarts: 5 },
+        outcome: "You are bruised and your pride is bruised worse, but you are examined, cleared, and given a non-slip mat with great ceremony. Calling for help was the right call — and you know it, even if you'd rather not.",
       },
       {
         text: "Get up and say nothing to anyone",
-        effects: { health: -15, happiness: -5 },
-        outcome: "Three days later the pain insists you tell someone, and the something-something they find on the X-ray requires a stern conversation and a longer recovery.",
+        effects: { health: -15, happiness: -5, money: 200 },
+        outcome: "Three days later the pain insists you tell someone, and the something-something they find on the X-ray requires a stern conversation and a longer recovery. You saved a night's drama and spent several weeks paying for it — though no one will ever say 'I told you so' directly to your face.",
       },
       {
         text: "Install grab bars the next morning",
@@ -10493,8 +10493,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Go long. Very long.",
-        effects: { happiness: -8, smarts: -5 },
-        outcome: "Forty minutes later, three children are asleep, the potato salad has warmed, and your cousin's husband was right to reach for his phone.",
+        effects: { happiness: -8, smarts: -5, money: 10 },
+        outcome: "Forty minutes later, three children are asleep, the potato salad has warmed, and your cousin's husband was right to reach for his phone. On the bright side, your cousin's husband offers you $10 to stop, which you pocket with dignity.",
       },
     ],
   },
@@ -10558,8 +10558,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Sit on the dock and watch the others swim",
-        effects: { health: 5, happiness: 10 },
-        outcome: "You have a perfect view of everything and the sunlight on the water is the same sunlight it has always been. You wonder, only a little, what you're saving yourself for.",
+        effects: { health: 5, happiness: 10, smarts: -3 },
+        outcome: "You have a perfect view of everything and the sunlight on the water is the same sunlight it has always been. You wonder, only a little, what you're saving yourself for. The wondering has a way of sitting with you longer than you expect.",
       },
       {
         text: "Jump in from the dock",
@@ -10738,8 +10738,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Deny everything and accuse them of sleepwalking",
-        effects: { happiness: -8, smarts: -10 },
-        outcome: "They have a security camera. This information is delivered calmly, over tea. The spatula is never mentioned again. The footage, however, is.",
+        effects: { happiness: -8, smarts: -10, money: 50 },
+        outcome: "They have a security camera. This information is delivered calmly, over tea. The spatula is never mentioned again. The footage, however, is. They do let you keep the spatula, which is the single upside of the encounter.",
       },
     ],
   },
@@ -10998,8 +10998,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Pretend it isn't there",
-        effects: { health: -5, happiness: -6, smarts: -6 },
-        outcome: "The emu follows you to the mailbox, to the car, and to work, where it sits in the parking lot for three hours and achieves more than you do.",
+        effects: { health: -5, happiness: -6, smarts: -6, money: 20 },
+        outcome: "The emu follows you to the mailbox, to the car, and to work, where it sits in the parking lot for three hours and achieves more than you do. A neighbor pays you twenty dollars to photograph it with their kid, which is the only thing to go right today.",
       },
       {
         text: "Take a selfie and post it to find the owner",
@@ -11363,8 +11363,8 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Enter your details — free currency is free currency",
-        effects: { happiness: -10, smarts: -8, money: -80 },
-        outcome: "Your account is emptied, renamed 'xX_HaX0r_Xx', and your character wears nothing but shame. At least you know now.",
+        effects: { health: 5, happiness: -10, smarts: -8, money: -80 },
+        outcome: "Your account is emptied, renamed 'xX_HaX0r_Xx', and your character wears nothing but shame. At least you know now — and the story is genuinely funny three years later, which you discover when you finally tell it.",
       },
       {
         text: "Close the tab and say nothing",
@@ -11413,8 +11413,8 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Keep swiping — the algorithm will reward persistence",
-        effects: { health: -5, happiness: -8, smarts: -5 },
-        outcome: "The algorithm rewards your persistence with a premium subscription upsell. You feel seen in a way that is not flattering.",
+        effects: { health: -5, happiness: -8, smarts: -5, money: 10 },
+        outcome: "The algorithm rewards your persistence with a premium subscription upsell. You feel seen in a way that is not flattering. You do, however, find a discount code in a Reddit thread that saves you ten dollars.",
       },
       {
         text: "Delete the app and try meeting people in person",
@@ -11448,8 +11448,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Invest big — your roommate seems very sure",
-        effects: { happiness: -15, smarts: -8, money: -1500 },
-        outcome: "SQUIDCOIN hits zero in eleven days. Your roommate moves to Bali and stops answering texts. You move to a cheaper apartment.",
+        effects: { health: 4, happiness: -15, smarts: -8, money: -1500 },
+        outcome: "SQUIDCOIN hits zero in eleven days. Your roommate moves to Bali and stops answering texts. You move to a cheaper apartment — which, it turns out, has better natural light and neighbors who make you feel less bad about your decisions.",
       },
       {
         text: "Do deep research, then pass — and document everything",
@@ -11473,8 +11473,8 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Pitch it quietly to local businesses — keep it small",
-        effects: { happiness: 6, smarts: 5, money: 400 },
-        outcome: "Three businesses pay you modest retainers. The work is dull but reliable. You've traded ambition for a standing desk and a full fridge.",
+        effects: { health: -4, happiness: 6, smarts: 5, money: 400 },
+        outcome: "Three businesses pay you modest retainers. The work is dull but reliable. You've traded ambition for a standing desk and a full fridge — and every weekend you could have spent sleeping.",
       },
       {
         text: "Quit your day job and go all-in immediately",
@@ -11488,7 +11488,7 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Keep it as a slow side income while staying employed",
-        effects: { happiness: 5, smarts: 6, money: 300 },
+        effects: { health: -5, happiness: 5, smarts: 6, money: 300 },
         outcome: "Quietly profitable, chronically sleep-deprived. You've cracked the rarest code, at the cost of every free evening you own.",
       },
     ],
@@ -11508,13 +11508,13 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Ignore it — nothing bad has happened yet",
-        effects: { smarts: -8, money: -400 },
-        outcome: "Six weeks later, someone buys $400 in gift cards using your details. Turns out 'yet' was doing a lot of heavy lifting.",
+        effects: { happiness: 5, smarts: -8, money: -400 },
+        outcome: "Six weeks later, someone buys $400 in gift cards using your details. Turns out 'yet' was doing a lot of heavy lifting. The week before the fraud, at least, was blissfully ignorant.",
       },
       {
         text: "Join the class-action lawsuit — make them pay",
-        effects: { happiness: 3, smarts: 3, money: 15 },
-        outcome: "Three years later you receive a check for $15.42 and a settlement email written by someone who has never met a human being.",
+        effects: { health: -4, happiness: 3, smarts: 3, money: 15 },
+        outcome: "Three years later you receive a check for $15.42 and a settlement email written by someone who has never met a human being. The years of waiting and the occasional lawyer update did nothing for your blood pressure.",
       },
     ],
   },
@@ -11528,7 +11528,7 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Cancel four subscriptions — ruthlessly",
-        effects: { happiness: 5, smarts: 5, money: 600 },
+        effects: { health: -4, happiness: 5, smarts: 5, money: 600 },
         outcome: "You immediately want to watch something only available on the cancelled ones. You're saving money and suffering for it. This is adulthood.",
       },
       {
@@ -11553,13 +11553,13 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Click the link — it does look official",
-        effects: { happiness: -15, smarts: -10, money: -2500 },
-        outcome: "You are now funding someone's operation in a time zone you've never visited. Your bank is very sympathetic. The money is not coming back.",
+        effects: { health: 5, happiness: -15, smarts: -10, money: -2500 },
+        outcome: "You are now funding someone's operation in a time zone you've never visited. Your bank is very sympathetic. The money is not coming back. You do, at minimum, become the most vigilant person in your family's group chat for the next decade.",
       },
       {
         text: "Call the bank's official number to verify first",
-        effects: { happiness: 3, smarts: 8 },
-        outcome: "You spend forty minutes on hold. The rep confirms it's a scam and sounds wearily impressed. Forty minutes is cheaper than $2,500.",
+        effects: { health: -3, happiness: 3, smarts: 8 },
+        outcome: "You spend forty minutes on hold. The rep confirms it's a scam and sounds wearily impressed. Forty minutes is cheaper than $2,500 — though not by as much as you'd like.",
       },
       {
         text: "Forward it to your group chat and tag it as a scam",
@@ -11633,8 +11633,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Eat the cheese and leave early",
-        effects: { health: 5, happiness: 8 },
-        outcome: "It was a Manchego and it asked nothing of you. Objectively the correct decision. You still think about it sometimes.",
+        effects: { health: 5, happiness: 8, smarts: -3 },
+        outcome: "It was a Manchego and it asked nothing of you. Objectively the correct decision — though you missed the pitch that, against all odds, your friend later insists actually made sense.",
       },
       {
         text: "Ask pointed questions about the utility, loudly",
@@ -11678,8 +11678,8 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Move 20% of your retirement savings in",
-        effects: { happiness: -15, smarts: -10, money: -8000 },
-        outcome: "The coin drops 94% over one weekend. The influencer posts a 'stay strong' video from a yacht. You are not on the yacht.",
+        effects: { health: 5, happiness: -15, smarts: -10, money: -8000 },
+        outcome: "The coin drops 94% over one weekend. The influencer posts a 'stay strong' video from a yacht. You are not on the yacht. You do, however, develop a vivid and highly personal understanding of risk tolerance that no textbook could have provided.",
       },
       {
         text: "Invest a small 'fun money' amount — just to see",
@@ -11693,8 +11693,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Unsubscribe from the podcast immediately",
-        effects: { health: 8, happiness: 8, smarts: 3 },
-        outcome: "Your cortisol levels drop measurably. Your portfolio, undisturbed, continues its boring, reliable upward slope. Boring is underrated.",
+        effects: { health: 8, happiness: 8, smarts: 3, money: -15 },
+        outcome: "Your cortisol levels drop measurably. Your portfolio, undisturbed, continues its boring, reliable upward slope. You do spend fifteen dollars on a different finance podcast that turns out to be sponsored by the same mattress company.",
       },
     ],
   },
@@ -11723,8 +11723,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Go completely offline for two weeks",
-        effects: { health: 10, happiness: 3, smarts: 5 },
-        outcome: "By the time you return, a celebrity has done something worse. You are entirely forgotten. The internet has the memory of a goldfish with WiFi.",
+        effects: { health: 10, happiness: 5, smarts: -5 },
+        outcome: "By the time you return, a celebrity has done something worse. You are entirely forgotten. You are also two weeks behind on everything that happened, and catching up costs you more than you saved.",
       },
     ],
   },
@@ -11753,8 +11753,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Start job hunting immediately and quietly",
-        effects: { happiness: 8, smarts: 8, money: 3000 },
-        outcome: "Three months later you're at a company with a results-only policy. Cheese documentaries are fine, provided you hit your targets.",
+        effects: { health: -8, happiness: 8, smarts: 5 },
+        outcome: "Three months of secret applications on company time take a quiet toll. You land a results-only role eventually, but the weeks of double duty leave you exhausted at the finish line.",
       },
     ],
   },
@@ -11798,8 +11798,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Scroll past without engaging",
-        effects: { health: 5, happiness: 3, smarts: 5 },
-        outcome: "The algorithm notes your restraint with complete indifference and shows you the same post again in forty-five minutes. Small wins matter.",
+        effects: { health: 5, happiness: 3, smarts: -5 },
+        outcome: "The algorithm notes your restraint with complete indifference and shows you the same post again in forty-five minutes. You remain uninformed about the actual underlying issue. Small wins matter, sort of.",
       },
       {
         text: "Block the account and close the app",
@@ -11818,13 +11818,13 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Master the AI tool before anyone else in your department",
-        effects: { happiness: 5, smarts: 12, money: 2000 },
-        outcome: "You become the person who trains everyone else. The AI made you indispensable at the cost of all your evenings for three months.",
+        effects: { happiness: -8, smarts: 12, money: 2000 },
+        outcome: "You become the person who trains everyone else. The AI made you indispensable at the cost of all your evenings for three months and a persistent headache that becomes your new personality.",
       },
       {
         text: "Resist and insist on doing things the established way",
-        effects: { happiness: -8, smarts: -8, money: -1000 },
-        outcome: "You are reassigned to a corner of the org chart the AI cannot yet reach. The corner is quiet. The future is not.",
+        effects: { health: 5, happiness: -8, smarts: -5 },
+        outcome: "You are reassigned to a corner of the org chart the AI cannot yet reach. The corner is quiet. Your blood pressure improves. The future, however, is not.",
       },
       {
         text: "Negotiate a generous severance package before the wave hits",
@@ -11833,8 +11833,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Start a blog about being AI-displaced — document everything",
-        effects: { happiness: 10, smarts: 3, money: 50 },
-        outcome: "Two hundred readers, mostly people in the same boat. The shared commiseration is worth more than the ad revenue. Barely.",
+        effects: { happiness: 10, smarts: 3, money: -500 },
+        outcome: "Two hundred readers, mostly people in the same boat. You spend more on hosting and self-promotion than the ads return. The shared commiseration is worth more than the revenue. Barely.",
       },
     ],
   },
@@ -11858,8 +11858,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Ask a crypto-savvy friend to evaluate it for you",
-        effects: { happiness: 6, smarts: 5 },
-        outcome: "Your friend laughs for a full minute, blocks the sender on your behalf, and sends you three more examples for educational purposes.",
+        effects: { health: -3, happiness: 5, smarts: 5 },
+        outcome: "Your friend laughs for a full minute, blocks the sender on your behalf, and sends you three more examples for your education. You owe them a favor they will not forget to collect.",
       },
     ],
   },
@@ -11878,8 +11878,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Have an honest conversation about privacy and trust",
-        effects: { health: 3, happiness: 3, smarts: 8 },
-        outcome: "It's deeply awkward for a week and then genuinely fine. Your parents are more internet-aware than you wanted them to be. Growth is uncomfortable.",
+        effects: { health: -5, happiness: 3, smarts: 8 },
+        outcome: "It's deeply awkward for a week and then genuinely fine. Your parents are more internet-aware than you wanted them to be, and now ask follow-up questions. Growth is uncomfortable.",
       },
       {
         text: "Delete it immediately and start a new, better-hidden one",
@@ -11903,8 +11903,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Cancel only the ones you can identify — leave the rest",
-        effects: { smarts: 3, money: 600 },
-        outcome: "BrightMindFlow continues billing you. You still don't know what it is. It has a 4.2-star rating and you are helping maintain that average.",
+        effects: { happiness: -5, smarts: 3, money: 600 },
+        outcome: "BrightMindFlow continues billing you. You still don't know what it is. The nagging awareness that you chose this outcome sits quietly in the back of your mind. It has a 4.2-star rating and you are helping maintain that average.",
       },
       {
         text: "Get a new card number and let them all lapse at once",
@@ -11933,8 +11933,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Turn it in to the office as a 'found' item — loudly",
-        effects: { happiness: 5, smarts: 3, looks: 3 },
-        outcome: "The principal praises your honesty. Tyler gets his money back. You get a reputation, which at this age is worth considerably more than $20.",
+        effects: { health: -3, happiness: 5, looks: 5 },
+        outcome: "The principal praises your honesty and Tyler gets his money back. The announcement at assembly makes you well-regarded and slightly insufferable, which your actual friends are quick to confirm.",
       },
     ],
   },
@@ -11958,8 +11958,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Slide it back with a small headshake",
-        effects: { happiness: 3, smarts: 6, looks: 3 },
-        outcome: "Your friend is annoyed for exactly one week. When she avoids suspension, she's grateful. You have leverage for life, which you will never actually use.",
+        effects: { health: -5, happiness: 3, smarts: 6 },
+        outcome: "Your friend is annoyed for exactly one week and cold for two more. When she avoids suspension, she's grateful. You have leverage for life, which you will never actually use, but the friction costs you.",
       },
       {
         text: "Report it to the teacher immediately",
@@ -11978,13 +11978,13 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Delete it without a word",
-        effects: { health: 3, happiness: 8, smarts: 6 },
-        outcome: "You feel inexplicably powerful. They somehow sense something changed and ease off. Fear works symmetrically, it turns out.",
+        effects: { health: 4, happiness: -3, smarts: 6 },
+        outcome: "You took the high road and felt quietly proud — though a small, petty part of you mourns the leverage you just threw away.",
       },
       {
         text: "Send it to their parents anonymously",
-        effects: { happiness: -8, smarts: -5, looks: -5 },
-        outcome: "The fallout is seismic and everyone immediately knows it was you. Anonymity is a fantasy available only to people with no mutual contacts.",
+        effects: { happiness: 2, smarts: -5, looks: -5 },
+        outcome: "The bully faced real consequences — briefly, viciously satisfying — but 'anonymous' is a fantasy when you share a hundred mutual contacts.",
       },
       {
         text: "Keep it as quiet insurance — just in case",
@@ -12033,8 +12033,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Give a warm but deliberately vague reference",
-        effects: { health: 3, happiness: 3, smarts: 6 },
-        outcome: "The employer reads between the lines with expert precision. Your friend doesn't get the job. You remain friends, technically.",
+        effects: { health: 3, happiness: -5, smarts: 6 },
+        outcome: "The employer reads between the lines with expert precision. Your friend doesn't get the job and is disappointed in you for weeks. You remain friends, technically.",
       },
       {
         text: "Tell the truth",
@@ -12053,8 +12053,8 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Take it to the police lost-and-found",
-        effects: { happiness: 8, smarts: 3, money: 40 },
-        outcome: "The owner tracks you down through the precinct and gives you $40. It took two hours. The math is poor. You feel excellent anyway.",
+        effects: { happiness: 8, smarts: -3, money: 40 },
+        outcome: "The owner tracks you down through the precinct and gives you $40. It took two hours of your afternoon. The math is poor. You feel excellent anyway.",
       },
       {
         text: "Keep the cash, drop the wallet in a mailbox",
@@ -12068,8 +12068,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Leave it — it's not your problem",
-        effects: { health: -3, happiness: -8 },
-        outcome: "You think about it for three stops and then, with varying intensity, for the remainder of your life. The wallet had a library card in it.",
+        effects: { health: -3, happiness: -8, smarts: 3 },
+        outcome: "You think about it for three stops and then, with varying intensity, for the remainder of your life. The wallet had a library card in it. At least you have learned something about your own character.",
       },
     ],
   },
@@ -12173,8 +12173,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Tell your siblings everything and split it evenly",
-        effects: { happiness: 12, smarts: 8, money: 5000 },
-        outcome: "The family meeting is emotional and long, but no one walks away feeling cheated — which is unprecedented in your family history. You receive the least money and the most sleep.",
+        effects: { health: -5, happiness: 12, money: 5000 },
+        outcome: "The family meeting is emotional and long, but no one walks away feeling cheated — which is unprecedented in your family history. You receive the least money and the most sleep, though the meeting itself takes years off your life expectancy.",
       },
     ],
   },
@@ -12608,8 +12608,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Stand completely still and wait it out",
-        effects: { health: -100, smarts: -15 },
-        outcome: "The next bolt has your name on it. Meteorologists later call it statistically astonishing. You are not around to appreciate the distinction.",
+        effects: { health: -15, happiness: 3, smarts: -12 },
+        outcome: "The next bolt connects. You survive, narrowly, with lasting nerve damage and a story nobody believes. Meteorologists later call it statistically astonishing. You are around to appreciate the distinction, which is the only thing going for you.",
       },
       {
         text: "Drop flat to the ground immediately",
@@ -12628,8 +12628,8 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Cash out the $2,500 immediately and walk away",
-        effects: { happiness: 12, smarts: 8, money: 2495 },
-        outcome: "You cash out before you can talk yourself into reinvesting it. This is arguably the smartest financial decision of your life, which says something about the rest of your financial decisions.",
+        effects: { health: -3, happiness: 12, smarts: 5, money: 2495 },
+        outcome: "You cash out before you can talk yourself into reinvesting it. This is arguably the smartest financial decision of your life, which says something about the rest of your financial decisions. The excitement also keeps you awake for two nights straight.",
       },
       {
         text: "Buy more scratch tickets to press your luck",
@@ -12658,8 +12658,8 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Accept it gratefully and invest it",
-        effects: { happiness: 8, smarts: 8, money: 18000 },
-        outcome: "You pocket $18,000, open a modest index fund, and spend a week wondering what made you 'the spirited one.' Your other relatives spend the same week wondering why it wasn't them.",
+        effects: { health: -3, happiness: 8, smarts: 5, money: 18000 },
+        outcome: "You pocket $18,000, open a modest index fund, and spend a week wondering what made you 'the spirited one.' Your other relatives spend the same week wondering why it wasn't them — and begin calling more frequently to find out.",
       },
       {
         text: "Contest the will — you deserve more",
@@ -12713,8 +12713,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Just do the extra work and go home",
-        effects: { happiness: 5, smarts: 5, money: 150 },
-        outcome: "You earn $150 standing near a fire hydrant for six hours. The lead actor forgets you immediately. You gain enormous respect for the craft of acting and a useful story about realistic expectations.",
+        effects: { health: -5, happiness: 5, money: 150 },
+        outcome: "You earn $150 standing near a fire hydrant for six hours in questionable weather. The lead actor forgets you immediately. You gain enormous respect for the craft of acting and a useful story about realistic expectations.",
       },
       {
         text: "Quit your job and pursue Hollywood full-time",
@@ -12733,8 +12733,8 @@ export const LIFE_EVENTS = [
     choices: [
       {
         text: "Auction it immediately for whatever it fetches",
-        effects: { happiness: 12, smarts: 5, money: 45000 },
-        outcome: "It sells for $45,000 to a museum. You never think about the attic the same way again — or sleep soundly in a house that contains other unexplored boxes.",
+        effects: { health: -5, happiness: 8, smarts: 5, money: 45000 },
+        outcome: "It sells for $45,000 to a museum. You never think about the attic the same way again — or sleep soundly in a house that contains other unexplored boxes. The anxiety is free and ongoing.",
       },
       {
         text: "Keep it — it was Grandma's",
@@ -12743,8 +12743,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Donate it to the museum for the tax deduction",
-        effects: { happiness: 10, smarts: 8, money: 9000 },
-        outcome: "The deduction saves you $9,000 in taxes and earns you a small plaque that says your name almost correctly. The museum is thrilled. You visit it twice a year and stand in front of your plaque for longer than is strictly necessary.",
+        effects: { health: -3, happiness: 5, smarts: 8, money: 9000 },
+        outcome: "The deduction saves you $9,000 in taxes and earns you a small plaque that says your name almost correctly. The museum is thrilled. You visit it twice a year and stand in front of your plaque for longer than is strictly necessary, quietly mourning the object.",
       },
     ],
   },
@@ -13028,8 +13028,8 @@ export const LIFE_EVENTS = [
       },
       {
         text: "Cash out half and reinvest the rest",
-        effects: { happiness: 10, smarts: 5, money: 21000 },
-        outcome: "You take $21,000 home and leave the rest to become someone else's pleasant surprise, possibly your children's — or possibly yours, in a worse tax bracket.",
+        effects: { health: -3, happiness: 8, smarts: 5, money: 21000 },
+        outcome: "You take $21,000 home and leave the rest to become someone else's pleasant surprise, possibly your children's — or possibly yours, in a worse tax bracket. The decision keeps you up for several nights longer than it should.",
       },
     ],
   },
