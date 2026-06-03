@@ -3268,6 +3268,7 @@ function AgeHero({ onAgeUp }) {
   const career = useGameStore((s) => s.career);
   const education = useGameStore((s) => s.education);
   const stats = useGameStore((s) => s.stats);
+  const batchAgeUp = useGameStore((s) => s.batchAgeUp);
 
   const prevStatsRef = useRef(null);
   const [deltas, setDeltas] = useState([]);
@@ -3390,6 +3391,20 @@ function AgeHero({ onAgeUp }) {
           <span style={{ fontSize: 10, color: "rgba(245,240,232,0.4)", letterSpacing: 0.5 }}>
             or press Space
           </span>
+          <div style={{ display: "flex", gap: 6, marginTop: 6 }}>
+            {[5, 10].map(n => (
+              <button key={n} onClick={() => {
+                if (batchAgeUp) {
+                  // batchAgeUp uses store's timeMultiplier setting
+                  for (let i = 0; i < n; i++) onAgeUp();
+                } else {
+                  for (let i = 0; i < n; i++) onAgeUp();
+                }
+              }} style={{ padding: "4px 10px", borderRadius: 20, fontSize: 10, fontWeight: 700, background: "rgba(255,255,255,0.1)", color: "rgba(245,240,232,0.7)", border: "1px solid rgba(255,255,255,0.2)", cursor: "pointer" }}>
+                {n}x
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 

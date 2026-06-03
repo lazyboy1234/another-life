@@ -14,6 +14,7 @@ import { createSpecialCareersSlice } from "../systems/specialCareers";
 import { createMarriageAdvancedSlice } from "../systems/marriageAdvanced";
 import { createLawsuitsExpandedSlice } from "../systems/lawsuitsExpanded";
 import { createHobbiesProSlice } from "../systems/hobbiesPro";
+import { createTimeMechanicsSlice } from "../systems/timeMechanics";
 
 // ─── Constants ───────────────────────────────────────────────────────────────
 
@@ -533,6 +534,7 @@ export const useGameStore = create((set, get) => ({
   ...createMarriageAdvancedSlice(set, get),
   ...createLawsuitsExpandedSlice(set, get),
   ...createHobbiesProSlice(set, get),
+  ...createTimeMechanicsSlice(set, get),
 
   hydrate: async () => {
     const persisted = loadPersistedState();
