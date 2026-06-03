@@ -285,28 +285,51 @@ function pickRandomEvent(age, usedIds, ctx) {
     return true;
   });
   if (!eligible.length) return null;
-  return eligible[Math.floor(Math.random() * eligible.length)];
+  // Weighted random: events with weight > 1 appear more often
+  const totalWeight = eligible.reduce((s, e) => s + (e.weight || 1), 0);
+  let rand = Math.random() * totalWeight;
+  for (const e of eligible) {
+    rand -= (e.weight || 1);
+    if (rand <= 0) return e;
+  }
+  return eligible[eligible.length - 1];
 }
 
 function getDeathCause(stats, age) {
-  if (age < 20) return "a tragic accident";
-  if (age < 40) {
-    if (stats.health < 20) return "deteriorating health";
-    return "unforeseen circumstances";
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  if (age < 10) return pick(["a terrible childhood illness", "a tragic accident", "an unforeseen accident"]);
+  if (age < 20) return pick(["a tragic accident", "a reckless moment", "a sudden illness", "an unfortunate event"]);
+  if (age < 35) {
+    if (stats.health < 20) return pick(["a serious health crisis", "a sudden collapse", "an extreme illness"]);
+    if (stats.happiness < 20) return pick(["a broken heart", "despair", "a loss of will"]);
+    return pick(["unforeseen circumstances", "a sudden accident", "an unexpected health event"]);
   }
-  if (age < 65) {
-    if (stats.health < 30) return "a serious illness";
-    if (stats.happiness < 20) return "a broken spirit";
-    return "a sudden health event";
+  if (age < 55) {
+    if (stats.health < 25) return pick(["a chronic illness", "organ failure", "a serious medical event"]);
+    if (stats.happiness < 20) return pick(["a broken spirit", "exhaustion of the soul", "a profound sadness"]);
+    return pick(["a heart attack", "a sudden stroke", "a surprise medical event", "an unforeseen accident"]);
   }
-  const causes = [
+  if (age < 75) {
+    if (stats.health < 30) return pick(["cancer", "heart disease", "a progressive illness", "kidney failure"]);
+    if (stats.happiness < 25) return pick(["faded away quietly", "lost the will to continue", "a slow decline"]);
+    return pick(["a stroke", "heart failure", "pneumonia", "a peaceful passing", "in their sleep"]);
+  }
+  // Old age
+  const graceful = [
     "peacefully in their sleep",
     "surrounded by loved ones",
     "after a full and remarkable life",
-    "quietly, at home",
+    "quietly, at home, with family nearby",
     "with a smile on their face",
+    "in their favourite chair",
+    "under the afternoon sun",
+    "holding the hand of someone they loved",
+    "having eaten an excellent last meal",
+    "at peace with the world",
   ];
-  return causes[Math.floor(Math.random() * causes.length)];
+  if (stats.health > 60 && stats.happiness > 60) return pick(graceful);
+  if (stats.health < 30) return pick(["organ failure", "a long illness finally won", "a gradual decline", "complications"]);
+  return pick(graceful.concat(["old age, gracefully", "after a long and well-lived life"]));
 }
 
 function naturalLifeDrift(age, stats, money, career, traits = []) {
