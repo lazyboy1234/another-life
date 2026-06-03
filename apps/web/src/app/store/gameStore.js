@@ -804,4 +804,20 @@ export const useGameStore = create((set, get) => ({
     set({ ...DEFAULT_STATE, ...SLICE_DEFAULT_STATE, hydrated: true });
     try { localStorage.removeItem(STORAGE_KEY); } catch {}
   },
+
+  applyTransaction: (cost, statEffects = {}, logText = null) => {
+    const { money, stats, isAlive, lifeMoments, age } = get();
+    if (!isAlive) return { ok: false };
+    if ((money || 0) < cost) return { ok: false, reason: "Not enough money." };
+    const newMoney = Math.round(money - cost);
+    const newStats = {
+      health: clamp(stats.health + (statEffects.health || 0)),
+      happiness: clamp(stats.happiness + (statEffects.happiness || 0)),
+      smarts: clamp(stats.smarts + (statEffects.smarts || 0)),
+      looks: clamp(stats.looks + (statEffects.looks || 0)),
+    };
+    const newMoments = logText ? [...lifeMoments, { age, text: logText, type: "activity" }] : lifeMoments;
+    set({ money: newMoney, stats: newStats, wealth: moneyToWealth(newMoney), lifeMoments: newMoments });
+    return { ok: true };
+  },
 }));

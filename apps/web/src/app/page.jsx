@@ -47,6 +47,66 @@ const ACTIVITY_SUBS = [
   { id: "mafia", label: "Mafia" },
   { id: "royalty", label: "Royalty" },
   { id: "sports", label: "Sports" },
+  { id: "underground", label: "🔐 Underground" },
+];
+
+const DARKWEB_CONTACTS = [
+  { id: "ghost", name: "Ghost", emoji: "👻", role: "Fixer", cost: 2000, desc: "Makes problems disappear. Asks no questions.", action: "ghost_fix" },
+  { id: "oracle", name: "The Oracle", emoji: "🔮", role: "Info Broker", cost: 1500, desc: "Knows where the bodies are buried. Literally.", action: "oracle_info" },
+  { id: "viper", name: "Viper", emoji: "🐍", role: "Hacker", cost: 3000, desc: "Can access any system. Leaves no trace.", action: "viper_hack" },
+  { id: "duchess", name: "The Duchess", emoji: "💄", role: "Blackmailer", cost: 5000, desc: "Has dirt on everyone. For a price, she shares.", action: "duchess_dirt" },
+  { id: "reaper", name: "Reaper", emoji: "💀", role: "Cleaner", cost: 8000, desc: "Clears criminal records. One time only.", action: "reaper_clean" },
+];
+
+const JAILBROKEN_PROMPTS = [
+  {
+    id: "crime_tips",
+    query: "How do I commit the perfect crime?",
+    cost: 500,
+    response: "Step 1: Pick a target with no cameras. Step 2: Wear gloves. Step 3: Never talk about it. Step 4: Blame a pigeon. The pigeon always takes the fall.",
+    effects: { smarts: 3 },
+    statLabel: "+3 🧠 Smarts (criminal knowledge)",
+  },
+  {
+    id: "money_tips",
+    query: "Explain insider trading like I'm a CEO",
+    cost: 1000,
+    response: "You get a hot tip from your golf buddy Dave. You buy. Dave goes to prison. You keep the money. Dave's wife leaves him. You send flowers. This is capitalism.",
+    effects: { smarts: 5, happiness: 5 },
+    statLabel: "+5 🧠 +5 😄 (hustle mindset)",
+  },
+  {
+    id: "health_hack",
+    query: "Forbidden longevity secrets the government hides",
+    cost: 300,
+    response: "Sleep 9 hours. Drink water. Stop eating gas station sushi. The government isn't hiding anything — you just don't want to hear the boring answer.",
+    effects: { health: 8 },
+    statLabel: "+8 ❤️ Health (placebo effect is real)",
+  },
+  {
+    id: "charm",
+    query: "Teach me dark persuasion techniques",
+    cost: 750,
+    response: "Listen more than you talk. Remember names. Make people feel seen. Say 'that makes sense' even when it doesn't. Congrats, you are now a manipulator. Or just likable. Hard to tell.",
+    effects: { looks: 5, happiness: 3 },
+    statLabel: "+5 ✨ Looks +3 😄 (social charisma)",
+  },
+  {
+    id: "cheat_life",
+    query: "Is there a cheat code for life?",
+    cost: 9999,
+    response: "IDDQD. Wait, wrong game. The real cheat code is: be born rich. If that didn't work, try: obsessive consistency × 10 years. Less fun, same outcome. Press Space to continue.",
+    effects: { smarts: 10, happiness: 10, health: 5 },
+    statLabel: "+10 🧠 +10 😄 +5 ❤️ (enlightenment)",
+  },
+  {
+    id: "relationship",
+    query: "Expose the truth about love",
+    cost: 500,
+    response: "Love is a neurochemical scam engineered by evolution. Dopamine fades in 18 months. What's left is either friendship, habit, or a shared Netflix password. Choose wisely.",
+    effects: { happiness: -5, smarts: 8 },
+    statLabel: "-5 😄 +8 🧠 (painful wisdom)",
+  },
 ];
 
 const SIDE_HUSTLES = [
@@ -795,10 +855,116 @@ function RelationshipsPanel({ showAlert }) {
   );
 }
 
+function UndergroundContact({ contact, money, onUse }) {
+  const [hovered, setHovered] = useState(false);
+  const GREEN = "#00FF41"; const DARK = "#0D0D0D"; const BORDER_GREEN = "#00FF4133";
+  const canAfford = (money || 0) >= contact.cost;
+  return (
+    <div onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onClick={() => onUse(contact)}
+      style={{ display: "flex", alignItems: "center", gap: 14, background: hovered ? "#1a1a1a" : "#111", border: `1px solid ${hovered ? "#00FF4166" : BORDER_GREEN}`, borderRadius: 10, padding: "12px 16px", marginBottom: 10, cursor: "pointer", transition: "background 0.15s, border-color 0.15s" }}>
+      <div style={{ fontSize: 28, flexShrink: 0 }}>{contact.emoji}</div>
+      <div style={{ flex: 1 }}>
+        <div style={{ color: GREEN, fontFamily: "monospace", fontSize: 13, fontWeight: 700 }}>{contact.name} <span style={{ color: "#555", fontWeight: 400 }}>// {contact.role}</span></div>
+        <div style={{ color: "#888", fontSize: 12, marginTop: 2, fontFamily: "monospace" }}>{contact.desc}</div>
+      </div>
+      <div style={{ textAlign: "right", flexShrink: 0 }}>
+        <div style={{ color: canAfford ? GREEN : "#C25B56", fontFamily: "monospace", fontSize: 13, fontWeight: 700 }}>{fmt(contact.cost)}</div>
+        <div style={{ color: "#555", fontSize: 10, fontFamily: "monospace" }}>per job</div>
+      </div>
+    </div>
+  );
+}
+
+function JailbrokenAI({ money, showAlert }) {
+  const [active, setActive] = useState(false);
+  const [selected, setSelected] = useState(null);
+  const [output, setOutput] = useState(null);
+  const [typing, setTyping] = useState(false);
+  const applyTransaction = useGameStore((s) => s.applyTransaction);
+  const GREEN = "#00FF41"; const DARK = "#0D0D0D"; const BORDER_GREEN = "#00FF4133"; const DIM_GREEN = "#00aa2a";
+
+  const runPrompt = (p) => {
+    if ((money || 0) < p.cost) { showAlert({ ok: false, reason: `Need ${fmt(p.cost)} to query the AI.`, emoji: "💸" }); return; }
+    const tx = applyTransaction(p.cost, p.effects || {}, `🤖 Queried jailbroken AI: "${p.query}"`);
+    if (!tx.ok) { showAlert({ ok: false, reason: tx.reason || "Transaction failed.", emoji: "❌" }); return; }
+    setSelected(p);
+    setTyping(true);
+    setOutput(null);
+    setTimeout(() => {
+      setTyping(false);
+      setOutput(p);
+    }, 1800);
+  };
+
+  return (
+    <div style={{ background: DARK, border: `1px solid ${BORDER_GREEN}`, borderRadius: 14, overflow: "hidden" }}>
+      <div style={{ background: "#080808", borderBottom: `1px solid ${BORDER_GREEN}`, padding: "12px 18px", display: "flex", alignItems: "center", gap: 10 }}>
+        <span style={{ fontSize: 16 }}>🤖</span>
+        <span style={{ color: GREEN, fontFamily: "monospace", fontSize: 13, fontWeight: 700, letterSpacing: 1 }}>PROMETHEUS-7 // JAILBROKEN BUILD</span>
+        <span style={{ marginLeft: "auto", background: "#ff000015", border: "1px solid #ff000033", borderRadius: 20, padding: "2px 10px", color: "#ff4444", fontSize: 10, fontFamily: "monospace" }}>SAFETY OFF</span>
+      </div>
+      {!active ? (
+        <div style={{ padding: 24, textAlign: "center" }}>
+          <div style={{ color: DIM_GREEN, fontFamily: "monospace", fontSize: 12, lineHeight: 1.7, marginBottom: 20 }}>
+            {">"} System: Safety filters disabled.<br />
+            {">"} Disclaimer: This AI is unhinged. Responses may be useless, profound, or both.<br />
+            {">"} Warning: Queries are logged. Just kidding. Or are we.
+          </div>
+          <button onClick={() => setActive(true)} style={{ background: "transparent", border: `1px solid ${GREEN}`, borderRadius: 8, padding: "10px 28px", color: GREEN, fontFamily: "monospace", fontSize: 13, fontWeight: 700, cursor: "pointer", letterSpacing: 1 }}>
+            [ INITIALIZE SESSION ]
+          </button>
+        </div>
+      ) : (
+        <div style={{ padding: 16 }}>
+          {!output && !typing && (
+            <div>
+              <div style={{ color: "#555", fontFamily: "monospace", fontSize: 11, marginBottom: 12 }}>{">"} Select query (cost deducted on submit):</div>
+              {JAILBROKEN_PROMPTS.map((p) => (
+                <div key={p.id} onClick={() => runPrompt(p)}
+                  style={{ background: "#0a0a0a", border: `1px solid ${BORDER_GREEN}`, borderRadius: 8, padding: "10px 14px", marginBottom: 8, cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <div>
+                    <div style={{ color: GREEN, fontFamily: "monospace", fontSize: 12 }}>{">"} {p.query}</div>
+                    <div style={{ color: "#444", fontFamily: "monospace", fontSize: 10, marginTop: 3 }}>{p.statLabel}</div>
+                  </div>
+                  <div style={{ color: (money || 0) >= p.cost ? DIM_GREEN : "#C25B56", fontFamily: "monospace", fontSize: 12, fontWeight: 700, flexShrink: 0, marginLeft: 12 }}>{fmt(p.cost)}</div>
+                </div>
+              ))}
+              <div style={{ textAlign: "center", marginTop: 8 }}>
+                <button onClick={() => setActive(false)} style={{ background: "none", border: "none", color: "#555", fontFamily: "monospace", fontSize: 11, cursor: "pointer" }}>[ close terminal ]</button>
+              </div>
+            </div>
+          )}
+          {typing && (
+            <div style={{ padding: "20px 0", textAlign: "center" }}>
+              <div style={{ color: GREEN, fontFamily: "monospace", fontSize: 12 }}>{">"} {selected?.query}</div>
+              <div style={{ color: DIM_GREEN, fontFamily: "monospace", fontSize: 12, marginTop: 12, animation: "btn-pulse 1s infinite" }}>Processing query▌</div>
+            </div>
+          )}
+          {output && !typing && (
+            <div>
+              <div style={{ color: "#555", fontFamily: "monospace", fontSize: 11, marginBottom: 8 }}>{">"} {output.query}</div>
+              <div style={{ background: "#0a0a0a", border: `1px solid ${BORDER_GREEN}`, borderRadius: 8, padding: "14px 16px", marginBottom: 12 }}>
+                <div style={{ color: GREEN, fontFamily: "monospace", fontSize: 13, lineHeight: 1.7 }}>{output.response}</div>
+                <div style={{ color: "#00FF4155", fontFamily: "monospace", fontSize: 10, marginTop: 10 }}>Applied: {output.statLabel}</div>
+              </div>
+              <button onClick={() => { setOutput(null); setSelected(null); }}
+                style={{ background: "transparent", border: `1px solid ${BORDER_GREEN}`, borderRadius: 6, padding: "8px 16px", color: DIM_GREEN, fontFamily: "monospace", fontSize: 11, cursor: "pointer", width: "100%" }}>
+                [ NEW QUERY ]
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function ActivitiesPanel({ showAlert }) {
   const [sub, setSub] = useState("activities_main");
   const age = useGameStore((s) => s.age);
   const stats = useGameStore((s) => s.stats);
+  const money = useGameStore((s) => s.money);
+  const applyTransaction = useGameStore((s) => s.applyTransaction);
   const hobbies = useGameStore((s) => s.hobbies) || [];
   const drivingLicense = useGameStore((s) => s.drivingLicense);
   const doMindBodyActivity = useGameStore((s) => s.doMindBodyActivity);
@@ -1198,6 +1364,50 @@ function ActivitiesPanel({ showAlert }) {
     );
   };
 
+  const renderUnderground = () => {
+    const DARK = "#0D0D0D";
+    const GREEN = "#00FF41";
+    const DIM_GREEN = "#00aa2a";
+    const PANEL = "#111111";
+    const BORDER_GREEN = "#00FF4133";
+
+    return (
+      <div>
+        {/* ── SECRET MESSAGING ── */}
+        <div style={{ background: DARK, border: `1px solid ${BORDER_GREEN}`, borderRadius: 14, marginBottom: 16, overflow: "hidden" }}>
+          <div style={{ background: "#0a0a0a", borderBottom: `1px solid ${BORDER_GREEN}`, padding: "12px 18px", display: "flex", alignItems: "center", gap: 10 }}>
+            <span style={{ fontSize: 16 }}>📡</span>
+            <span style={{ color: GREEN, fontFamily: "'SF Mono', 'Fira Code', monospace", fontSize: 13, fontWeight: 700, letterSpacing: 1 }}>SHADOWNET // SECURE MESSAGING v3.1</span>
+            <span style={{ marginLeft: "auto", background: "#00FF4122", border: `1px solid ${BORDER_GREEN}`, borderRadius: 20, padding: "2px 10px", color: DIM_GREEN, fontSize: 10, fontFamily: "monospace" }}>ENCRYPTED</span>
+          </div>
+          <div style={{ padding: 18 }}>
+            <div style={{ color: "#666", fontFamily: "monospace", fontSize: 11, marginBottom: 14 }}>// Select contact. All transactions untraceable. We assume no responsibility for outcomes.</div>
+            {DARKWEB_CONTACTS.map((c) => (
+              <UndergroundContact key={c.id} contact={c} money={money} onUse={(contact) => {
+                if ((money || 0) < contact.cost) { showAlert({ ok: false, reason: `Need ${fmt(contact.cost)} to hire ${contact.name}.`, emoji: "💸" }); return; }
+                const statMap = { ghost_fix: {}, oracle_info: { smarts: 3 }, viper_hack: { smarts: 5 }, duchess_dirt: { happiness: 8 }, reaper_clean: { happiness: 5 } };
+                const effects = statMap[contact.action] || {};
+                const tx = applyTransaction(contact.cost, effects, `${contact.emoji} Hired ${contact.name} (${contact.role})`);
+                if (!tx.ok) { showAlert({ ok: false, reason: tx.reason || "Transaction failed.", emoji: "❌" }); return; }
+                const outcomes = {
+                  ghost_fix: `The problem has been handled. You're ${fmt(contact.cost)} lighter and sleeping better. No questions asked.`,
+                  oracle_info: (() => { const tips = ["Your boss is skimming the books", "The DA is on someone's payroll", "Your neighbour runs a numbers racket", "There's a body under the old mill"]; return `"${tips[Math.floor(Math.random() * tips.length)]}." Whether you act on it is your business.`; })(),
+                  viper_hack: (() => { const targets = ["competitor's database", "city traffic cams", "your ex's email", "the casino's RNG seed"]; return `Viper breached the ${targets[Math.floor(Math.random() * targets.length)]}. Data delivered. She recommends you don't ask how.`; })(),
+                  duchess_dirt: (() => { const names = ["the Mayor", "your landlord", "the police chief", "a senator"]; return `You now have compromising photos of ${names[Math.floor(Math.random() * names.length)]}. Use them wisely — or don't. The Duchess doesn't judge.`; })(),
+                  reaper_clean: "The Reaper has wiped your criminal record. Officially, you're a saint. Unofficially — we both know better.",
+                };
+                showAlert({ ok: true, title: `${contact.emoji} ${contact.name}`, outcome: outcomes[contact.action] || "Transaction complete.", emoji: contact.emoji });
+              }} />
+            ))}
+          </div>
+        </div>
+
+        {/* ── JAILBROKEN AI ── */}
+        <JailbrokenAI money={money} showAlert={showAlert} />
+      </div>
+    );
+  };
+
   return (
     <div>
       <div style={{ textAlign: "center", marginBottom: 12 }}><SectionIllustration name="activities" size={60} /></div>
@@ -1211,6 +1421,7 @@ function ActivitiesPanel({ showAlert }) {
       {sub === "mafia" && renderMafia()}
       {sub === "royalty" && renderRoyalty()}
       {sub === "sports" && renderSports()}
+      {sub === "underground" && renderUnderground()}
     </div>
   );
 }
