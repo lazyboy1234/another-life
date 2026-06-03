@@ -740,6 +740,8 @@ export const useGameStore = create((set, get) => ({
     try { tick.socialMediaAnnualTick && tick.socialMediaAnnualTick(); } catch (e) { console.warn("socialMediaAnnualTick", e); }
     try { tick.specialCareerAnnualTick && tick.specialCareerAnnualTick(); } catch (e) { console.warn("specialCareerAnnualTick", e); }
     try { tick.hobbiesProAnnualTick && tick.hobbiesProAnnualTick(); } catch (e) { console.warn("hobbiesProAnnualTick", e); }
+    try { tick.timeMechanicsAnnualTick && tick.timeMechanicsAnnualTick(); } catch (e) { console.warn("timeMechanicsAnnualTick", e); }
+    try { tick.marriageAnnualTick && tick.marriageAnnualTick(); } catch (e) { console.warn("marriageAnnualTick", e); }
 
     persistState(get());
     get().syncToCloud();
