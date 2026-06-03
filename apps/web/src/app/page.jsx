@@ -2092,19 +2092,34 @@ function ActivitiesPanel({ showAlert }) {
     const availableCrimes = (CRIMES || []).filter((c) => age >= c.minAge);
     return (
       <div>
-        <SectionCard>
-          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 12 }}>
-            <span style={{ color: TEXT_BODY, fontSize: 13 }}>Karma: {karma}</span>
-            <span style={{ color: TEXT_BODY, fontSize: 13 }}>Notoriety: {notoriety}</span>
-            <span style={{ color: TEXT_BODY, fontSize: 13 }}>Wanted: {wantedLevel}</span>
-            <span style={{ color: TEXT_BODY, fontSize: 13 }}>Record: {criminalRecord.length}</span>
+        <SectionCard title="🚨 Criminal Profile">
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 12 }}>
+            {[
+              { label: "Karma", value: karma, color: karma > 0 ? SUCCESS_GREEN : STAT_HEALTH, desc: karma > 0 ? "Good standing" : "Bad actor" },
+              { label: "Notoriety", value: notoriety, color: notoriety > 50 ? STAT_HEALTH : WARN_AMBER, desc: "Street reputation" },
+              { label: "Wanted Level", value: `${wantedLevel}/5`, color: wantedLevel > 3 ? STAT_HEALTH : wantedLevel > 1 ? WARN_AMBER : SUCCESS_GREEN, desc: wantedLevel > 3 ? "Major threat" : wantedLevel > 0 ? "Under watch" : "Clean" },
+              { label: "Criminal Record", value: criminalRecord.length, color: criminalRecord.length > 3 ? STAT_HEALTH : TEXT_DARK, desc: `${criminalRecord.length} offence${criminalRecord.length !== 1 ? "s" : ""}` },
+            ].map(item => (
+              <div key={item.label} style={{ background: CREAM, border: `1px solid ${CARD_BORDER}`, borderRadius: 10, padding: "10px 12px" }}>
+                <div style={{ fontSize: 10, color: TEXT_MUTED, textTransform: "uppercase", letterSpacing: 1, marginBottom: 4 }}>{item.label}</div>
+                <div style={{ fontSize: 18, fontWeight: 800, color: item.color }}>{item.value}</div>
+                <div style={{ fontSize: 10, color: TEXT_MUTED }}>{item.desc}</div>
+              </div>
+            ))}
           </div>
         </SectionCard>
         <SectionCard title="Crimes">
           {availableCrimes.map((crime) => (
-            <div key={crime.id} onClick={() => showAlert(commitCrime?.(crime.id))} style={{ padding: "10px 0", borderBottom: `1px solid ${CARD_BORDER}`, cursor: "pointer" }}>
-              <div style={{ color: TEXT_DARK, fontSize: 14, fontWeight: 600 }}>{crime.name}</div>
-              <div style={{ color: TEXT_BODY, fontSize: 12 }}>${crime.lootRange[0].toLocaleString()}–${crime.lootRange[1].toLocaleString()}</div>
+            <div key={crime.id} style={{ padding: "10px 0", borderBottom: `1px solid ${CARD_BORDER}`, cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center" }}
+              onClick={() => showAlert(commitCrime?.(crime.id))}>
+              <div>
+                <div style={{ color: TEXT_DARK, fontSize: 14, fontWeight: 600 }}>{crime.name}</div>
+                <div style={{ color: TEXT_MUTED, fontSize: 11, marginTop: 2 }}>Risk: {crime.successChance > 0.7 ? "Low" : crime.successChance > 0.4 ? "Medium" : "High"}</div>
+              </div>
+              <div style={{ textAlign: "right" }}>
+                <div style={{ color: SUCCESS_GREEN, fontWeight: 700, fontSize: 13 }}>${crime.lootRange[0].toLocaleString()}–${crime.lootRange[1].toLocaleString()}</div>
+                <div style={{ fontSize: 10, color: TEXT_MUTED }}>potential loot</div>
+              </div>
             </div>
           ))}
         </SectionCard>
@@ -3385,9 +3400,20 @@ function AgeHero({ onAgeUp }) {
         fontSize: 12,
         color: TEXT_MUTED,
         letterSpacing: 0.2,
-        marginBottom: 16,
+        marginBottom: 0,
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
       }}>
-        {career.emoji} {career.label} · {education.emoji} {education.label}
+        <span>{career.emoji} {career.label} · {education.emoji} {education.label}</span>
+        <span style={{ fontSize: 11, fontStyle: "italic", opacity: 0.7 }}>
+          {[
+            "Every choice matters.", "You only get one shot.", "The story continues...",
+            "Fortune favors the bold.", "What will you do next?", "Time waits for no one.",
+            "Make it count.", "Live without regret.", "Your legacy is being written.",
+            "Another year wiser.", "The world is watching.", "What happens next?",
+          ][age % 12]}
+        </span>
       </div>
     </div>
   );
