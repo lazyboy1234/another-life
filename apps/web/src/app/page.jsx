@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { OrnamentDivider, CornerOrnaments, Portrait, EventScene, SectionIllustration, GoldRule, Tombstone, OpenBook, Trophy, QuillPen, Hourglass, Crown, CompassRose, HeartLocket, CoinStack, PageBorder } from "./Illustrations";
-import { useGameStore, CAREER_LEVELS, EDUCATION_LEVELS, RELATIONSHIP_STATUS, CHARACTER_TRAITS } from "./store/gameStore";
+import { useGameStore, CAREER_LEVELS, EDUCATION_LEVELS, RELATIONSHIP_STATUS, CHARACTER_TRAITS, loadArchive } from "./store/gameStore";
 import { JOBS, EDUCATION_LEVELS as EDU_LEVELS_LIST } from "./systems/career";
 import { CRIMES, ESCAPE_METHODS, GANGS } from "./systems/crime";
 import { MIND_BODY_ACTIVITIES, NIGHTLIFE, VACATIONS, PLASTIC_SURGERY, HOBBIES } from "./systems/activities";
@@ -593,6 +593,9 @@ function LifeMainPanel({ mobile }) {
   const relationship = useGameStore((s) => s.relationship);
   const lifeMoments = useGameStore((s) => s.lifeMoments);
   const eventLog = useGameStore((s) => s.eventLog);
+  const traits = useGameStore((s) => s.traits) || [];
+
+  const [archive] = useState(() => loadArchive());
 
   const getStageLabel = (a) => {
     if (a < 13) return "Childhood 🧸";
@@ -634,12 +637,48 @@ function LifeMainPanel({ mobile }) {
         <StatBar label="Looks" emoji="✨" color={STAT_LOOKS} value={stats.looks} />
       </SectionCard>
 
+      {traits.length > 0 && (
+        <SectionCard title="🏷️ Character Traits">
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+            {traits.map(tid => {
+              const t = CHARACTER_TRAITS.find(t => t.id === tid);
+              if (!t) return null;
+              return (
+                <div key={tid} style={{ background: `${GOLD}12`, border: `1px solid ${GOLD}`, borderRadius: 10, padding: "8px 12px" }}>
+                  <div style={{ fontSize: 18, textAlign: "center" }}>{t.emoji}</div>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: GOLD, textAlign: "center" }}>{t.label}</div>
+                  <div style={{ fontSize: 11, color: TEXT_MUTED, textAlign: "center", marginTop: 2 }}>{t.desc}</div>
+                </div>
+              );
+            })}
+          </div>
+        </SectionCard>
+      )}
+
       {recentMoments.length > 0 && (
         <SectionCard title="Recent Events">
           {recentMoments.map((m, i) => (
             <div key={i} style={{ padding: "6px 0", borderBottom: i < recentMoments.length - 1 ? `1px solid ${CARD_BORDER}` : "none", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span style={{ color: TEXT_BODY, fontSize: 13 }}>{m.text}</span>
               <span style={{ color: TEXT_MUTED, fontSize: 11 }}>Age {m.age}</span>
+            </div>
+          ))}
+        </SectionCard>
+      )}
+
+      {archive.length > 0 && (
+        <SectionCard title="📜 Past Lives">
+          {archive.slice(0, 5).map((life, i) => (
+            <div key={life.id} style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 0", borderBottom: i < Math.min(4, archive.length - 1) ? `1px solid ${CARD_BORDER}` : "none" }}>
+              <span style={{ fontSize: 20 }}>{life.flag || "🌍"}</span>
+              <div style={{ flex: 1 }}>
+                <div style={{ fontWeight: 600, fontSize: 13, color: TEXT_DARK }}>{life.name}</div>
+                <div style={{ fontSize: 11, color: TEXT_MUTED }}>Lived {life.age} years · {life.career?.emoji} {life.career?.label}</div>
+              </div>
+              <div style={{ textAlign: "right" }}>
+                <div style={{ fontSize: 12, fontWeight: 700, color: (life.avgStat || 0) >= 70 ? SUCCESS_GREEN : (life.avgStat || 0) >= 50 ? WARN_AMBER : STAT_HEALTH }}>{life.avgStat || 0}⭐</div>
+                <div style={{ fontSize: 11, color: TEXT_MUTED }}>{fmt(life.money || 0)}</div>
+              </div>
             </div>
           ))}
         </SectionCard>
