@@ -604,6 +604,28 @@ export const useGameStore = create((set, get) => ({
       }
     });
 
+    // Random world events (small chance each year)
+    const WORLD_EVENTS = [
+      { p: 0.04, text: "Economic recession hits. Savings eroded.", moneyMod: -3000, statMod: { happiness: -5 } },
+      { p: 0.05, text: "Economic boom! Job market surges.", moneyMod: 5000, statMod: { happiness: 5 } },
+      { p: 0.005, text: "Won a small lottery prize! 🎉", moneyMod: 10000, statMod: { happiness: 10 } },
+      { p: 0.02, text: "Natural disaster affects your area.", moneyMod: -2000, statMod: { health: -8, happiness: -5 } },
+      { p: 0.015, text: "Pandemic lockdown year. Isolation takes its toll.", moneyMod: -1500, statMod: { health: -5, happiness: -10 } },
+      { p: 0.025, text: "Unexpected windfall arrived.", moneyMod: 8000, statMod: { happiness: 8 } },
+      { p: 0.03, text: "Fell victim to petty crime.", moneyMod: -500, statMod: { happiness: -5, health: -2 } },
+      { p: 0.04, text: "Unexpected medical expense.", moneyMod: -2500, statMod: { health: 5 } },
+    ];
+    let worldMoneyMod = 0;
+    for (const we of WORLD_EVENTS) {
+      if (Math.random() < we.p) {
+        newStats.health = clamp(newStats.health + (we.statMod?.health || 0));
+        newStats.happiness = clamp(newStats.happiness + (we.statMod?.happiness || 0));
+        worldMoneyMod = we.moneyMod || 0;
+        newMoments.push({ age: newAge, text: `🌍 ${we.text}`, type: "world" });
+        break;
+      }
+    }
+
     // Death check
     if (newStats.health <= 0 || newAge >= 105) {
       const causeOfDeath = newStats.health <= 0 ? getDeathCause(newStats, newAge) : "old age, gracefully";
@@ -629,8 +651,10 @@ export const useGameStore = create((set, get) => ({
       });
     }
 
+    const finalMoney = Math.round(newMoney + worldMoneyMod);
+    const finalWealth = moneyToWealth(finalMoney);
     set({
-      age: newAge, stats: newStats, money: newMoney, wealth: newWealth, pendingEvent,
+      age: newAge, stats: newStats, money: finalMoney, wealth: finalWealth, pendingEvent,
       lowestHealth: newLowestHealth, peakWealth: newPeakWealth, peakMoney: newPeakMoney,
       career: newCareer, education: newEducation, relationship: relUpdate.relationship,
       partner: relUpdate.partner, parents: nextParents, children: nextChildren, friends: nextFriends, lifeMoments: newMoments,
