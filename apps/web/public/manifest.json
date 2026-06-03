@@ -1,0 +1,21 @@
+{
+  "name": "Another Life",
+  "short_name": "Another Life",
+  "description": "Live another life. A BitLife-style life simulator — born random, make choices, write your story.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F0E8",
+  "theme_color": "#5C2028",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["games", "entertainment"],
+  "lang": "en",
+  "dir": "ltr"
+}

@@ -446,6 +446,20 @@ export function Layout({ children }: { children: ReactNode }) {
         ) : null}
         <title>Another Life — A Storybook Life Simulator</title>
         <meta name="description" content="Live another life. A storybook BitLife-style life simulator — born random, make choices, write your story." />
+        <meta name="keywords" content="life simulator, bitlife, life game, choices game, text game, another life" />
+        <meta property="og:title" content="Another Life — A Storybook Life Simulator" />
+        <meta property="og:description" content="Born random. Make choices. Write your story. A BitLife-style life simulator with 700+ events." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://anotherlife.tech" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="Another Life" />
+        <meta name="twitter:description" content="Live another life. 700+ events. Born random, choices matter." />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta name="apple-mobile-web-app-title" content="Another Life" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="theme-color" content="#5C2028" />
+        <link rel="manifest" href="/manifest.json" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         {/* AdSense */}
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6411504152179716" crossOrigin="anonymous"></script>

@@ -9,6 +9,11 @@ import { createAssetsSlice } from "../systems/assets";
 import { createPoliticsSlice } from "../systems/politics";
 import { createFameSlice } from "../systems/fame";
 import { createRoyaltySlice } from "../systems/royalty";
+import { createSocialMediaSlice } from "../systems/socialMedia";
+import { createSpecialCareersSlice } from "../systems/specialCareers";
+import { createMarriageAdvancedSlice } from "../systems/marriageAdvanced";
+import { createLawsuitsExpandedSlice } from "../systems/lawsuitsExpanded";
+import { createHobbiesProSlice } from "../systems/hobbiesPro";
 
 // ─── Constants ───────────────────────────────────────────────────────────────
 
@@ -119,6 +124,54 @@ const SLICE_DEFAULT_STATE = {
   netWorth: 0,
   bankruptcyHistory: [],
   lastAssetTickAge: -1,
+  // Social Media
+  socialAccounts: {},
+  socialMediaPostsLifetime: 0,
+  onlyfansPrice: null,
+  activeDiseasesFromTrolling: [],
+  trollCount: 0,
+  hasStalker: false,
+  // Special Careers
+  specialCareerCurrent: null,
+  specialCareerRank: 0,
+  specialCareerYears: 0,
+  specialCareerReputation: 0,
+  specialCareerHeat: 0,
+  specialCareerInfamy: 0,
+  specialCareerFollowers: 0,
+  specialCareerEarningsLifetime: 0,
+  specialCareerCoverBusiness: null,
+  specialCareerCommune: null,
+  specialCareerCasino: null,
+  specialCareerSyndicate: null,
+  specialCareerCartel: null,
+  specialCareerHustleType: null,
+  specialCareerIsActive: false,
+  // Marriage Advanced
+  marriage_prenupTier: "none",
+  marriage_prenupNetWorthAtSign: 0,
+  marriage_type: null,
+  marriage_yearsMarried: 0,
+  marriage_divorceCount: 0,
+  marriage_totalAlimonyPaid: 0,
+  marriage_royalTitle: null,
+  marriage_royalRespect: 50,
+  marriage_arrangedPending: null,
+  marriage_arrangedRefusals: 0,
+  marriage_openMarriage: false,
+  marriage_spouseConsent: false,
+  marriage_annulmentWindow: 0,
+  marriage_vowRenewalYear: null,
+  marriage_polygamySpouses: [],
+  marriage_infidelityHistory: [],
+  // Lawsuits
+  lawsuits: [],
+  pendingSuitsAgainst: [],
+  // Pro Hobbies
+  proHobbyProgress: {},
+  proHobbyFame: 0,
+  proHobbyEventLog: [],
+  proHobbyAnnualIncome: 0,
 };
 
 const DEFAULT_STATE = {
@@ -150,7 +203,33 @@ const DEFAULT_STATE = {
   isAlive: true,
   pendingEvent: null,
   hydrated: false,
+  traits: [],
 };
+
+// ─── Character Traits ────────────────────────────────────────────────────────
+
+export const CHARACTER_TRAITS = [
+  { id: "lucky", label: "Lucky", emoji: "🍀", desc: "Good outcomes happen more often. Events favor you.", rarity: "rare",
+    startMod: {}, driftMod: { happiness: 0.5 } },
+  { id: "unlucky", label: "Unlucky", emoji: "🌧️", desc: "Bad luck follows you everywhere.", rarity: "common",
+    startMod: {}, driftMod: { happiness: -0.5 } },
+  { id: "gifted", label: "Gifted", emoji: "🎓", desc: "Born with extraordinary intelligence.", rarity: "rare",
+    startMod: { smarts: 20 }, driftMod: { smarts: 0.3 } },
+  { id: "gorgeous", label: "Gorgeous", emoji: "✨", desc: "Looks that age slowly and open doors.", rarity: "rare",
+    startMod: { looks: 25 }, driftMod: { looks: 0.2 } },
+  { id: "sickly", label: "Sickly", emoji: "🤧", desc: "Poor constitution. Health declines faster.", rarity: "common",
+    startMod: { health: -30 }, driftMod: { health: -0.4 } },
+  { id: "wealthy_family", label: "Rich Family", emoji: "💰", desc: "Born into money. Starts with $50,000.", rarity: "uncommon",
+    startMod: {}, moneyBonus: 50000, driftMod: { happiness: 0.3 } },
+  { id: "street_smart", label: "Street Smart", emoji: "🧢", desc: "Practical smarts. Crime pays better.", rarity: "uncommon",
+    startMod: { smarts: 10, looks: -5 }, driftMod: {} },
+  { id: "charming", label: "Charming", emoji: "😊", desc: "People like you. Relationships form easily.", rarity: "uncommon",
+    startMod: { happiness: 15, looks: 10 }, driftMod: { happiness: 0.4 } },
+  { id: "iron_will", label: "Iron Will", emoji: "💪", desc: "Unbreakable discipline. Health holds longer.", rarity: "uncommon",
+    startMod: { health: 10 }, driftMod: { health: 0.3 } },
+  { id: "cursed", label: "Cursed", emoji: "💀", desc: "Everything costs more. Random events punish harder.", rarity: "rare",
+    startMod: { happiness: -20, health: -10 }, driftMod: { health: -0.6, happiness: -0.6 } },
+];
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -229,7 +308,13 @@ function getDeathCause(stats, age) {
   return causes[Math.floor(Math.random() * causes.length)];
 }
 
-function naturalLifeDrift(age, stats, money, career) {
+function naturalLifeDrift(age, stats, money, career, traits = []) {
+  const traitMods = traits.reduce((acc, tid) => {
+    const t = CHARACTER_TRAITS.find(t => t.id === tid);
+    if (t?.driftMod) Object.entries(t.driftMod).forEach(([k, v]) => { acc[k] = (acc[k] || 0) + v; });
+    return acc;
+  }, {});
+  const applyMod = (base, key) => base + (traitMods[key] || 0);
   const yearlyIncome = career.salary || 0;
   // Minors are dependents: parents cover living costs. They get a small,
   // never-negative allowance instead of an adult cost-of-living bill.
@@ -258,7 +343,7 @@ function naturalLifeDrift(age, stats, money, career) {
       : age > 35
         ? -Math.random() * 0.7
         : (Math.random() - 0.5) * 0.5;
-  return { health: healthDecline, happiness: happinessDrift, smarts: smartsDrift, looks: looksDrift, money: moneyDelta };
+  return { health: applyMod(healthDecline, 'health'), happiness: applyMod(happinessDrift, 'happiness'), smarts: applyMod(smartsDrift, 'smarts'), looks: applyMod(looksDrift, 'looks'), money: moneyDelta };
 }
 
 function maybeProgressCareer(age, smarts, education, currentCareer) {
@@ -396,6 +481,11 @@ export const useGameStore = create((set, get) => ({
   ...createPoliticsSlice(set, get),
   ...createFameSlice(set, get),
   ...createRoyaltySlice(set, get),
+  ...createSocialMediaSlice(set, get),
+  ...createSpecialCareersSlice(set, get),
+  ...createMarriageAdvancedSlice(set, get),
+  ...createLawsuitsExpandedSlice(set, get),
+  ...createHobbiesProSlice(set, get),
 
   hydrate: async () => {
     const persisted = loadPersistedState();
@@ -407,11 +497,32 @@ export const useGameStore = create((set, get) => ({
     }
   },
 
-  startNewGame: () => {
+  startNewGame: (selectedTraits = []) => {
     const char = generateCharacter();
     const motherName = generatePersonName({ countryName: char.country });
     const fatherName = generatePersonName({ countryName: char.country });
     const startingMoney = Math.floor(Math.random() * 500);
+
+    // Apply trait stat bonuses
+    const traitStatMod = selectedTraits.reduce((acc, tid) => {
+      const t = CHARACTER_TRAITS.find(t => t.id === tid);
+      if (t?.startMod) Object.entries(t.startMod).forEach(([k, v]) => { acc[k] = (acc[k] || 0) + v; });
+      return acc;
+    }, {});
+    const traitMoneyBonus = selectedTraits.reduce((sum, tid) => {
+      const t = CHARACTER_TRAITS.find(t => t.id === tid);
+      return sum + (t?.moneyBonus || 0);
+    }, 0);
+
+    const clamped = (v, min = 0, max = 100) => Math.max(min, Math.min(max, v));
+    const baseStats = {
+      health: 100,
+      happiness: 40 + Math.floor(Math.random() * 30),
+      smarts: 40 + Math.floor(Math.random() * 30),
+      looks: 40 + Math.floor(Math.random() * 40),
+    };
+    const startMoney = startingMoney + traitMoneyBonus;
+
     const fresh = {
       ...DEFAULT_STATE,
       ...SLICE_DEFAULT_STATE,
@@ -419,14 +530,15 @@ export const useGameStore = create((set, get) => ({
       country: char.country,
       flag: char.flag,
       gender: char.gender,
+      traits: selectedTraits,
       stats: {
-        health: 100,
-        happiness: 40 + Math.floor(Math.random() * 30),
-        smarts: 40 + Math.floor(Math.random() * 30),
-        looks: 40 + Math.floor(Math.random() * 40),
+        health: clamped(baseStats.health + (traitStatMod.health || 0)),
+        happiness: clamped(baseStats.happiness + (traitStatMod.happiness || 0)),
+        smarts: clamped(baseStats.smarts + (traitStatMod.smarts || 0)),
+        looks: clamped(baseStats.looks + (traitStatMod.looks || 0)),
       },
-      money: startingMoney,
-      wealth: moneyToWealth(startingMoney),
+      money: startMoney,
+      wealth: moneyToWealth(startMoney),
       relationship: RELATIONSHIP_STATUS.SINGLE,
       career: CAREER_LEVELS.NONE,
       education: EDUCATION_LEVELS.NONE,
@@ -446,7 +558,7 @@ export const useGameStore = create((set, get) => ({
     if (!isAlive) return;
 
     const newAge = age + 1;
-    const drift = naturalLifeDrift(newAge, stats, money, career);
+    const drift = naturalLifeDrift(newAge, stats, money, career, state.traits || []);
     const newStats = {
       health: clamp(stats.health + drift.health),
       happiness: clamp(stats.happiness + drift.happiness),
@@ -798,6 +910,29 @@ export const useGameStore = create((set, get) => ({
     } catch {
       return false;
     }
+  },
+
+  applyStartingTraits: (traitIds = []) => {
+    const state = get();
+    const traitStatMod = traitIds.reduce((acc, tid) => {
+      const t = CHARACTER_TRAITS.find(t => t.id === tid);
+      if (t?.startMod) Object.entries(t.startMod).forEach(([k, v]) => { acc[k] = (acc[k] || 0) + v; });
+      return acc;
+    }, {});
+    const traitMoneyBonus = traitIds.reduce((sum, tid) => {
+      const t = CHARACTER_TRAITS.find(t => t.id === tid);
+      return sum + (t?.moneyBonus || 0);
+    }, 0);
+    const clamped = (v) => Math.max(0, Math.min(100, v));
+    const newStats = {
+      health: clamped(state.stats.health + (traitStatMod.health || 0)),
+      happiness: clamped(state.stats.happiness + (traitStatMod.happiness || 0)),
+      smarts: clamped(state.stats.smarts + (traitStatMod.smarts || 0)),
+      looks: clamped(state.stats.looks + (traitStatMod.looks || 0)),
+    };
+    const newMoney = state.money + traitMoneyBonus;
+    set({ traits: traitIds, stats: newStats, money: newMoney, wealth: moneyToWealth(newMoney) });
+    persistState(get());
   },
 
   resetLife: () => {

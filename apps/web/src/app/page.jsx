@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { OrnamentDivider, CornerOrnaments, Portrait, EventScene, SectionIllustration, GoldRule, Tombstone, OpenBook, Trophy, QuillPen, Hourglass, Crown, CompassRose, HeartLocket, CoinStack, PageBorder } from "./Illustrations";
-import { useGameStore, CAREER_LEVELS, EDUCATION_LEVELS, RELATIONSHIP_STATUS } from "./store/gameStore";
+import { useGameStore, CAREER_LEVELS, EDUCATION_LEVELS, RELATIONSHIP_STATUS, CHARACTER_TRAITS } from "./store/gameStore";
 import { JOBS, EDUCATION_LEVELS as EDU_LEVELS_LIST } from "./systems/career";
 import { CRIMES, ESCAPE_METHODS, GANGS } from "./systems/crime";
 import { MIND_BODY_ACTIVITIES, NIGHTLIFE, VACATIONS, PLASTIC_SURGERY, HOBBIES } from "./systems/activities";
@@ -49,6 +49,10 @@ const ACTIVITY_SUBS = [
   { id: "sports", label: "Sports" },
   { id: "underground", label: "🔐 Underground" },
   { id: "casino", label: "🎰 Casino" },
+  { id: "social_media", label: "📱 Social" },
+  { id: "special_careers", label: "⭐ Careers+" },
+  { id: "hobbies_pro", label: "🎨 Hobbies" },
+  { id: "lawsuits", label: "⚖️ Lawsuits" },
 ];
 
 const DARKWEB_CONTACTS = [
@@ -327,19 +331,45 @@ function TabBar({ active, onSelect, phase }) {
 }
 
 function BirthScreen({ onBorn, onBegin, born, charData, mobile }) {
+  const [selectedTrait, setSelectedTrait] = useState(null);
+  const traitOptions = CHARACTER_TRAITS.slice(0, 6);
+
+  const TraitPicker = () => (
+    <div style={{ width: "100%", marginTop: 16, marginBottom: 16 }}>
+      <div style={{ fontSize: 12, color: TEXT_MUTED, fontWeight: 600, letterSpacing: 2, textTransform: "uppercase", marginBottom: 10, textAlign: "center" }}>Choose a Starting Trait</div>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "center" }}>
+        {traitOptions.map((t) => (
+          <button key={t.id} onClick={() => setSelectedTrait(selectedTrait === t.id ? null : t.id)} style={{
+            padding: "8px 12px", borderRadius: 10, cursor: "pointer", fontSize: 12, fontWeight: 600, transition: "all 0.15s",
+            background: selectedTrait === t.id ? MAROON : CARD_WHITE, color: selectedTrait === t.id ? CREAM : TEXT_DARK,
+            border: `1.5px solid ${selectedTrait === t.id ? MAROON : CARD_BORDER}`, boxShadow: selectedTrait === t.id ? "0 2px 8px rgba(92,32,40,0.25)" : CARD_SHADOW,
+          }}>
+            {t.emoji} {t.label}
+          </button>
+        ))}
+      </div>
+      {selectedTrait && (
+        <div style={{ marginTop: 8, textAlign: "center", fontSize: 12, color: TEXT_BODY, fontStyle: "italic" }}>
+          {CHARACTER_TRAITS.find(t => t.id === selectedTrait)?.desc}
+        </div>
+      )}
+    </div>
+  );
+
   // ── Mobile: unchanged centered-column layout ──────────────────────────────
   if (mobile) {
     if (born && charData) {
       return (
         <div style={{ minHeight: "100vh", background: CREAM, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "48px 24px", fontFamily: '"Cormorant Garamond", serif' }}>
-          <div style={{ textAlign: "center" }}>
+          <div style={{ textAlign: "center", width: "100%", maxWidth: 360 }}>
             <Portrait seed={charData.name} age={0} size={120} />
             <div style={{ marginTop: 16 }}><OrnamentDivider width={160} /></div>
             <div style={{ fontSize: 28, fontWeight: 600, color: TEXT_DARK, marginBottom: 4, marginTop: 12 }}>{charData.name}</div>
-            <div style={{ fontSize: 15, fontStyle: "italic", color: TEXT_BODY, marginBottom: 32 }}>{charData.flag} {charData.country}</div>
-            <button onClick={onBegin} style={{ width: "100%", maxWidth: 280, padding: "18px 32px", background: MAROON, color: CREAM, border: "none", borderRadius: 12, fontSize: 20, fontWeight: 700, cursor: "pointer", boxShadow: "0 4px 16px rgba(92,32,40,0.25)" }}>Begin this Life</button>
+            <div style={{ fontSize: 15, fontStyle: "italic", color: TEXT_BODY, marginBottom: 16 }}>{charData.flag} {charData.country}</div>
+            <TraitPicker />
+            <button onClick={() => onBegin(selectedTrait)} style={{ width: "100%", maxWidth: 280, padding: "18px 32px", background: MAROON, color: CREAM, border: "none", borderRadius: 12, fontSize: 20, fontWeight: 700, cursor: "pointer", boxShadow: "0 4px 16px rgba(92,32,40,0.25)" }}>Begin this Life</button>
             <div style={{ marginTop: 16 }}>
-              <button onClick={onBorn} style={{ background: "none", border: "none", color: GOLD, fontSize: 13, letterSpacing: 2, textTransform: "uppercase", cursor: "pointer", fontWeight: 600 }}>↻ Reroll</button>
+              <button onClick={() => { setSelectedTrait(null); onBorn(); }} style={{ background: "none", border: "none", color: GOLD, fontSize: 13, letterSpacing: 2, textTransform: "uppercase", cursor: "pointer", fontWeight: 600 }}>↻ Reroll</button>
             </div>
           </div>
         </div>
@@ -409,14 +439,15 @@ function BirthScreen({ onBorn, onBegin, born, charData, mobile }) {
       <div style={{ marginTop: 20 }}><OrnamentDivider width={160} /></div>
       <div style={{ marginTop: 16, fontSize: 32, fontWeight: 700, color: TEXT_DARK, fontFamily: '"Playfair Display", serif', textAlign: "center" }}>{charData.name}</div>
       <div style={{ marginTop: 6, fontSize: 15, fontStyle: "italic", color: TEXT_BODY }}>{charData.flag} {charData.country}</div>
+      <TraitPicker />
       <button
-        onClick={onBegin}
-        style={{ marginTop: 40, width: "100%", maxWidth: 300, padding: "22px 40px", background: MAROON, color: CREAM, border: "none", borderRadius: 50, fontSize: 20, fontWeight: 700, cursor: "pointer", boxShadow: "0 6px 24px rgba(92,32,40,0.3)", letterSpacing: 0.5 }}
+        onClick={() => onBegin(selectedTrait)}
+        style={{ marginTop: 24, width: "100%", maxWidth: 300, padding: "22px 40px", background: MAROON, color: CREAM, border: "none", borderRadius: 50, fontSize: 20, fontWeight: 700, cursor: "pointer", boxShadow: "0 6px 24px rgba(92,32,40,0.3)", letterSpacing: 0.5 }}
       >
         Begin this Life
       </button>
       <div style={{ marginTop: 16 }}>
-        <button onClick={onBorn} style={{ background: "none", border: "none", color: GOLD, fontSize: 13, letterSpacing: 2, textTransform: "uppercase", cursor: "pointer", fontWeight: 600 }}>↻ Reroll</button>
+        <button onClick={() => { setSelectedTrait(null); onBorn(); }} style={{ background: "none", border: "none", color: GOLD, fontSize: 13, letterSpacing: 2, textTransform: "uppercase", cursor: "pointer", fontWeight: 600 }}>↻ Reroll</button>
       </div>
     </div>
   ) : (
@@ -786,6 +817,15 @@ function RelationshipsPanel({ showAlert }) {
   const interactPartner = useGameStore((s) => s.interactPartner);
 
   const [selectedPerson, setSelectedPerson] = useState(null);
+  const marriage_prenupTier = useGameStore((s) => s.marriage_prenupTier) || "none";
+  const marriage_divorceCount = useGameStore((s) => s.marriage_divorceCount) || 0;
+  const marriage_openMarriage = useGameStore((s) => s.marriage_openMarriage);
+  const marriage_totalAlimonyPaid = useGameStore((s) => s.marriage_totalAlimonyPaid) || 0;
+  const marriage_proposePrenup = useGameStore((s) => s.marriage_proposePrenup);
+  const marriage_divorceSettlement = useGameStore((s) => s.marriage_divorceSettlement);
+  const marriage_proposeOpenMarriage = useGameStore((s) => s.marriage_proposeOpenMarriage);
+  const marriage_commitInfidelity = useGameStore((s) => s.marriage_commitInfidelity);
+
 
   const allPeople = [...relationships.filter((r) => r.alive !== false), ...pets.filter((p) => p.alive !== false)];
   const status = marriedTo ? "Married" : datingId ? "Dating" : "Single";
@@ -820,6 +860,40 @@ function RelationshipsPanel({ showAlert }) {
               <ActionBtn key={a} label={a} onClick={() => showAlert(interactPartner?.(a))} small />
             ))}
           </div>
+        </SectionCard>
+      )}
+
+      {marriedTo && (
+        <SectionCard title="💍 Marriage Options">
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+            {marriage_prenupTier === "none" && (
+              <ActionBtn label="Propose Prenup" small color={STAT_SMARTS} onClick={() => {
+                if (!partner) return;
+                const res = marriage_proposePrenup?.(partner.id || partner.name, "standard");
+                if (res) showAlert({ ok: res.ok, title: "Prenup", outcome: res.outcome, emoji: "📝" });
+              }} />
+            )}
+            {!marriage_openMarriage && (
+              <ActionBtn label="Open Marriage" small color={WARN_AMBER} secondary onClick={() => {
+                if (!partner) return;
+                const res = marriage_proposeOpenMarriage?.(partner.id || partner.name);
+                if (res) showAlert({ ok: res.ok, title: "Open Marriage", outcome: res.outcome, emoji: "💑" });
+              }} />
+            )}
+            {marriage_commitInfidelity && (
+              <ActionBtn label="Have an Affair" small color={STAT_HEALTH} secondary onClick={() => {
+                const res = marriage_commitInfidelity?.("secret");
+                if (res) showAlert({ ok: res.ok, title: "Affair", outcome: res.outcome, emoji: "💔" });
+              }} />
+            )}
+            <ActionBtn label="Divorce" small color={STAT_HEALTH} secondary onClick={() => {
+              if (!partner) return;
+              const res = marriage_divorceSettlement?.(partner.id || partner.name);
+              if (res) showAlert({ ok: res.ok, title: "Divorce", outcome: res.outcome || res.reason, emoji: "⚖️" });
+            }} />
+          </div>
+          {marriage_divorceCount > 0 && <div style={{ marginTop: 8, fontSize: 12, color: TEXT_MUTED }}>Divorces: {marriage_divorceCount} · Total alimony: {fmt(marriage_totalAlimonyPaid)}</div>}
+          {marriage_prenupTier !== "none" && <div style={{ marginTop: 4, fontSize: 12, color: SUCCESS_GREEN }}>✓ {marriage_prenupTier === "standard" ? "Standard" : "Ironclad"} prenup signed</div>}
         </SectionCard>
       )}
 
@@ -1244,6 +1318,406 @@ function CasinoPanel({ money, showAlert, applyTransaction }) {
         <div style={{ color: "#FF9900", fontFamily: "monospace", fontWeight: 700, fontSize: 13, marginBottom: 8, letterSpacing: 2 }}>🏇 HORSE RACING</div>
         <HorseRacing money={money} applyTransaction={applyTransaction} showAlert={showAlert} />
       </div>
+    </div>
+  );
+}
+
+function SocialMediaPanel({ age, showAlert }) {
+  const socialAccounts = useGameStore((s) => s.socialAccounts) || {};
+  const createSocialAccount = useGameStore((s) => s.createSocialAccount);
+  const postContent = useGameStore((s) => s.postContent);
+  const [activePlatform, setActivePlatform] = useState(null);
+
+  const PLATFORMS_UI = [
+    { id: "instagram", label: "Instagram", emoji: "📸", minAge: 13, desc: "Photos & reels. Great for looks-based fame." },
+    { id: "tiktok", label: "TikTok", emoji: "🎵", minAge: 13, desc: "Short videos. Viral potential is huge." },
+    { id: "twitter", label: "Twitter", emoji: "🐦", minAge: 13, desc: "Hot takes & discourse. Smarts matter here." },
+    { id: "youtube", label: "YouTube", emoji: "▶️", minAge: 13, desc: "Long-form. Monetizable. Best long-term earner." },
+    { id: "twitch", label: "Twitch", emoji: "🟣", minAge: 13, desc: "Livestreaming. Subscribers pay monthly." },
+    { id: "facebook", label: "Facebook", emoji: "📘", minAge: 13, desc: "For boomers. Still has 3 billion users." },
+    { id: "onlyfans", label: "OnlyFans", emoji: "🔥", minAge: 18, desc: "Adult content. Looks 80+ required. Highest CPM." },
+  ];
+
+  const fmtFollowers = (n) => n >= 1_000_000 ? (n/1_000_000).toFixed(1)+"M" : n >= 1000 ? (n/1000).toFixed(1)+"K" : String(n);
+
+  const handleCreate = (pid) => {
+    const res = createSocialAccount(pid);
+    showAlert({ ok: res.ok, title: res.title, outcome: res.outcome || res.reason, emoji: res.emoji });
+  };
+
+  const handlePost = (pid) => {
+    const res = postContent(pid);
+    showAlert({ ok: res.ok, title: res.title, outcome: res.outcome || res.reason, emoji: res.emoji });
+  };
+
+  return (
+    <div style={{ padding: "0 2px" }}>
+      <GoldRule label="📱 Social Media" />
+      <div style={{ color: TEXT_MUTED, fontSize: 12, marginBottom: 14, textAlign: "center" }}>Build your following. Go viral. Monetize or implode.</div>
+
+      {PLATFORMS_UI.map((p) => {
+        const acct = socialAccounts[p.id];
+        const tooYoung = age < p.minAge;
+        const isActive = activePlatform === p.id;
+        return (
+          <div key={p.id} style={{ background: CARD_WHITE, border: `1px solid ${isActive ? GOLD : CARD_BORDER}`, borderRadius: 14, padding: 14, marginBottom: 10, boxShadow: CARD_SHADOW }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: acct ? 10 : 0 }}
+              onClick={() => setActivePlatform(isActive ? null : p.id)} >
+              <span style={{ fontSize: 24 }}>{p.emoji}</span>
+              <div style={{ flex: 1 }}>
+                <div style={{ fontWeight: 700, fontSize: 14, color: TEXT_DARK }}>{p.label}</div>
+                <div style={{ fontSize: 11, color: TEXT_MUTED }}>{p.desc}</div>
+              </div>
+              {acct ? (
+                <div style={{ textAlign: "right" }}>
+                  <div style={{ fontSize: 15, fontWeight: 800, color: MAROON }}>{fmtFollowers(acct.followers)}</div>
+                  <div style={{ fontSize: 10, color: TEXT_MUTED }}>followers</div>
+                </div>
+              ) : (
+                <div style={{ fontSize: 11, color: tooYoung ? TEXT_MUTED : GOLD, fontWeight: 600 }}>
+                  {tooYoung ? `Age ${p.minAge}+` : "Join →"}
+                </div>
+              )}
+            </div>
+
+            {acct && (
+              <div style={{ display: "flex", gap: 8, marginTop: 4 }}>
+                <button onClick={() => handlePost(p.id)} style={{
+                  flex: 1, padding: "8px", borderRadius: 8, fontSize: 12, fontWeight: 700,
+                  background: acct.suspended ? "#f5f5f5" : MAROON, color: acct.suspended ? TEXT_MUTED : CREAM,
+                  border: "none", cursor: acct.suspended ? "not-allowed" : "pointer",
+                }}>
+                  {acct.suspended ? "🚫 Suspended" : "📤 Post Content"}
+                </button>
+                {acct.verified && <span style={{ padding: "8px 12px", background: "#e8f4fd", borderRadius: 8, fontSize: 12, color: STAT_SMARTS, fontWeight: 600 }}>✓ Verified</span>}
+              </div>
+            )}
+
+            {!acct && !tooYoung && (
+              <button onClick={() => handleCreate(p.id)} style={{
+                width: "100%", marginTop: 8, padding: "8px", borderRadius: 8, fontSize: 12, fontWeight: 700,
+                background: GOLD, color: "#fff", border: "none", cursor: "pointer",
+              }}>+ Create Account</button>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function SpecialCareersPanel({ age, stats, money, showAlert }) {
+  const specialCareerCurrent = useGameStore((s) => s.specialCareerCurrent);
+  const specialCareerRank = useGameStore((s) => s.specialCareerRank) || 0;
+  const specialCareerYears = useGameStore((s) => s.specialCareerYears) || 0;
+  const specialCareerReputation = useGameStore((s) => s.specialCareerReputation) || 0;
+  const specialCareerHeat = useGameStore((s) => s.specialCareerHeat) || 0;
+  const specialCareerIsActive = useGameStore((s) => s.specialCareerIsActive);
+  const joinSpecialCareer = useGameStore((s) => s.joinSpecialCareer);
+  const specialCareerDoMission = useGameStore((s) => s.specialCareerDoMission);
+  const specialCareerQuit = useGameStore((s) => s.specialCareerQuit);
+
+  const CAREERS_UI = [
+    { id: "astronaut", title: "Astronaut", emoji: "🚀", minAge: 22, smarts: 80, capital: 0, looksReq: 0, desc: "Train, launch, and explore space. Prestige career.", risk: "Low" },
+    { id: "spy", title: "Secret Agent", emoji: "🕵️", minAge: 18, smarts: 50, capital: 1000000, looksReq: 0, desc: "Run a spy agency with a cover business. High income.", risk: "Moderate" },
+    { id: "hitman", title: "Hitman", emoji: "🔫", minAge: 18, smarts: 0, capital: 0, looksReq: 0, desc: "Contract kills for the underworld. Extreme risk.", risk: "Extreme" },
+    { id: "influencer", title: "Influencer", emoji: "📱", minAge: 13, smarts: 0, capital: 0, looksReq: 60, desc: "Build a following. Brand deals. Fame machine.", risk: "None" },
+    { id: "streamer", title: "Streamer", emoji: "🎮", minAge: 13, smarts: 0, capital: 0, looksReq: 0, desc: "Live on Twitch or YouTube Gaming. Subscriber income.", risk: "None" },
+    { id: "onlyfans_creator", title: "OnlyFans Creator", emoji: "🔥", minAge: 18, smarts: 0, capital: 0, looksReq: 80, desc: "Exclusive content. Highest CPM in the game.", risk: "None" },
+    { id: "mob_boss", title: "Mob Boss", emoji: "🤵", minAge: 25, smarts: 60, capital: 500000, looksReq: 0, desc: "Build a criminal syndicate. Extortion. Power.", risk: "Extreme" },
+    { id: "drug_kingpin", title: "Drug Kingpin", emoji: "💊", minAge: 18, smarts: 0, capital: 100000, looksReq: 0, desc: "Build a cartel. Massive income. Massive heat.", risk: "Extreme" },
+    { id: "cult_leader", title: "Cult Leader", emoji: "🧿", minAge: 25, smarts: 70, capital: 0, looksReq: 0, desc: "Start a commune. Recruit followers. Collect tithes.", risk: "Moderate" },
+    { id: "casino_owner", title: "Casino Owner", emoji: "🎰", minAge: 30, smarts: 60, capital: 5000000, looksReq: 0, desc: "Own the house. The house always wins.", risk: "Low" },
+    { id: "street_hustler", title: "Street Hustler", emoji: "💵", minAge: 13, smarts: 0, capital: 0, looksReq: 0, desc: "Scams, hustle, and grift. Low risk, low income.", risk: "Low" },
+    { id: "podcast_host", title: "Podcast Host", emoji: "🎙️", minAge: 18, smarts: 50, capital: 0, looksReq: 0, desc: "Talk into a mic. Build an audience. Land sponsors.", risk: "None" },
+  ];
+
+  const canJoin = (c) => {
+    if (age < c.minAge) return `Age ${c.minAge}+ required`;
+    if (stats.smarts < c.smarts) return `Need ${c.smarts} smarts`;
+    if (stats.looks < c.looksReq) return `Need ${c.looksReq} looks`;
+    if ((money || 0) < c.capital) return `Need ${fmt(c.capital)} capital`;
+    return null;
+  };
+
+  const riskColor = (r) => ({ None: SUCCESS_GREEN, Low: STAT_SMARTS, Moderate: WARN_AMBER, Extreme: STAT_HEALTH }[r] || TEXT_MUTED);
+
+  if (specialCareerIsActive && specialCareerCurrent) {
+    const cur = CAREERS_UI.find(c => c.id === specialCareerCurrent.id) || { emoji: "⭐", title: specialCareerCurrent.title || "Special Career" };
+    const ranks = specialCareerCurrent.ranks || ["Rank 1"];
+    const rankLabel = ranks[Math.min(specialCareerRank, ranks.length - 1)];
+    const salary = specialCareerCurrent.rankSalaries?.[Math.min(specialCareerRank, ranks.length - 1)] || 0;
+    return (
+      <div style={{ padding: "0 2px" }}>
+        <GoldRule label={`${cur.emoji} ${cur.title}`} />
+        <div style={{ background: CARD_WHITE, border: `1px solid ${CARD_BORDER}`, borderRadius: 16, padding: 20, marginBottom: 12, boxShadow: CARD_SHADOW }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 16 }}>
+            <div>
+              <div style={{ fontSize: 28 }}>{cur.emoji}</div>
+              <div style={{ fontWeight: 800, fontSize: 16, color: TEXT_DARK, marginTop: 4 }}>{rankLabel}</div>
+              <div style={{ fontSize: 12, color: TEXT_MUTED }}>Year {specialCareerYears} · {fmt(salary)}/yr</div>
+            </div>
+            <div style={{ textAlign: "right" }}>
+              <div style={{ fontSize: 12, color: TEXT_MUTED, marginBottom: 4 }}>Reputation</div>
+              <div style={{ fontWeight: 700, color: GOLD, fontSize: 16 }}>{specialCareerReputation}/100</div>
+              {specialCareerHeat > 0 && <div style={{ fontSize: 11, color: STAT_HEALTH, marginTop: 4 }}>🔥 Heat: {specialCareerHeat}</div>}
+            </div>
+          </div>
+          <div style={{ display: "flex", gap: 8 }}>
+            <button onClick={() => {
+              const res = specialCareerDoMission();
+              showAlert({ ok: res.ok, title: res.title || cur.title, outcome: res.outcome || res.reason, emoji: cur.emoji });
+            }} style={{ flex: 2, padding: "12px", borderRadius: 10, background: MAROON, color: CREAM, border: "none", cursor: "pointer", fontWeight: 700, fontSize: 13 }}>
+              ⚡ Do Mission
+            </button>
+            <button onClick={() => {
+              const res = specialCareerQuit();
+              showAlert({ ok: res.ok, title: "Quit", outcome: res.outcome || res.reason, emoji: "👋" });
+            }} style={{ flex: 1, padding: "12px", borderRadius: 10, background: CARD_WHITE, color: TEXT_MUTED, border: `1px solid ${CARD_BORDER}`, cursor: "pointer", fontSize: 12 }}>
+              Quit
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div style={{ padding: "0 2px" }}>
+      <GoldRule label="⭐ Special Careers" />
+      <div style={{ color: TEXT_MUTED, fontSize: 12, marginBottom: 14, textAlign: "center" }}>Careers outside the normal system. High risk, high reward.</div>
+      {CAREERS_UI.map((c) => {
+        const block = canJoin(c);
+        return (
+          <div key={c.id} style={{ background: CARD_WHITE, border: `1px solid ${CARD_BORDER}`, borderRadius: 14, padding: 14, marginBottom: 10, boxShadow: CARD_SHADOW }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
+              <span style={{ fontSize: 24 }}>{c.emoji}</span>
+              <div style={{ flex: 1 }}>
+                <div style={{ fontWeight: 700, color: TEXT_DARK, fontSize: 13 }}>{c.title}</div>
+                <div style={{ fontSize: 11, color: TEXT_MUTED }}>{c.desc}</div>
+              </div>
+              <span style={{ fontSize: 10, fontWeight: 700, color: riskColor(c.risk), background: `${riskColor(c.risk)}18`, padding: "2px 8px", borderRadius: 20 }}>{c.risk} risk</span>
+            </div>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 6 }}>
+              <div style={{ fontSize: 11, color: TEXT_MUTED }}>
+                {c.minAge > 0 && <span style={{ marginRight: 8 }}>Age {c.minAge}+</span>}
+                {c.smarts > 0 && <span style={{ marginRight: 8 }}>🧠{c.smarts}+</span>}
+                {c.looksReq > 0 && <span style={{ marginRight: 8 }}>✨{c.looksReq}+</span>}
+                {c.capital > 0 && <span>{fmt(c.capital)}</span>}
+              </div>
+              <button onClick={() => {
+                const res = joinSpecialCareer(c.id);
+                showAlert({ ok: res.ok, title: c.title, outcome: res.outcome || res.reason, emoji: c.emoji });
+              }} disabled={!!block} style={{
+                padding: "8px 16px", borderRadius: 8, fontSize: 12, fontWeight: 700, border: "none", cursor: block ? "not-allowed" : "pointer",
+                background: block ? "#f5f5f5" : GOLD, color: block ? TEXT_MUTED : "#fff",
+              }}>
+                {block || "Join →"}
+              </button>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+const PRO_HOBBIES_UI = [
+  { id: "pro_chess", label: "Chess", emoji: "♟️", minAge: 6, desc: "Train to become a grandmaster. Smarts-based.", lessonCost: 30 },
+  { id: "pro_art", label: "Art", emoji: "🎨", minAge: 8, desc: "Sell paintings and build a gallery reputation.", lessonCost: 45 },
+  { id: "pro_writing", label: "Writing", emoji: "✍️", minAge: 12, desc: "Write novels. Get published. Become a bestseller.", lessonCost: 0 },
+  { id: "pro_music", label: "Music", emoji: "🎵", minAge: 6, desc: "Master an instrument. Get signed. Go on tour.", lessonCost: 60 },
+  { id: "pro_film", label: "Filmmaking", emoji: "🎬", minAge: 16, desc: "Indie films to Hollywood. Win awards.", lessonCost: 80 },
+  { id: "pro_podcast", label: "Podcasting", emoji: "🎙️", minAge: 18, desc: "Build an audience. Land sponsors. Go viral.", lessonCost: 0 },
+  { id: "pro_photo", label: "Photography", emoji: "📸", minAge: 14, desc: "Sell prints and land magazine covers.", lessonCost: 50 },
+  { id: "pro_collecting", label: "Collecting", emoji: "🏛️", minAge: 18, desc: "Rare items. Auctions. Museum-quality pieces.", lessonCost: 0 },
+];
+
+function HobbiesProPanel({ age, money, showAlert }) {
+  const proHobbyProgress = useGameStore((s) => s.proHobbyProgress) || {};
+  const proHobbyFame = useGameStore((s) => s.proHobbyFame) || 0;
+  const proHobbyAnnualIncome = useGameStore((s) => s.proHobbyAnnualIncome) || 0;
+  const startProHobby = useGameStore((s) => s.startProHobby);
+  const practiceProHobby = useGameStore((s) => s.practiceProHobby);
+  const enterProHobbyEvent = useGameStore((s) => s.enterProHobbyEvent);
+
+  const activeHobbies = PRO_HOBBIES_UI.filter(h => proHobbyProgress[h.id]);
+  const availableHobbies = PRO_HOBBIES_UI.filter(h => !proHobbyProgress[h.id] && age >= h.minAge);
+
+  const handle = (fn, ...args) => {
+    if (!fn) return;
+    const res = fn(...args);
+    if (res) showAlert({ ok: res.ok, title: res.title, outcome: res.outcome || res.reason, emoji: res.emoji });
+  };
+
+  return (
+    <div style={{ padding: "0 2px" }}>
+      <GoldRule label="🎨 Pro Hobbies" />
+      {proHobbyAnnualIncome > 0 && (
+        <div style={{ background: `${SUCCESS_GREEN}15`, border: `1px solid ${SUCCESS_GREEN}`, borderRadius: 10, padding: "8px 14px", marginBottom: 12, display: "flex", justifyContent: "space-between" }}>
+          <span style={{ fontSize: 12, color: SUCCESS_GREEN, fontWeight: 600 }}>💰 Annual Hobby Income</span>
+          <span style={{ fontSize: 12, color: SUCCESS_GREEN, fontWeight: 700 }}>{fmt(proHobbyAnnualIncome)}/yr</span>
+        </div>
+      )}
+      {activeHobbies.length > 0 && (
+        <div style={{ marginBottom: 16 }}>
+          {activeHobbies.map(h => {
+            const p = proHobbyProgress[h.id];
+            return (
+              <div key={h.id} style={{ background: CARD_WHITE, border: `1px solid ${CARD_BORDER}`, borderRadius: 14, padding: 14, marginBottom: 10, boxShadow: CARD_SHADOW }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
+                  <span style={{ fontSize: 24 }}>{h.emoji}</span>
+                  <div style={{ flex: 1 }}>
+                    <div style={{ fontWeight: 700, color: TEXT_DARK, fontSize: 13 }}>{h.label}</div>
+                    <div style={{ fontSize: 11, color: TEXT_MUTED }}>Skill: {p.skill}% · Wins: {p.wins}</div>
+                  </div>
+                  <div style={{ textAlign: "right" }}>
+                    <div style={{ width: 60, height: 5, background: CARD_BORDER, borderRadius: 3, overflow: "hidden" }}>
+                      <div style={{ width: `${p.skill}%`, height: "100%", background: GOLD, borderRadius: 3 }} />
+                    </div>
+                  </div>
+                </div>
+                <div style={{ display: "flex", gap: 6 }}>
+                  <button onClick={() => handle(practiceProHobby, h.id)} style={{ flex: 1, padding: "8px", borderRadius: 8, background: MAROON, color: CREAM, border: "none", cursor: "pointer", fontWeight: 600, fontSize: 12 }}>
+                    Practice {h.lessonCost > 0 ? `(-$${h.lessonCost})` : "(Free)"}
+                  </button>
+                  {enterProHobbyEvent && <button onClick={() => handle(enterProHobbyEvent, h.id)} style={{ flex: 1, padding: "8px", borderRadius: 8, background: STAT_SMARTS, color: CREAM, border: "none", cursor: "pointer", fontWeight: 600, fontSize: 12 }}>
+                    Enter Event
+                  </button>}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+      {availableHobbies.length > 0 && (
+        <>
+          <div style={{ color: TEXT_MUTED, fontSize: 12, marginBottom: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: 1 }}>Start New Hobby</div>
+          {availableHobbies.map(h => (
+            <div key={h.id} style={{ background: CARD_WHITE, border: `1px solid ${CARD_BORDER}`, borderRadius: 14, padding: 12, marginBottom: 8, boxShadow: CARD_SHADOW, display: "flex", alignItems: "center", gap: 10 }}>
+              <span style={{ fontSize: 22 }}>{h.emoji}</span>
+              <div style={{ flex: 1 }}>
+                <div style={{ fontWeight: 600, color: TEXT_DARK, fontSize: 13 }}>{h.label}</div>
+                <div style={{ fontSize: 11, color: TEXT_MUTED }}>{h.desc}</div>
+              </div>
+              <button onClick={() => handle(startProHobby, h.id)} style={{ padding: "8px 14px", borderRadius: 8, background: GOLD, color: "#fff", border: "none", cursor: "pointer", fontWeight: 600, fontSize: 12 }}>Start</button>
+            </div>
+          ))}
+        </>
+      )}
+      {activeHobbies.length === 0 && availableHobbies.length === 0 && (
+        <div style={{ textAlign: "center", padding: 32, color: TEXT_MUTED, fontSize: 13 }}>No hobbies available at your age yet.</div>
+      )}
+    </div>
+  );
+}
+
+function LawsuitsPanel({ age, money, showAlert }) {
+  const lawsuits = useGameStore((s) => s.lawsuits) || [];
+  const fileLawsuit = useGameStore((s) => s.fileLawsuit);
+  const [showFileSuit, setShowFileSuit] = useState(false);
+  const [selectedType, setSelectedType] = useState(null);
+  const [lawyerTier, setLawyerTier] = useState(2);
+
+  const LAWSUIT_TYPES_UI = [
+    { id: "personal_injury", name: "Personal Injury", emoji: "🤕", desc: "Someone caused you physical harm.", baseStrength: 0.6 },
+    { id: "wrongful_termination", name: "Wrongful Termination", emoji: "📋", desc: "Your employer fired you illegally.", baseStrength: 0.55 },
+    { id: "breach_of_contract", name: "Breach of Contract", emoji: "📝", desc: "Someone broke an agreement with you.", baseStrength: 0.65 },
+    { id: "defamation", name: "Defamation", emoji: "📰", desc: "Someone spread lies about you publicly.", baseStrength: 0.45 },
+    { id: "discrimination", name: "Discrimination", emoji: "⚖️", desc: "You were treated unfairly due to who you are.", baseStrength: 0.5 },
+    { id: "medical_malpractice", name: "Medical Malpractice", emoji: "🏥", desc: "A doctor's negligence harmed you.", baseStrength: 0.5 },
+  ];
+
+  const LAWYER_TIERS_UI = [
+    { tier: 1, label: "Public Defender", cost: "Free", desc: "Whatever you get" },
+    { tier: 2, label: "Standard Lawyer", cost: "$5K–$15K", desc: "Decent odds" },
+    { tier: 3, label: "Senior Counsel", cost: "$20K–$50K", desc: "Strong case" },
+    { tier: 4, label: "Elite Firm", cost: "$75K+", desc: "Best in the business" },
+  ];
+
+  const handleFile = () => {
+    if (!selectedType || !fileLawsuit) return;
+    const res = fileLawsuit({ typeId: selectedType, targetName: "Defendant", lawyerTier, damageTier: "moderate" });
+    showAlert({ ok: res.ok, title: res.title || "Lawsuit", outcome: res.outcome || res.reason, emoji: "⚖️" });
+    setShowFileSuit(false);
+    setSelectedType(null);
+  };
+
+  const wonSuits = lawsuits.filter(l => l.status === "won").length;
+  const lostSuits = lawsuits.filter(l => l.status === "lost").length;
+
+  return (
+    <div style={{ padding: "0 2px" }}>
+      <GoldRule label="⚖️ Lawsuits" />
+      {lawsuits.length > 0 && (
+        <div style={{ background: CARD_WHITE, border: `1px solid ${CARD_BORDER}`, borderRadius: 12, padding: 14, marginBottom: 12, display: "flex", gap: 16, boxShadow: CARD_SHADOW }}>
+          <div style={{ textAlign: "center", flex: 1 }}>
+            <div style={{ fontSize: 18, fontWeight: 800, color: SUCCESS_GREEN }}>{wonSuits}</div>
+            <div style={{ fontSize: 11, color: TEXT_MUTED }}>Won</div>
+          </div>
+          <div style={{ textAlign: "center", flex: 1 }}>
+            <div style={{ fontSize: 18, fontWeight: 800, color: STAT_HEALTH }}>{lostSuits}</div>
+            <div style={{ fontSize: 11, color: TEXT_MUTED }}>Lost</div>
+          </div>
+          <div style={{ textAlign: "center", flex: 1 }}>
+            <div style={{ fontSize: 18, fontWeight: 800, color: TEXT_DARK }}>{lawsuits.length}</div>
+            <div style={{ fontSize: 11, color: TEXT_MUTED }}>Total</div>
+          </div>
+        </div>
+      )}
+      {age >= 18 && !showFileSuit && (
+        <button onClick={() => setShowFileSuit(true)} style={{ width: "100%", padding: "12px", borderRadius: 10, background: MAROON, color: CREAM, border: "none", cursor: "pointer", fontWeight: 700, fontSize: 14, marginBottom: 12 }}>
+          ⚖️ File a Lawsuit
+        </button>
+      )}
+      {showFileSuit && (
+        <div style={{ background: CARD_WHITE, border: `1px solid ${CARD_BORDER}`, borderRadius: 14, padding: 16, marginBottom: 12, boxShadow: CARD_SHADOW }}>
+          <div style={{ fontWeight: 700, fontSize: 14, color: TEXT_DARK, marginBottom: 10 }}>Choose Lawsuit Type</div>
+          {LAWSUIT_TYPES_UI.map(t => (
+            <button key={t.id} onClick={() => setSelectedType(t.id === selectedType ? null : t.id)} style={{
+              width: "100%", textAlign: "left", padding: "10px 12px", borderRadius: 8, marginBottom: 6, cursor: "pointer",
+              background: selectedType === t.id ? `${MAROON}15` : "#fafafa", border: `1px solid ${selectedType === t.id ? MAROON : CARD_BORDER}`,
+            }}>
+              <span style={{ fontSize: 13, fontWeight: 600, color: TEXT_DARK }}>{t.emoji} {t.name}</span>
+              <div style={{ fontSize: 11, color: TEXT_MUTED }}>{t.desc}</div>
+            </button>
+          ))}
+          <div style={{ fontWeight: 700, fontSize: 13, color: TEXT_DARK, marginTop: 12, marginBottom: 8 }}>Choose Lawyer</div>
+          <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 12 }}>
+            {LAWYER_TIERS_UI.map(l => (
+              <button key={l.tier} onClick={() => setLawyerTier(l.tier)} style={{
+                padding: "6px 10px", borderRadius: 8, fontSize: 11, fontWeight: 600, cursor: "pointer",
+                background: lawyerTier === l.tier ? STAT_SMARTS : "#fafafa", color: lawyerTier === l.tier ? "#fff" : TEXT_DARK,
+                border: `1px solid ${lawyerTier === l.tier ? STAT_SMARTS : CARD_BORDER}`,
+              }}>{l.label}</button>
+            ))}
+          </div>
+          <div style={{ display: "flex", gap: 8 }}>
+            <button onClick={handleFile} disabled={!selectedType} style={{ flex: 2, padding: "10px", borderRadius: 8, background: selectedType ? MAROON : "#ddd", color: selectedType ? CREAM : TEXT_MUTED, border: "none", cursor: selectedType ? "pointer" : "not-allowed", fontWeight: 700 }}>File Lawsuit</button>
+            <button onClick={() => setShowFileSuit(false)} style={{ flex: 1, padding: "10px", borderRadius: 8, background: "#fafafa", color: TEXT_MUTED, border: `1px solid ${CARD_BORDER}`, cursor: "pointer" }}>Cancel</button>
+          </div>
+        </div>
+      )}
+      {lawsuits.length > 0 && (
+        <div>
+          <div style={{ color: TEXT_MUTED, fontSize: 12, fontWeight: 600, marginBottom: 8, textTransform: "uppercase", letterSpacing: 1 }}>Case History</div>
+          {[...lawsuits].reverse().slice(0, 8).map(l => (
+            <div key={l.id} style={{ background: CARD_WHITE, border: `1px solid ${CARD_BORDER}`, borderRadius: 10, padding: 10, marginBottom: 6, display: "flex", alignItems: "center", gap: 10 }}>
+              <span style={{ fontSize: 20 }}>{l.status === "won" ? "✅" : "❌"}</span>
+              <div style={{ flex: 1 }}>
+                <div style={{ fontSize: 12, fontWeight: 600, color: TEXT_DARK }}>{l.typeName || l.typeId}</div>
+                <div style={{ fontSize: 11, color: TEXT_MUTED }}>Age {l.filedAge} · {l.lawyerLabel || "Lawyer"}</div>
+              </div>
+              {l.outcomeAmount !== 0 && (
+                <span style={{ fontSize: 12, fontWeight: 700, color: l.status === "won" ? SUCCESS_GREEN : STAT_HEALTH }}>
+                  {l.status === "won" ? "+" : "-"}{fmt(Math.abs(l.outcomeAmount || 0))}
+                </span>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+      {age < 18 && <div style={{ textAlign: "center", padding: 32, color: TEXT_MUTED, fontSize: 13 }}>Must be 18 to file lawsuits.</div>}
     </div>
   );
 }
@@ -1712,6 +2186,10 @@ function ActivitiesPanel({ showAlert }) {
       {sub === "sports" && renderSports()}
       {sub === "underground" && renderUnderground()}
       {sub === "casino" && <CasinoPanel money={money} showAlert={showAlert} applyTransaction={applyTransaction} />}
+      {sub === "social_media" && <SocialMediaPanel age={age} showAlert={showAlert} />}
+      {sub === "special_careers" && <SpecialCareersPanel age={age} stats={stats} money={money} showAlert={showAlert} />}
+      {sub === "hobbies_pro" && <HobbiesProPanel age={age} money={money} showAlert={showAlert} />}
+      {sub === "lawsuits" && <LawsuitsPanel age={age} money={money} showAlert={showAlert} />}
     </div>
   );
 }
@@ -2894,8 +3372,13 @@ export default function AnotherLife() {
     }
   }, []);
 
+  const applyStartingTraits = useGameStore((s) => s.applyStartingTraits);
   const handleBorn = () => { startNewGame(); setBorn(true); };
-  const handleBegin = () => { setPhase(PHASES.LIFE); setTab("life"); };
+  const handleBegin = (traitId) => {
+    if (traitId) applyStartingTraits([traitId]);
+    setPhase(PHASES.LIFE);
+    setTab("life");
+  };
   const handleAgeUp = () => {
     const result = ageUp();
     if (!result) return;
