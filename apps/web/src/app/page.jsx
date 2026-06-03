@@ -2740,6 +2740,8 @@ function RecapScreen({ onPlayAgain, mobile }) {
   const causeOfDeath = useGameStore((s) => s.causeOfDeath);
   const choiceCount = useGameStore((s) => s.choiceCount);
   const wealth = useGameStore((s) => s.wealth);
+  const traits = useGameStore((s) => s.traits) || [];
+  const [copied, setCopied] = useState(false);
 
   const avgStat = Math.round((stats.health + stats.happiness + stats.smarts + stats.looks) / 4);
   const verdict = avgStat >= 80 ? { label: "Legendary Life", color: STAT_SMARTS, emoji: "🌟" } : avgStat >= 65 ? { label: "Great Life", color: SUCCESS_GREEN, emoji: "⭐" } : avgStat >= 50 ? { label: "Decent Life", color: MAROON, emoji: "✨" } : avgStat >= 35 ? { label: "Rough Life", color: WARN_AMBER, emoji: "⚡" } : { label: "Brutal Life", color: STAT_HEALTH, emoji: "💀" };
@@ -2833,8 +2835,16 @@ function RecapScreen({ onPlayAgain, mobile }) {
       })()}
 
       <div style={{ textAlign: "center", paddingBottom: 32 }}>
-        <button onClick={onPlayAgain} style={{ width: "100%", background: MAROON, border: "none", borderRadius: 50, padding: "16px 48px", color: CREAM, fontSize: 17, fontWeight: 700, cursor: "pointer", boxShadow: "0 4px 16px rgba(92,32,40,0.25)", marginBottom: 8 }}>🔁 Start Another Life</button>
-        <div style={{ color: TEXT_MUTED, fontSize: 12, marginTop: 8 }}>A new soul. A new story. Every time.</div>
+        <button onClick={onPlayAgain} style={{ width: "100%", background: MAROON, border: "none", borderRadius: 50, padding: "16px 48px", color: CREAM, fontSize: 17, fontWeight: 700, cursor: "pointer", boxShadow: "0 4px 16px rgba(92,32,40,0.25)", marginBottom: 12 }}>🔁 Start Another Life</button>
+        <button onClick={() => {
+          const traitStr = traits.length > 0 ? ` [${traits.map(tid => { const t = CHARACTER_TRAITS.find(t => t.id === tid); return t ? `${t.emoji}${t.label}` : tid; }).join(", ")}]` : "";
+          const verdictStr = avgStat >= 80 ? "🌟 Legendary" : avgStat >= 65 ? "⭐ Great Life" : avgStat >= 50 ? "✨ Decent Life" : avgStat >= 35 ? "⚡ Rough Life" : "💀 Brutal Life";
+          const text = `I just lived another life on anotherlife.tech\n\n${name} ${flag} · ${country}${traitStr}\nLived to ${age} · ${verdictStr}\n💰 ${fmt(money)} · ${career.emoji} ${career.label}\n${choiceCount} choices · ${eventLog.length} events lived\nCause of death: ${causeOfDeath}\n\nPlay yours → anotherlife.tech`;
+          navigator.clipboard?.writeText(text).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2500); });
+        }} style={{ width: "100%", background: "transparent", border: `1.5px solid ${GOLD}`, borderRadius: 50, padding: "12px 32px", color: GOLD, fontSize: 14, fontWeight: 600, cursor: "pointer", marginBottom: 8 }}>
+          {copied ? "✓ Copied to clipboard!" : "📋 Share this Life"}
+        </button>
+        <div style={{ color: TEXT_MUTED, fontSize: 12, marginTop: 4 }}>A new soul. A new story. Every time.</div>
       </div>
     </div>
   );
@@ -2849,6 +2859,7 @@ function CharacterSidebar({ tab, onSelect, onSave, onLoad }) {
   const money = useGameStore((s) => s.money);
   const netWorth = useGameStore((s) => s.netWorth);
   const relationship = useGameStore((s) => s.relationship);
+  const traits = useGameStore((s) => s.traits) || [];
   const [hoveredTab, setHoveredTab] = useState(null);
   const HEADER_DARK = "#3A1018";
   return (
@@ -2885,6 +2896,17 @@ function CharacterSidebar({ tab, onSelect, onSave, onLoad }) {
           </div>
         ))}
       </div>
+
+      {/* Traits */}
+      {traits.length > 0 && (
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 5, marginBottom: 10, paddingLeft: 4 }}>
+          {traits.map(tid => {
+            const t = CHARACTER_TRAITS.find(t => t.id === tid);
+            if (!t) return null;
+            return <span key={tid} title={t.desc} style={{ background: `${GOLD}20`, border: `1px solid ${GOLD}55`, borderRadius: 20, padding: "2px 8px", fontSize: 10, color: GOLD, fontWeight: 600 }}>{t.emoji} {t.label}</span>;
+          })}
+        </div>
+      )}
 
       {/* Money row */}
       <div style={{ background: "rgba(92,32,40,0.05)", borderRadius: 10, padding: "10px 16px", marginBottom: 12, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
