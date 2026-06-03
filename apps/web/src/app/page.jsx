@@ -985,7 +985,6 @@ function RelationshipsPanel({ showAlert }) {
   const engagedId = useGameStore((s) => s.engagedId);
 
   const [selectedPerson, setSelectedPerson] = useState(null);
-  const marriage_prenupTier = useGameStore((s) => s.marriage_prenupTier) || "none";
   const marriage_divorceCount = useGameStore((s) => s.marriage_divorceCount) || 0;
   const marriage_openMarriage = useGameStore((s) => s.marriage_openMarriage);
   const marriage_totalAlimonyPaid = useGameStore((s) => s.marriage_totalAlimonyPaid) || 0;
@@ -993,6 +992,9 @@ function RelationshipsPanel({ showAlert }) {
   const marriage_divorceSettlement = useGameStore((s) => s.marriage_divorceSettlement);
   const marriage_proposeOpenMarriage = useGameStore((s) => s.marriage_proposeOpenMarriage);
   const marriage_commitInfidelity = useGameStore((s) => s.marriage_commitInfidelity);
+  const marriage_annul = useGameStore((s) => s.marriage_annul);
+  const marriage_vowRenewal = useGameStore((s) => s.marriage_renewVows);
+  const marriage_yearsMarried = useGameStore((s) => s.marriage_yearsMarried) || 0;
 
 
   const allPeople = [...relationships.filter((r) => r.alive !== false), ...pets.filter((p) => p.alive !== false)];
@@ -1069,6 +1071,20 @@ function RelationshipsPanel({ showAlert }) {
               <ActionBtn label="Have an Affair" small color={STAT_HEALTH} secondary onClick={() => {
                 const res = marriage_commitInfidelity?.("secret");
                 if (res) showAlert({ ok: res.ok, title: "Affair", outcome: res.outcome, emoji: "💔" });
+              }} />
+            )}
+            {marriage_yearsMarried >= 10 && marriage_vowRenewal && (
+              <ActionBtn label="Renew Vows" small color={STAT_LOOKS} onClick={() => {
+                if (!partner) return;
+                const res = marriage_vowRenewal?.(partner.id || partner.name);
+                if (res) showAlert({ ok: res.ok, title: "Vow Renewal", outcome: res.outcome, emoji: "💍" });
+              }} />
+            )}
+            {marriage_annul && marriage_yearsMarried < 2 && (
+              <ActionBtn label="Annul Marriage" small color={WARN_AMBER} secondary onClick={() => {
+                if (!partner) return;
+                const res = marriage_annul?.(partner.id || partner.name);
+                if (res) showAlert({ ok: res.ok, title: "Annulment", outcome: res.outcome, emoji: "📋" });
               }} />
             )}
             <ActionBtn label="Divorce" small color={STAT_HEALTH} secondary onClick={() => {
