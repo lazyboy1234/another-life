@@ -47,7 +47,7 @@ export const COUNTRY_TIERS = {
   UK: { tier: "A", approvalBonus: 0.25, emigrationFee: 3500, incomeTaxRate: 0.40, hasEstateTax: true, citizenshipYears: 5, citizenshipFee: 3000, languageTest: true },
   USA: { tier: "A", approvalBonus: 0.25, emigrationFee: 4000, incomeTaxRate: 0.37, hasEstateTax: true, citizenshipYears: 5, citizenshipFee: 3500, languageTest: true },
   Australia: { tier: "A", approvalBonus: 0.25, emigrationFee: 3500, incomeTaxRate: 0.39, hasEstateTax: false, citizenshipYears: 4, citizenshipFee: 2500, languageTest: true },
-  South Korea: { tier: "A", approvalBonus: 0.25, emigrationFee: 3000, incomeTaxRate: 0.38, hasEstateTax: true, citizenshipYears: 5, citizenshipFee: 3000, languageTest: true },
+  "South Korea": { tier: "A", approvalBonus: 0.25, emigrationFee: 3000, incomeTaxRate: 0.38, hasEstateTax: true, citizenshipYears: 5, citizenshipFee: 3000, languageTest: true },
   Brazil: { tier: "B", approvalBonus: 0.1, emigrationFee: 1500, incomeTaxRate: 0.275, hasEstateTax: false, citizenshipYears: 4, citizenshipFee: 1000, languageTest: false },
   Mexico: { tier: "B", approvalBonus: 0.1, emigrationFee: 1200, incomeTaxRate: 0.30, hasEstateTax: false, citizenshipYears: 4, citizenshipFee: 800, languageTest: false },
   Argentina: { tier: "B", approvalBonus: 0.1, emigrationFee: 1000, incomeTaxRate: 0.35, hasEstateTax: false, citizenshipYears: 3, citizenshipFee: 700, languageTest: false },

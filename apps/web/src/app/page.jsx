@@ -234,38 +234,132 @@ function TabBar({ active, onSelect, phase }) {
 }
 
 function BirthScreen({ onBorn, onBegin, born, charData, mobile }) {
-  if (born && charData) {
-    return (
-      <div style={{ minHeight: "100vh", background: CREAM, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "48px 24px", fontFamily: '"Cormorant Garamond", serif' }}>
-        <div style={{ textAlign: "center" }}>
-          <Portrait seed={charData.name} age={0} size={120} />
-          <div style={{ marginTop: 16 }}><OrnamentDivider width={160} /></div>
-          <div style={{ fontSize: 28, fontWeight: 600, color: TEXT_DARK, marginBottom: 4, marginTop: 12 }}>{charData.name}</div>
-          <div style={{ fontSize: 15, fontStyle: "italic", color: TEXT_BODY, marginBottom: 32 }}>{charData.flag} {charData.country}</div>
-          <button onClick={onBegin} style={{ width: "100%", maxWidth: 280, padding: "18px 32px", background: MAROON, color: CREAM, border: "none", borderRadius: 12, fontSize: 20, fontWeight: 700, cursor: "pointer", boxShadow: "0 4px 16px rgba(92,32,40,0.25)" }}>Begin this Life</button>
-          <div style={{ marginTop: 16 }}>
-            <button onClick={onBorn} style={{ background: "none", border: "none", color: GOLD, fontSize: 13, letterSpacing: 2, textTransform: "uppercase", cursor: "pointer", fontWeight: 600 }}>↻ Reroll</button>
+  // ── Mobile: unchanged centered-column layout ──────────────────────────────
+  if (mobile) {
+    if (born && charData) {
+      return (
+        <div style={{ minHeight: "100vh", background: CREAM, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "48px 24px", fontFamily: '"Cormorant Garamond", serif' }}>
+          <div style={{ textAlign: "center" }}>
+            <Portrait seed={charData.name} age={0} size={120} />
+            <div style={{ marginTop: 16 }}><OrnamentDivider width={160} /></div>
+            <div style={{ fontSize: 28, fontWeight: 600, color: TEXT_DARK, marginBottom: 4, marginTop: 12 }}>{charData.name}</div>
+            <div style={{ fontSize: 15, fontStyle: "italic", color: TEXT_BODY, marginBottom: 32 }}>{charData.flag} {charData.country}</div>
+            <button onClick={onBegin} style={{ width: "100%", maxWidth: 280, padding: "18px 32px", background: MAROON, color: CREAM, border: "none", borderRadius: 12, fontSize: 20, fontWeight: 700, cursor: "pointer", boxShadow: "0 4px 16px rgba(92,32,40,0.25)" }}>Begin this Life</button>
+            <div style={{ marginTop: 16 }}>
+              <button onClick={onBorn} style={{ background: "none", border: "none", color: GOLD, fontSize: 13, letterSpacing: 2, textTransform: "uppercase", cursor: "pointer", fontWeight: 600 }}>↻ Reroll</button>
+            </div>
           </div>
         </div>
+      );
+    }
+    return (
+      <div style={{ minHeight: "100vh", background: CREAM, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "48px 24px", fontFamily: '"Cormorant Garamond", serif', position: "relative" }}>
+        <CornerOrnaments />
+        <div style={{ width: "100%", maxWidth: 440, textAlign: "center" }}>
+          <div style={{ marginBottom: 20, display: "flex", justifyContent: "center" }}><Logo size={76} /></div>
+          <div style={{ fontSize: 13, letterSpacing: 4, textTransform: "uppercase", color: GOLD, marginBottom: 16, fontWeight: 500 }}>A Storybook Life Simulator</div>
+          <div style={{ marginBottom: 32 }}>
+            <div style={{ fontSize: 40, fontWeight: 700, color: TEXT_DARK, lineHeight: 1.1, fontFamily: '"Playfair Display", serif' }}>Another</div>
+            <div style={{ fontSize: 40, fontWeight: 700, fontStyle: "italic", color: MAROON, lineHeight: 1.1, fontFamily: '"Playfair Display", serif' }}>Life</div>
+          </div>
+          <OrnamentDivider width={200} />
+          <div style={{ fontSize: 18, fontStyle: "italic", color: TEXT_BODY, lineHeight: 1.6, marginBottom: 48, marginTop: 20 }}>Every life is a small painting.<br />Step into one not your own.</div>
+          <button onClick={onBorn} style={{ width: "100%", maxWidth: 320, padding: "20px 32px", background: MAROON, color: CREAM, border: "none", borderRadius: 12, fontSize: 20, fontWeight: 700, cursor: "pointer", boxShadow: "0 4px 16px rgba(92,32,40,0.25)" }}>Begin a Random Life</button>
+        </div>
+        <div style={{ position: "absolute", bottom: 32, fontSize: 12, letterSpacing: 3, color: GOLD, opacity: 0.6, textTransform: "uppercase" }}>— Volume I —</div>
       </div>
     );
   }
 
-  return (
-    <div style={{ minHeight: "100vh", background: CREAM, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "48px 24px", fontFamily: '"Cormorant Garamond", serif', position: "relative" }}>
-      <CornerOrnaments />
-      <div style={{ width: "100%", maxWidth: 440, textAlign: "center" }}>
-        <div style={{ marginBottom: 20, display: "flex", justifyContent: "center" }}><Logo size={mobile ? 76 : 92} /></div>
-        <div style={{ fontSize: 13, letterSpacing: 4, textTransform: "uppercase", color: GOLD, marginBottom: 16, fontWeight: 500 }}>A Storybook Life Simulator</div>
-        <div style={{ marginBottom: 32 }}>
-          <div style={{ fontSize: mobile ? 40 : 56, fontWeight: 700, color: TEXT_DARK, lineHeight: 1.1, fontFamily: '"Playfair Display", serif' }}>Another</div>
-          <div style={{ fontSize: mobile ? 40 : 56, fontWeight: 700, fontStyle: "italic", color: MAROON, lineHeight: 1.1, fontFamily: '"Playfair Display", serif' }}>Life</div>
-        </div>
-        <OrnamentDivider width={200} />
-        <div style={{ fontSize: 18, fontStyle: "italic", color: TEXT_BODY, lineHeight: 1.6, marginBottom: 48, marginTop: 20 }}>Every life is a small painting.<br />Step into one not your own.</div>
-        <button onClick={onBorn} style={{ width: "100%", maxWidth: 320, padding: "20px 32px", background: MAROON, color: CREAM, border: "none", borderRadius: 12, fontSize: 20, fontWeight: 700, cursor: "pointer", boxShadow: "0 4px 16px rgba(92,32,40,0.25)" }}>Begin a Random Life</button>
+  // ── Desktop: split 50/50 layout ───────────────────────────────────────────
+  const leftPanel = (
+    <div style={{
+      width: "50%",
+      background: "linear-gradient(160deg, #3A1018 0%, #5C2028 100%)",
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      justifyContent: "center",
+      padding: "56px 48px",
+      fontFamily: '"Cormorant Garamond", serif',
+      position: "relative",
+    }}>
+      <Logo size={96} />
+      <div style={{ marginTop: 32, fontSize: 48, fontWeight: 700, color: CREAM, letterSpacing: 6, textTransform: "uppercase", fontFamily: '"Playfair Display", serif', textAlign: "center", lineHeight: 1.1 }}>
+        ANOTHER<br />LIFE
       </div>
-      <div style={{ position: "absolute", bottom: 32, fontSize: 12, letterSpacing: 3, color: GOLD, opacity: 0.6, textTransform: "uppercase" }}>— Volume I —</div>
+      <div style={{ marginTop: 14, fontSize: 16, fontStyle: "italic", color: "rgba(245,240,232,0.6)", textAlign: "center" }}>
+        A Storybook Life Simulator
+      </div>
+      <div style={{ marginTop: 28, width: 160, height: 1, background: GOLD, opacity: 0.5 }} />
+      <div style={{ marginTop: 28, display: "flex", flexDirection: "column", gap: 12, alignItems: "flex-start" }}>
+        {["🎲 Born random, everywhere", "🤔 Every choice shapes your fate", "📖 Live a thousand lives"].map((line) => (
+          <div key={line} style={{ fontSize: 14, color: "rgba(245,240,232,0.75)", letterSpacing: 0.3 }}>{line}</div>
+        ))}
+      </div>
+      <div style={{ position: "absolute", bottom: 28, fontSize: 11, letterSpacing: 3, color: GOLD, opacity: 0.7, textTransform: "uppercase" }}>— Volume I —</div>
+    </div>
+  );
+
+  const rightPanel = born && charData ? (
+    <div style={{
+      width: "50%",
+      background: CREAM,
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      justifyContent: "center",
+      padding: "56px 48px",
+      fontFamily: '"Cormorant Garamond", serif',
+    }}>
+      <Portrait seed={charData.name} age={0} size={140} />
+      <div style={{ marginTop: 20 }}><OrnamentDivider width={160} /></div>
+      <div style={{ marginTop: 16, fontSize: 32, fontWeight: 700, color: TEXT_DARK, fontFamily: '"Playfair Display", serif', textAlign: "center" }}>{charData.name}</div>
+      <div style={{ marginTop: 6, fontSize: 15, fontStyle: "italic", color: TEXT_BODY }}>{charData.flag} {charData.country}</div>
+      <button
+        onClick={onBegin}
+        style={{ marginTop: 40, width: "100%", maxWidth: 300, padding: "22px 40px", background: MAROON, color: CREAM, border: "none", borderRadius: 50, fontSize: 20, fontWeight: 700, cursor: "pointer", boxShadow: "0 6px 24px rgba(92,32,40,0.3)", letterSpacing: 0.5 }}
+      >
+        Begin this Life
+      </button>
+      <div style={{ marginTop: 16 }}>
+        <button onClick={onBorn} style={{ background: "none", border: "none", color: GOLD, fontSize: 13, letterSpacing: 2, textTransform: "uppercase", cursor: "pointer", fontWeight: 600 }}>↻ Reroll</button>
+      </div>
+    </div>
+  ) : (
+    <div style={{
+      width: "50%",
+      background: CREAM,
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      justifyContent: "center",
+      padding: "56px 48px",
+      fontFamily: '"Cormorant Garamond", serif',
+    }}>
+      <OrnamentDivider width={200} />
+      <div style={{ marginTop: 32, fontSize: 26, fontStyle: "italic", color: MAROON, fontFamily: '"Playfair Display", serif', textAlign: "center", lineHeight: 1.4 }}>
+        "Every life is a small painting."
+      </div>
+      <div style={{ marginTop: 12, fontSize: 16, fontStyle: "italic", color: TEXT_BODY, textAlign: "center" }}>
+        Step into one not your own.
+      </div>
+      <button
+        onClick={onBorn}
+        style={{ marginTop: 48, width: "100%", maxWidth: 300, padding: "22px 40px", background: MAROON, color: CREAM, border: "none", borderRadius: 50, fontSize: 20, fontWeight: 700, cursor: "pointer", boxShadow: "0 6px 24px rgba(92,32,40,0.3)", letterSpacing: 0.5 }}
+      >
+        Begin a Random Life
+      </button>
+      <div style={{ marginTop: 14, fontSize: 12, color: GOLD, letterSpacing: 1.5, textTransform: "uppercase", opacity: 0.8 }}>
+        No sign-up required · Play instantly
+      </div>
+    </div>
+  );
+
+  return (
+    <div style={{ position: "fixed", inset: 0, display: "flex", fontFamily: '"Cormorant Garamond", serif' }}>
+      {leftPanel}
+      {rightPanel}
     </div>
   );
 }
@@ -1121,7 +1215,7 @@ function ActivitiesPanel({ showAlert }) {
   );
 }
 
-function EventScreen({ onContinue }) {
+function EventScreen({ onContinue, wide = false }) {
   const pendingEvent = useGameStore((s) => s.pendingEvent);
   const age = useGameStore((s) => s.age);
   const resolveEvent = useGameStore((s) => s.resolveEvent);
@@ -1130,10 +1224,22 @@ function EventScreen({ onContinue }) {
   const [selectedIdx, setSelectedIdx] = useState(null);
   const [choiceData, setChoiceData] = useState(null);
   const [died, setDied] = useState(false);
+  const [hoveredIdx, setHoveredIdx] = useState(null);
 
   if (!pendingEvent && phase === "question") return null;
   const ev = pendingEvent || {};
   const choiceColors = [MAROON, STAT_SMARTS, STAT_HEALTH, SUCCESS_GREEN];
+
+  const headerGradient =
+    age < 13
+      ? "linear-gradient(135deg, #5B7FA6, #4a6a8f)"
+      : age < 20
+      ? "linear-gradient(135deg, #B07A8A, #9a6575)"
+      : age < 40
+      ? "linear-gradient(135deg, #5C2028, #7a2a34)"
+      : age < 60
+      ? "linear-gradient(135deg, #4A4540, #3a3530)"
+      : "linear-gradient(135deg, #6B8F5E, #5a7a4e)";
 
   const handleChoice = (i) => {
     const choice = ev.choices[i];
@@ -1148,59 +1254,462 @@ function EventScreen({ onContinue }) {
     setPhase("question");
     setSelectedIdx(null);
     setChoiceData(null);
+    setHoveredIdx(null);
     onContinue(died);
   };
 
+  useEffect(() => {
+    if (!wide) return;
+    const handler = (e) => {
+      if (phase !== "question" || !ev.choices) return;
+      const num =
+        e.code === "Digit1" || e.code === "Numpad1"
+          ? 0
+          : e.code === "Digit2" || e.code === "Numpad2"
+          ? 1
+          : e.code === "Digit3" || e.code === "Numpad3"
+          ? 2
+          : e.code === "Digit4" || e.code === "Numpad4"
+          ? 3
+          : -1;
+      if (num >= 0 && num < ev.choices.length) {
+        handleChoice(num);
+      }
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, [phase, ev.choices, wide]);
+
+  // Mobile layout — identical to original
+  if (!wide) {
+    return (
+      <div style={{ width: "100%", maxWidth: 520 }}>
+        <EventScene
+          kind={
+            age < 13
+              ? "school"
+              : age < 20
+              ? "blossom"
+              : age < 40
+              ? "garden"
+              : age < 60
+              ? "work"
+              : "elder"
+          }
+          width={320}
+          height={80}
+        />
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 12,
+            marginBottom: 20,
+            marginTop: 16,
+          }}
+        >
+          <span style={{ fontSize: 28 }}>{ev.emoji}</span>
+          <div>
+            <div
+              style={{
+                color: TEXT_MUTED,
+                fontSize: 11,
+                fontWeight: 600,
+                letterSpacing: 3,
+                textTransform: "uppercase",
+              }}
+            >
+              Age {age} · Life Event
+            </div>
+            <div
+              style={{
+                fontSize: 20,
+                fontWeight: 800,
+                color: TEXT_DARK,
+                marginTop: 2,
+                fontFamily: '"Cormorant Garamond", serif',
+              }}
+            >
+              {ev.title}
+            </div>
+          </div>
+        </div>
+
+        <SectionCard>
+          <div style={{ color: TEXT_BODY, fontSize: 15, lineHeight: 1.65 }}>
+            {ev.description}
+          </div>
+        </SectionCard>
+
+        {phase === "question" && ev.choices && (
+          <div>
+            <div
+              style={{
+                color: TEXT_MUTED,
+                fontSize: 12,
+                fontWeight: 600,
+                letterSpacing: 2,
+                textTransform: "uppercase",
+                marginBottom: 14,
+              }}
+            >
+              What do you do?
+            </div>
+            {ev.choices.map((c, i) => (
+              <div
+                key={i}
+                onClick={() => handleChoice(i)}
+                style={{
+                  background: CARD_WHITE,
+                  border: `1px solid ${CARD_BORDER}`,
+                  borderRadius: 14,
+                  padding: 18,
+                  marginBottom: 12,
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "flex-start",
+                  gap: 14,
+                  boxShadow: CARD_SHADOW,
+                }}
+              >
+                <div
+                  style={{
+                    width: 32,
+                    height: 32,
+                    borderRadius: 16,
+                    flexShrink: 0,
+                    background: `${choiceColors[i % 4]}18`,
+                    border: `1px solid ${choiceColors[i % 4]}`,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: choiceColors[i % 4],
+                    fontWeight: 800,
+                    fontSize: 13,
+                  }}
+                >
+                  {String.fromCharCode(65 + i)}
+                </div>
+                <div style={{ flex: 1 }}>
+                  <div
+                    style={{
+                      fontWeight: 600,
+                      fontSize: 15,
+                      color: TEXT_DARK,
+                      marginBottom: 8,
+                    }}
+                  >
+                    {c.text}
+                  </div>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                    {Object.entries(c.effects || {}).map(([k, v]) => (
+                      <EffectPill
+                        key={k}
+                        label={`${k} ${v > 0 ? "+" : ""}${v}`}
+                        positive={v > 0}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {phase === "outcome" && choiceData && (
+          <div>
+            <div
+              style={{
+                background: died
+                  ? "rgba(194,91,86,0.08)"
+                  : "rgba(107,143,94,0.08)",
+                border: `1px solid ${died ? "rgba(194,91,86,0.3)" : "rgba(107,143,94,0.3)"}`,
+                borderRadius: 16,
+                padding: 20,
+                marginBottom: 16,
+              }}
+            >
+              <div
+                style={{
+                  color: TEXT_BODY,
+                  fontSize: 12,
+                  fontWeight: 600,
+                  letterSpacing: 2,
+                  textTransform: "uppercase",
+                  marginBottom: 8,
+                }}
+              >
+                {died ? "💀 Fatal Outcome" : "📖 What Happened"}
+              </div>
+              <div
+                style={{
+                  fontSize: 15,
+                  lineHeight: 1.65,
+                  color: TEXT_DARK,
+                  marginBottom: 14,
+                }}
+              >
+                {choiceData.outcome || choiceData.text}
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                {Object.entries(choiceData.effects || {}).map(([k, v]) => (
+                  <EffectPill
+                    key={k}
+                    label={`${k} ${v > 0 ? "+" : ""}${v}`}
+                    positive={v > 0}
+                  />
+                ))}
+              </div>
+            </div>
+            <button
+              onClick={handleContinue}
+              style={{
+                width: "100%",
+                background: died ? STAT_HEALTH : MAROON,
+                border: "none",
+                borderRadius: 50,
+                padding: "16px 48px",
+                color: CREAM,
+                fontSize: 16,
+                fontWeight: 700,
+                cursor: "pointer",
+                boxShadow: `0 4px 16px rgba(92,32,40,0.25)`,
+              }}
+            >
+              {died ? "💀 View Life Recap" : "Continue Life →"}
+            </button>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  // Desktop layout — dramatic popup card
   return (
-    <div style={{ width: "100%", maxWidth: 520 }}>
-      <EventScene kind={age < 13 ? "school" : age < 20 ? "blossom" : age < 40 ? "garden" : age < 60 ? "work" : "elder"} width={320} height={80} />
-      <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20, marginTop: 16 }}>
-        <span style={{ fontSize: 28 }}>{ev.emoji}</span>
+    <div
+      style={{
+        background: CARD_WHITE,
+        borderRadius: 20,
+        maxWidth: 600,
+        width: "100%",
+        overflow: "hidden",
+        boxShadow: "0 24px 80px rgba(20,5,5,0.5)",
+      }}
+    >
+      {/* Header */}
+      <div
+        style={{
+          background: headerGradient,
+          padding: 28,
+          display: "flex",
+          alignItems: "center",
+          gap: 20,
+        }}
+      >
+        <span style={{ fontSize: 56, lineHeight: 1, flexShrink: 0 }}>
+          {ev.emoji}
+        </span>
         <div>
-          <div style={{ color: TEXT_MUTED, fontSize: 11, fontWeight: 600, letterSpacing: 3, textTransform: "uppercase" }}>Age {age} · Life Event</div>
-          <div style={{ fontSize: 20, fontWeight: 800, color: TEXT_DARK, marginTop: 2, fontFamily: '"Cormorant Garamond", serif' }}>{ev.title}</div>
+          <div
+            style={{
+              color: "rgba(255,255,255,0.65)",
+              fontSize: 11,
+              fontWeight: 600,
+              letterSpacing: 3,
+              textTransform: "uppercase",
+              marginBottom: 6,
+            }}
+          >
+            Age {age} · Life Event
+          </div>
+          <div
+            style={{
+              fontSize: 24,
+              fontWeight: 800,
+              color: CREAM,
+              fontFamily: '"Cormorant Garamond", serif',
+              lineHeight: 1.2,
+            }}
+          >
+            {ev.title}
+          </div>
         </div>
       </div>
 
-      <SectionCard>
-        <div style={{ color: TEXT_BODY, fontSize: 15, lineHeight: 1.65 }}>{ev.description}</div>
-      </SectionCard>
+      {/* Body */}
+      <div style={{ padding: 24 }}>
+        <div
+          style={{
+            color: TEXT_BODY,
+            fontSize: 16,
+            lineHeight: 1.7,
+            marginBottom: 24,
+          }}
+        >
+          {ev.description}
+        </div>
 
-      {phase === "question" && ev.choices && (
-        <div>
-          <div style={{ color: TEXT_MUTED, fontSize: 12, fontWeight: 600, letterSpacing: 2, textTransform: "uppercase", marginBottom: 14 }}>What do you do?</div>
-          {ev.choices.map((c, i) => (
-            <div key={i} onClick={() => handleChoice(i)} style={{ background: CARD_WHITE, border: `1px solid ${CARD_BORDER}`, borderRadius: 14, padding: 18, marginBottom: 12, cursor: "pointer", display: "flex", alignItems: "flex-start", gap: 14, boxShadow: CARD_SHADOW }}>
-              <div style={{ width: 32, height: 32, borderRadius: 16, flexShrink: 0, background: `${choiceColors[i % 4]}18`, border: `1px solid ${choiceColors[i % 4]}`, display: "flex", alignItems: "center", justifyContent: "center", color: choiceColors[i % 4], fontWeight: 800, fontSize: 13 }}>{String.fromCharCode(65 + i)}</div>
-              <div style={{ flex: 1 }}>
-                <div style={{ fontWeight: 600, fontSize: 15, color: TEXT_DARK, marginBottom: 8 }}>{c.text}</div>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                  {Object.entries(c.effects || {}).map(([k, v]) => (
-                    <EffectPill key={k} label={`${k} ${v > 0 ? "+" : ""}${v}`} positive={v > 0} />
-                  ))}
-                </div>
+        {phase === "question" && ev.choices && (
+          <div>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "baseline",
+                gap: 16,
+                marginBottom: 16,
+              }}
+            >
+              <div
+                style={{
+                  color: TEXT_MUTED,
+                  fontSize: 12,
+                  fontWeight: 600,
+                  letterSpacing: 2,
+                  textTransform: "uppercase",
+                }}
+              >
+                What do you do?
+              </div>
+              <div style={{ color: TEXT_MUTED, fontSize: 11, opacity: 0.7 }}>
+                Press 1 / 2 / 3{ev.choices.length > 3 ? " / 4" : ""}
               </div>
             </div>
-          ))}
-        </div>
-      )}
-
-      {phase === "outcome" && choiceData && (
-        <div>
-          <div style={{ background: died ? "rgba(194,91,86,0.08)" : "rgba(107,143,94,0.08)", border: `1px solid ${died ? "rgba(194,91,86,0.3)" : "rgba(107,143,94,0.3)"}`, borderRadius: 16, padding: 20, marginBottom: 16 }}>
-            <div style={{ color: TEXT_BODY, fontSize: 12, fontWeight: 600, letterSpacing: 2, textTransform: "uppercase", marginBottom: 8 }}>{died ? "💀 Fatal Outcome" : "📖 What Happened"}</div>
-            <div style={{ fontSize: 15, lineHeight: 1.65, color: TEXT_DARK, marginBottom: 14 }}>{choiceData.outcome || choiceData.text}</div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-              {Object.entries(choiceData.effects || {}).map(([k, v]) => (
-                <EffectPill key={k} label={`${k} ${v > 0 ? "+" : ""}${v}`} positive={v > 0} />
-              ))}
-            </div>
+            {ev.choices.map((c, i) => {
+              const color = choiceColors[i % 4];
+              const isHovered = hoveredIdx === i;
+              return (
+                <div
+                  key={i}
+                  onClick={() => handleChoice(i)}
+                  onMouseEnter={() => setHoveredIdx(i)}
+                  onMouseLeave={() => setHoveredIdx(null)}
+                  style={{
+                    background: CARD_WHITE,
+                    border: `${isHovered ? 1 : 1}px solid ${isHovered ? color : CARD_BORDER}`,
+                    borderLeft: `${isHovered ? 3 : 1}px solid ${isHovered ? color : CARD_BORDER}`,
+                    borderRadius: 14,
+                    padding: 18,
+                    marginBottom: 12,
+                    cursor: "pointer",
+                    display: "flex",
+                    alignItems: "flex-start",
+                    gap: 16,
+                    boxShadow: isHovered
+                      ? `0 4px 16px ${color}22`
+                      : CARD_SHADOW,
+                    transition: "border-color 0.15s, box-shadow 0.15s",
+                  }}
+                >
+                  <div
+                    style={{
+                      width: 36,
+                      height: 36,
+                      borderRadius: 18,
+                      flexShrink: 0,
+                      background: `${color}18`,
+                      border: `1px solid ${color}`,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      color,
+                      fontWeight: 800,
+                      fontSize: 14,
+                    }}
+                  >
+                    {String.fromCharCode(65 + i)}
+                  </div>
+                  <div style={{ flex: 1 }}>
+                    <div
+                      style={{
+                        fontWeight: 700,
+                        fontSize: 16,
+                        color: TEXT_DARK,
+                        marginBottom: 10,
+                      }}
+                    >
+                      {c.text}
+                    </div>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                      {Object.entries(c.effects || {}).map(([k, v]) => (
+                        <EffectPill
+                          key={k}
+                          label={`${k} ${v > 0 ? "+" : ""}${v}`}
+                          positive={v > 0}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
-          <button onClick={handleContinue} style={{ width: "100%", background: died ? STAT_HEALTH : MAROON, border: "none", borderRadius: 50, padding: "16px 48px", color: CREAM, fontSize: 16, fontWeight: 700, cursor: "pointer", boxShadow: `0 4px 16px rgba(92,32,40,0.25)` }}>
-            {died ? "💀 View Life Recap" : "Continue Life →"}
-          </button>
-        </div>
-      )}
+        )}
+
+        {phase === "outcome" && choiceData && (
+          <div>
+            <div
+              style={{
+                background: died
+                  ? "rgba(194,91,86,0.08)"
+                  : "rgba(107,143,94,0.08)",
+                border: `1px solid ${died ? "rgba(194,91,86,0.3)" : "rgba(107,143,94,0.3)"}`,
+                borderRadius: 16,
+                padding: 20,
+                marginBottom: 20,
+              }}
+            >
+              <div
+                style={{
+                  color: TEXT_BODY,
+                  fontSize: 12,
+                  fontWeight: 600,
+                  letterSpacing: 2,
+                  textTransform: "uppercase",
+                  marginBottom: 8,
+                }}
+              >
+                {died ? "💀 Fatal Outcome" : "📖 What Happened"}
+              </div>
+              <div
+                style={{
+                  fontSize: 16,
+                  lineHeight: 1.7,
+                  color: TEXT_DARK,
+                  marginBottom: 14,
+                }}
+              >
+                {choiceData.outcome || choiceData.text}
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                {Object.entries(choiceData.effects || {}).map(([k, v]) => (
+                  <EffectPill
+                    key={k}
+                    label={`${k} ${v > 0 ? "+" : ""}${v}`}
+                    positive={v > 0}
+                  />
+                ))}
+              </div>
+            </div>
+            <button
+              onClick={handleContinue}
+              style={{
+                width: "100%",
+                background: GOLD,
+                border: "none",
+                borderRadius: 50,
+                padding: "16px 48px",
+                color: MAROON,
+                fontSize: 16,
+                fontWeight: 700,
+                cursor: "pointer",
+                boxShadow: `0 4px 16px rgba(184,160,112,0.35)`,
+              }}
+            >
+              {died ? "💀 View Life Recap" : "Continue Life →"}
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
@@ -1330,55 +1839,176 @@ function CharacterSidebar({ tab, onSelect, onSave, onLoad }) {
   const money = useGameStore((s) => s.money);
   const netWorth = useGameStore((s) => s.netWorth);
   const relationship = useGameStore((s) => s.relationship);
+  const [hoveredTab, setHoveredTab] = React.useState(null);
+  const HEADER_DARK = "#3A1018";
   return (
-    <div>
-      <div style={{ background: CARD_WHITE, border: `1px solid ${CARD_BORDER}`, borderRadius: 16, padding: 20, marginBottom: 16, boxShadow: CARD_SHADOW, textAlign: "center" }}>
-        <Portrait seed={name} age={age} size={96} />
-        <div style={{ fontSize: 20, fontWeight: 800, color: TEXT_DARK, marginTop: 12, fontFamily: '"Cormorant Garamond", serif' }}>{name} {flag}</div>
-        <div style={{ fontSize: 13, color: TEXT_MUTED, marginBottom: 10 }}>{country} · {relationship}</div>
-        <div style={{ display: "inline-block", background: CREAM, border: `1px solid ${CARD_BORDER}`, borderRadius: 20, padding: "4px 14px", fontSize: 12, color: TEXT_BODY }}>{stageLabel(age)} · Age {age}</div>
+    <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
+      {/* Dark maroon header with logo + portrait */}
+      <div style={{ background: HEADER_DARK, margin: "-16px -12px 12px -12px", padding: "14px 16px 20px 16px", textAlign: "center" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14 }}>
+          <Logo size={32} />
+          <span style={{ fontSize: 15, fontWeight: 800, color: CREAM, fontFamily: '"Cormorant Garamond", serif', letterSpacing: "0.04em" }}>Another Life</span>
+        </div>
+        <div style={{ display: "flex", justifyContent: "center", marginBottom: 10 }}>
+          <Portrait seed={name} age={age} size={80} />
+        </div>
+        <div style={{ fontSize: 18, fontWeight: 800, color: CREAM, fontFamily: '"Cormorant Garamond", serif', lineHeight: 1.2 }}>{name} {flag}</div>
+        <div style={{ fontSize: 12, color: "rgba(245,240,232,0.65)", marginTop: 3, marginBottom: 8 }}>{country} · {relationship}</div>
+        <div style={{ display: "inline-block", background: "rgba(184,160,112,0.25)", border: `1px solid rgba(184,160,112,0.45)`, borderRadius: 20, padding: "3px 12px", fontSize: 11, color: GOLD, fontWeight: 600 }}>{stageLabel(age)} · Age {age}</div>
       </div>
-      <SectionCard title="Life Stats">
-        <StatBar label="Health" emoji="❤️" color={STAT_HEALTH} value={stats.health} />
-        <StatBar label="Happiness" emoji="😄" color={STAT_HAPPY} value={stats.happiness} />
-        <StatBar label="Smarts" emoji="🧠" color={STAT_SMARTS} value={stats.smarts} />
-        <StatBar label="Looks" emoji="✨" color={STAT_LOOKS} value={stats.looks} />
-      </SectionCard>
-      <div style={{ background: CARD_WHITE, border: `1px solid ${CARD_BORDER}`, borderRadius: 16, padding: 16, marginBottom: 16, boxShadow: CARD_SHADOW, display: "flex", justifyContent: "space-between" }}>
-        <div><div style={{ color: TEXT_MUTED, fontSize: 11 }}>Cash</div><div style={{ color: SUCCESS_GREEN, fontSize: 16, fontWeight: 800 }}>{fmt(money || 0)}</div></div>
-        <div style={{ textAlign: "right" }}><div style={{ color: TEXT_MUTED, fontSize: 11 }}>Net Worth</div><div style={{ color: (netWorth || 0) >= 0 ? TEXT_DARK : STAT_HEALTH, fontSize: 16, fontWeight: 800 }}>{(netWorth || 0) < 0 ? "-" : ""}{fmt(Math.abs(netWorth || 0))}</div></div>
-      </div>
-      <nav style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 16 }}>
-        {TABS.map((t) => (
-          <button key={t.id} onClick={() => onSelect(t.id)} style={{ display: "flex", alignItems: "center", gap: 12, background: tab === t.id ? MAROON : CARD_WHITE, border: `1px solid ${tab === t.id ? MAROON : CARD_BORDER}`, borderRadius: 12, padding: "12px 16px", color: tab === t.id ? CREAM : TEXT_BODY, fontSize: 14, fontWeight: 600, cursor: "pointer", textAlign: "left", transition: "background 0.15s" }}>
-            <span style={{ fontSize: 18 }}>{t.emoji}</span> {t.label}
-          </button>
+
+      {/* Compact stat bars */}
+      <div style={{ background: "rgba(0,0,0,0.03)", borderRadius: 12, padding: "12px 16px", marginBottom: 10 }}>
+        {[
+          { label: "Health", emoji: "❤️", color: STAT_HEALTH, value: stats.health },
+          { label: "Happiness", emoji: "😄", color: STAT_HAPPY, value: stats.happiness },
+          { label: "Smarts", emoji: "🧠", color: STAT_SMARTS, value: stats.smarts },
+          { label: "Looks", emoji: "✨", color: STAT_LOOKS, value: stats.looks },
+        ].map(({ label, emoji, color, value }) => (
+          <div key={label} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8, lastChild: { marginBottom: 0 } }}>
+            <span style={{ fontSize: 13, width: 18, textAlign: "center", flexShrink: 0 }}>{emoji}</span>
+            <span style={{ fontSize: 11, color: TEXT_MUTED, width: 60, flexShrink: 0 }}>{label}</span>
+            <div style={{ flex: 1, background: "rgba(0,0,0,0.08)", borderRadius: 3, height: 5, overflow: "hidden" }}>
+              <div style={{ width: `${Math.min(100, Math.max(0, value ?? 0))}%`, height: "100%", background: color, borderRadius: 3, transition: "width 0.3s ease" }} />
+            </div>
+            <span style={{ fontSize: 11, color: TEXT_BODY, fontWeight: 700, width: 24, textAlign: "right", flexShrink: 0 }}>{Math.round(value ?? 0)}</span>
+          </div>
         ))}
+      </div>
+
+      {/* Money row */}
+      <div style={{ background: "rgba(92,32,40,0.05)", borderRadius: 10, padding: "10px 16px", marginBottom: 12, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div>
+          <div style={{ color: TEXT_MUTED, fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 2 }}>Cash</div>
+          <div style={{ color: SUCCESS_GREEN, fontSize: 15, fontWeight: 800 }}>{fmt(money || 0)}</div>
+        </div>
+        <div style={{ textAlign: "right" }}>
+          <div style={{ color: TEXT_MUTED, fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 2 }}>Net Worth</div>
+          <div style={{ color: (netWorth || 0) >= 0 ? TEXT_DARK : STAT_HEALTH, fontSize: 15, fontWeight: 800 }}>{(netWorth || 0) < 0 ? "-" : ""}{fmt(Math.abs(netWorth || 0))}</div>
+        </div>
+      </div>
+
+      {/* Tab nav — game menu feel */}
+      <nav style={{ display: "flex", flexDirection: "column", gap: 1, marginBottom: 12, flex: 1 }}>
+        {TABS.map((t) => {
+          const isActive = tab === t.id;
+          const isHovered = hoveredTab === t.id && !isActive;
+          return (
+            <button
+              key={t.id}
+              onClick={() => onSelect(t.id)}
+              onMouseEnter={() => setHoveredTab(t.id)}
+              onMouseLeave={() => setHoveredTab(null)}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 10,
+                background: isActive ? MAROON : isHovered ? "rgba(92,32,40,0.06)" : "transparent",
+                border: "none",
+                borderLeft: isActive ? `3px solid ${GOLD}` : "3px solid transparent",
+                borderRadius: 0,
+                padding: "10px 14px",
+                color: isActive ? CREAM : isHovered ? TEXT_DARK : TEXT_BODY,
+                fontSize: 14,
+                fontWeight: isActive ? 700 : 500,
+                cursor: "pointer",
+                textAlign: "left",
+                width: "100%",
+                transition: "background 0.12s, color 0.12s",
+              }}
+            >
+              <span style={{ fontSize: 16, flexShrink: 0 }}>{t.emoji}</span>
+              <span>{t.label}</span>
+            </button>
+          );
+        })}
       </nav>
-      <div style={{ display: "flex", gap: 8 }}>
-        <button onClick={onSave} style={{ flex: 1, background: CARD_WHITE, border: `1px solid ${CARD_BORDER}`, borderRadius: 10, padding: "10px", color: TEXT_BODY, fontSize: 12, fontWeight: 600, cursor: "pointer" }}>💾 Save</button>
-        <button onClick={onLoad} style={{ flex: 1, background: CARD_WHITE, border: `1px solid ${CARD_BORDER}`, borderRadius: 10, padding: "10px", color: TEXT_BODY, fontSize: 12, fontWeight: 600, cursor: "pointer" }}>📂 Load</button>
+
+      {/* Save/Load pinned to bottom */}
+      <div style={{ display: "flex", gap: 8, marginTop: "auto", paddingTop: 8 }}>
+        <button
+          onClick={onSave}
+          style={{ flex: 1, background: "transparent", border: `1px solid ${CARD_BORDER}`, borderRadius: 20, padding: "7px 10px", color: TEXT_MUTED, fontSize: 11, fontWeight: 600, cursor: "pointer", letterSpacing: "0.02em" }}
+        >
+          💾 Save
+        </button>
+        <button
+          onClick={onLoad}
+          style={{ flex: 1, background: "transparent", border: `1px solid ${CARD_BORDER}`, borderRadius: 20, padding: "7px 10px", color: TEXT_MUTED, fontSize: 11, fontWeight: 600, cursor: "pointer", letterSpacing: "0.02em" }}
+        >
+          📂 Load
+        </button>
       </div>
     </div>
   );
 }
 
-function LifeLog({ title = "The Story So Far", limit = 40 }) {
+function LifeLog({ limit = 60 }) {
   const lifeMoments = useGameStore((s) => s.lifeMoments) || [];
   const moments = [...lifeMoments].reverse().slice(0, limit);
+
+  // Group consecutive moments by age, preserving reversed (newest-first) order
+  const groups = [];
+  moments.forEach((m) => {
+    if (groups.length === 0 || groups[groups.length - 1].age !== m.age) {
+      groups.push({ age: m.age, entries: [m] });
+    } else {
+      groups[groups.length - 1].entries.push(m);
+    }
+  });
+
   return (
-    <SectionCard title={title}>
-      {moments.length === 0 ? (
-        <div style={{ color: TEXT_MUTED, fontSize: 13, textAlign: "center", padding: 16, fontStyle: "italic" }}>Your story begins now. Age up to write the first chapter.</div>
-      ) : (
-        moments.map((m, i) => (
-          <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "7px 0", borderBottom: i < moments.length - 1 ? `1px solid ${CARD_BORDER}` : "none" }}>
-            <span style={{ color: TEXT_BODY, fontSize: 13 }}>{m.text}</span>
-            <span style={{ color: TEXT_MUTED, fontSize: 11, flexShrink: 0, marginLeft: 8 }}>Age {m.age}</span>
+    <div style={{ borderRadius: 14, overflow: "hidden", background: CARD_WHITE, boxShadow: CARD_SHADOW }}>
+      {/* Header */}
+      <div style={{ background: "#3A1018", padding: "14px 16px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <span style={{ color: CREAM, fontSize: 15, fontFamily: "Georgia, serif", fontWeight: 600, letterSpacing: "0.01em" }}>
+          📖 Life Story
+        </span>
+        {moments.length > 0 && (
+          <span style={{ background: "rgba(255,255,255,0.15)", color: CREAM, fontSize: 11, fontWeight: 600, padding: "2px 8px", borderRadius: 20, letterSpacing: "0.03em" }}>
+            {moments.length} {moments.length === 1 ? "entry" : "entries"}
+          </span>
+        )}
+      </div>
+
+      {/* Body */}
+      <div style={{ padding: "12px 14px" }}>
+        {moments.length === 0 ? (
+          /* Empty state */
+          <div style={{ textAlign: "center", padding: "32px 16px" }}>
+            <div style={{ fontSize: 36, marginBottom: 12 }}>🪶</div>
+            <div style={{ color: TEXT_BODY, fontSize: 14, fontFamily: "Georgia, serif", fontStyle: "italic", marginBottom: 6 }}>
+              Your story begins now.
+            </div>
+            <div style={{ color: TEXT_MUTED, fontSize: 12 }}>
+              Age up to write the first chapter.
+            </div>
           </div>
-        ))
-      )}
-    </SectionCard>
+        ) : (
+          groups.map((group, gi) => (
+            <div key={group.age} style={{ marginBottom: gi < groups.length - 1 ? 14 : 0 }}>
+              {/* Age divider label */}
+              <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
+                <div style={{ flex: 1, height: 1, background: CARD_BORDER }} />
+                <span style={{ color: GOLD, fontSize: 11, fontWeight: 700, letterSpacing: 2, whiteSpace: "nowrap" }}>
+                  AGE {group.age}
+                </span>
+                <div style={{ flex: 1, height: 1, background: CARD_BORDER }} />
+              </div>
+              {/* Entries */}
+              <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                {group.entries.map((m, ei) => (
+                  <div key={ei} style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
+                    <div style={{ width: 6, height: 6, borderRadius: "50%", background: MAROON, flexShrink: 0, marginTop: 5 }} />
+                    <span style={{ fontSize: 13, color: TEXT_BODY, lineHeight: 1.45 }}>{m.text}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -1386,14 +2016,143 @@ function AgeHero({ onAgeUp }) {
   const age = useGameStore((s) => s.age);
   const career = useGameStore((s) => s.career);
   const education = useGameStore((s) => s.education);
+  const stats = useGameStore((s) => s.stats);
+
+  const prevStatsRef = useRef(null);
+  const [deltas, setDeltas] = useState([]);
+  const [ageFlash, setAgeFlash] = useState(false);
+  const [btnHover, setBtnHover] = useState(false);
+
+  useEffect(() => {
+    if (prevStatsRef.current === null) {
+      prevStatsRef.current = stats;
+      return;
+    }
+    const prev = prevStatsRef.current;
+    const statMeta = [
+      { key: "health", emoji: "❤️", color: STAT_HEALTH },
+      { key: "happy",  emoji: "😄", color: STAT_HAPPY  },
+      { key: "smarts", emoji: "🧠", color: STAT_SMARTS },
+      { key: "looks",  emoji: "✨", color: STAT_LOOKS  },
+    ];
+    const newDeltas = [];
+    for (const { key, emoji, color } of statMeta) {
+      const d = (stats[key] ?? 0) - (prev[key] ?? 0);
+      if (d !== 0) newDeltas.push({ key, emoji, delta: d, color });
+    }
+    prevStatsRef.current = stats;
+    if (newDeltas.length > 0) {
+      setDeltas(newDeltas);
+      setTimeout(() => setDeltas([]), 1800);
+    }
+    setAgeFlash(true);
+    setTimeout(() => setAgeFlash(false), 300);
+  }, [age]);
+
   return (
-    <div style={{ background: CARD_WHITE, border: `1px solid ${CARD_BORDER}`, borderRadius: 16, padding: "20px 24px", marginBottom: 20, boxShadow: CARD_SHADOW, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
-      <div>
-        <div style={{ color: GOLD, fontSize: 11, fontWeight: 600, letterSpacing: 3, textTransform: "uppercase" }}>{stageLabel(age)}</div>
-        <div style={{ fontSize: 44, fontWeight: 900, lineHeight: 1.05, color: MAROON, fontFamily: '"Cormorant Garamond", serif' }}>Age {age}</div>
-        <div style={{ color: TEXT_MUTED, fontSize: 13, marginTop: 4 }}>{career.emoji} {career.label} · {education.emoji} {education.label}</div>
+    <div style={{ marginBottom: 0 }}>
+      {/* Dark HUD band */}
+      <div style={{
+        background: "linear-gradient(135deg, #3A1018 0%, #5C2028 100%)",
+        padding: "18px 28px",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: 16,
+        position: "relative",
+        overflow: "hidden",
+      }}>
+        {/* Left: stage + age */}
+        <div style={{ flex: "0 0 auto" }}>
+          <div style={{ color: GOLD, fontSize: 10, fontWeight: 700, letterSpacing: 3, textTransform: "uppercase", marginBottom: 2 }}>
+            {stageLabel(age)}
+          </div>
+          <div style={{
+            fontSize: 64,
+            fontWeight: 900,
+            lineHeight: 1,
+            color: CREAM,
+            fontFamily: '"Cormorant Garamond", serif',
+            transform: ageFlash ? "scale(1.15)" : "scale(1)",
+            transition: "transform 300ms cubic-bezier(0.34,1.56,0.64,1)",
+            display: "inline-block",
+          }}>
+            Age {age}
+          </div>
+        </div>
+
+        {/* Center: delta pills */}
+        <div style={{
+          flex: 1,
+          display: "flex",
+          flexWrap: "wrap",
+          gap: 6,
+          justifyContent: "center",
+          alignItems: "center",
+          minHeight: 32,
+        }}>
+          {deltas.map(({ key, emoji, delta, color }) => (
+            <span key={key} style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 3,
+              background: delta > 0 ? "rgba(107,143,94,0.25)" : "rgba(194,91,86,0.25)",
+              border: `1px solid ${delta > 0 ? "rgba(107,143,94,0.5)" : "rgba(194,91,86,0.5)"}`,
+              color: delta > 0 ? "#8FC47D" : "#E07070",
+              borderRadius: 20,
+              padding: "3px 10px",
+              fontSize: 12,
+              fontWeight: 700,
+              animation: "delta-fade 1.8s ease forwards",
+              whiteSpace: "nowrap",
+            }}>
+              {delta > 0 ? "+" : ""}{delta} {emoji}
+            </span>
+          ))}
+        </div>
+
+        {/* Right: Age +1 button */}
+        <div style={{ flex: "0 0 auto", display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
+          <button
+            onClick={onAgeUp}
+            onMouseEnter={() => setBtnHover(true)}
+            onMouseLeave={() => setBtnHover(false)}
+            style={{
+              background: btnHover ? "#CEB882" : GOLD,
+              border: "none",
+              borderRadius: 50,
+              padding: "20px 48px",
+              color: MAROON,
+              fontSize: 20,
+              fontWeight: 800,
+              cursor: "pointer",
+              letterSpacing: 0.5,
+              boxShadow: btnHover
+                ? "0 6px 24px rgba(184,160,112,0.45)"
+                : "0 4px 16px rgba(184,160,112,0.3)",
+              transition: "background 150ms ease, box-shadow 150ms ease",
+              whiteSpace: "nowrap",
+            }}
+          >
+            ⚡ Age +1
+          </button>
+          <span style={{ fontSize: 10, color: "rgba(245,240,232,0.4)", letterSpacing: 0.5 }}>
+            or press Space
+          </span>
+        </div>
       </div>
-      <button onClick={onAgeUp} style={{ background: MAROON, border: "none", borderRadius: 50, padding: "16px 36px", color: CREAM, fontSize: 18, fontWeight: 700, cursor: "pointer", boxShadow: "0 4px 16px rgba(92,32,40,0.25)", animation: "btn-pulse 2s infinite", whiteSpace: "nowrap" }}>⚡ Age +1</button>
+
+      {/* Life context strip */}
+      <div style={{
+        background: "rgba(92,32,40,0.06)",
+        padding: "6px 28px",
+        fontSize: 12,
+        color: TEXT_MUTED,
+        letterSpacing: 0.2,
+        marginBottom: 16,
+      }}>
+        {career.emoji} {career.label} · {education.emoji} {education.label}
+      </div>
     </div>
   );
 }
@@ -1405,24 +2164,118 @@ function LifeDashboard() {
   const currentJob = useGameStore((s) => s.currentJob);
   const children = useGameStore((s) => s.children) || [];
   const partner = useGameStore((s) => s.partner);
+  const money = useGameStore((s) => s.money);
+  const netWorth = useGameStore((s) => s.netWorth);
+  const age = useGameStore((s) => s.age);
+  const stats = useGameStore((s) => s.stats);
+  const eventLog = useGameStore((s) => s.eventLog) || [];
+
   const cards = [
-    { label: "Career", value: currentJob ? currentJob.title : career.label, emoji: currentJob ? "💼" : career.emoji, color: STAT_SMARTS },
-    { label: "Education", value: education.label, emoji: education.emoji, color: STAT_HAPPY },
-    { label: "Relationship", value: partner ? partner.name : relationship, emoji: "❤️", color: STAT_LOOKS },
-    { label: "Family", value: `${children.length} ${children.length === 1 ? "child" : "children"}`, emoji: "👨‍👩‍👧", color: SUCCESS_GREEN },
+    {
+      label: "Career",
+      emoji: currentJob ? "💼" : career.emoji,
+      value: currentJob ? currentJob.title : career.label,
+      detail: currentJob && currentJob.salary ? `$${fmt(currentJob.salary)}/yr` : null,
+      color: STAT_SMARTS,
+    },
+    {
+      label: "Education",
+      emoji: education.emoji,
+      value: education.label,
+      detail: null,
+      color: STAT_HAPPY,
+    },
+    {
+      label: "Relationship",
+      emoji: "❤️",
+      value: partner ? partner.name : (relationship || "Single"),
+      detail: null,
+      color: STAT_LOOKS,
+    },
+    {
+      label: "Family",
+      emoji: "👨‍👩‍👧",
+      value: `${children.length} ${children.length === 1 ? "child" : "children"}`,
+      detail: null,
+      color: SUCCESS_GREEN,
+    },
+    {
+      label: "Finances",
+      emoji: "💰",
+      value: money < 0 ? `-$${fmt(Math.abs(money))}` : `$${fmt(money)}`,
+      detail: netWorth != null ? `Net worth: $${fmt(netWorth)}` : null,
+      color: money < 0 ? STAT_HEALTH : SUCCESS_GREEN,
+    },
+    {
+      label: "Events",
+      emoji: "📖",
+      value: `${eventLog.length} ${eventLog.length === 1 ? "event" : "events"}`,
+      detail: "life experiences",
+      color: STAT_SMARTS,
+    },
   ];
+
+  const FLAVOR = [
+    "Every year writes a new page.",
+    "The story continues...",
+    "Life unfolds one year at a time.",
+    "Fortune favors the bold.",
+    "Your choices define you.",
+    "Another year older, another year wiser.",
+  ];
+
+  let banner;
+  if (stats && stats.health < 30) {
+    banner = "⚠️ Your health is dangerously low. Take care of yourself.";
+  } else if (stats && stats.happiness < 25) {
+    banner = "😢 You seem deeply unhappy. Something needs to change.";
+  } else if (money < 0) {
+    banner = "💸 You're in debt. Watch your spending.";
+  } else {
+    banner = FLAVOR[age % 6];
+  }
+
   return (
-    <div>
-      <GoldRule label="Where Things Stand" />
+    <div style={{ marginBottom: 16 }}>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 16 }}>
         {cards.map((c) => (
-          <div key={c.label} style={{ background: CARD_WHITE, border: `1px solid ${CARD_BORDER}`, borderRadius: 14, padding: 16, boxShadow: CARD_SHADOW }}>
-            <div style={{ color: TEXT_MUTED, fontSize: 11, letterSpacing: 1, textTransform: "uppercase", marginBottom: 6 }}>{c.emoji} {c.label}</div>
-            <div style={{ color: c.color, fontSize: 16, fontWeight: 700 }}>{c.value}</div>
+          <div
+            key={c.label}
+            style={{
+              background: CARD_WHITE,
+              border: `1px solid ${CARD_BORDER}`,
+              borderLeft: `3px solid ${c.color}`,
+              borderRadius: 16,
+              padding: 18,
+              boxShadow: "0 2px 12px rgba(90,60,40,0.06)",
+            }}
+          >
+            <div style={{ fontSize: 10, letterSpacing: 1.5, textTransform: "uppercase", color: TEXT_MUTED, marginBottom: 6 }}>
+              {c.emoji} {c.label}
+            </div>
+            <div style={{ fontSize: 18, fontWeight: 800, color: c.color, fontFamily: '"Cormorant Garamond", serif', lineHeight: 1.2 }}>
+              {c.value}
+            </div>
+            {c.detail && (
+              <div style={{ fontSize: 12, color: TEXT_MUTED, marginTop: 4 }}>{c.detail}</div>
+            )}
           </div>
         ))}
       </div>
-      <div style={{ textAlign: "center", color: TEXT_MUTED, fontSize: 13, fontStyle: "italic", padding: "8px 0" }}>Use the tabs to live your life — or age up to see what fate has written.</div>
+      <div
+        style={{
+          background: "rgba(184,160,112,0.08)",
+          border: "1px solid rgba(184,160,112,0.25)",
+          borderRadius: 12,
+          padding: "10px 16px",
+          fontSize: 13,
+          color: TEXT_BODY,
+          fontStyle: "italic",
+          marginBottom: 16,
+        }}
+      >
+        {banner}
+      </div>
     </div>
   );
 }
@@ -1448,9 +2301,7 @@ export default function AnotherLife() {
   const hydrated = useGameStore((s) => s.hydrated);
   const resetLife = useGameStore((s) => s.resetLife);
 
-  useEffect(() => {
-    hydrate();
-  }, []);
+  useEffect(() => { hydrate(); }, []);
 
   // Auto-dismiss the notification toast (death is handled separately).
   useEffect(() => {
@@ -1466,6 +2317,41 @@ export default function AnotherLife() {
     }
   }, [hydrated, name, isAlive]);
 
+  // Keyboard shortcut: Space to age up on desktop.
+  useEffect(() => {
+    if (!wide) return;
+    const handleKey = (e) => {
+      if (phase !== PHASES.LIFE) return;
+      if (e.code === "Space" && e.target === document.body) {
+        e.preventDefault();
+        handleAgeUp();
+      }
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [wide, phase]);
+
+  // Lock body scroll on desktop so columns scroll independently.
+  useEffect(() => {
+    if (wide) {
+      document.documentElement.style.overflow = "hidden";
+      document.documentElement.style.height = "100%";
+      document.body.style.overflow = "hidden";
+      document.body.style.height = "100%";
+    } else {
+      document.documentElement.style.overflow = "";
+      document.documentElement.style.height = "";
+      document.body.style.overflow = "";
+      document.body.style.height = "";
+    }
+    return () => {
+      document.documentElement.style.overflow = "";
+      document.documentElement.style.height = "";
+      document.body.style.overflow = "";
+      document.body.style.height = "";
+    };
+  }, [wide]);
+
   const showAlert = useCallback((result) => {
     if (!result) return;
     const title = result.title || (result.ok ? "Success" : result.reason ? "Cannot" : "Result");
@@ -1476,63 +2362,119 @@ export default function AnotherLife() {
     }
   }, []);
 
-  const handleBorn = () => {
-    startNewGame();
-    setBorn(true);
-  };
-
-  const handleBegin = () => {
-    setPhase(PHASES.LIFE);
-    setTab("life");
-  };
-
+  const handleBorn = () => { startNewGame(); setBorn(true); };
+  const handleBegin = () => { setPhase(PHASES.LIFE); setTab("life"); };
   const handleAgeUp = () => {
     const result = ageUp();
     if (!result) return;
-    if (result.died) {
-      setPhase(PHASES.DEATH);
-    } else if (result.hasEvent) {
-      setPhase(PHASES.EVENT);
-    }
+    if (result.died) { setPhase(PHASES.DEATH); }
+    else if (result.hasEvent) { setPhase(PHASES.EVENT); }
   };
-
   const handleEventContinue = (died) => {
-    if (died) {
-      setPhase(PHASES.DEATH);
-    } else {
-      setPhase(PHASES.LIFE);
-    }
+    if (died) { setPhase(PHASES.DEATH); } else { setPhase(PHASES.LIFE); }
   };
-
   const handleViewRecap = () => setPhase(PHASES.RECAP);
-
-  const handlePlayAgain = () => {
-    resetLife();
-    setBorn(false);
-    setPhase(PHASES.BIRTH);
-    setTab("life");
-  };
-
+  const handlePlayAgain = () => { resetLife(); setBorn(false); setPhase(PHASES.BIRTH); setTab("life"); };
   const handleSave = async () => {
     const ok = await syncToCloud();
-    if (ok) {
-      setAlert({ title: "Saved", msg: "Game saved to cloud! ✅", emoji: "💾" });
-    } else {
-      setAlert({ title: "Saved Locally", msg: "Saved on this device. Cloud sync unavailable.", emoji: "💾" });
-    }
+    if (ok) { setAlert({ title: "Saved", msg: "Game saved to cloud! ✅", emoji: "💾" }); }
+    else { setAlert({ title: "Saved Locally", msg: "Saved on this device. Cloud sync unavailable.", emoji: "💾" }); }
   };
-
   const handleLoad = async () => {
     const loaded = await loadFromCloud();
-    if (loaded) {
-      setPhase(PHASES.LIFE);
-      setBorn(true);
-      setAlert({ title: "Loaded", msg: "Game loaded from cloud! ✅", emoji: "📂" });
-    } else {
-      setAlert({ title: "No Save", msg: "No cloud save found.", emoji: "❌" });
-    }
+    if (loaded) { setPhase(PHASES.LIFE); setBorn(true); setAlert({ title: "Loaded", msg: "Game loaded from cloud! ✅", emoji: "📂" }); }
+    else { setAlert({ title: "No Save", msg: "No cloud save found.", emoji: "❌" }); }
   };
 
+  // Alert toast position: bottom-center on desktop, top-center on mobile.
+  const alertStyle = wide
+    ? { position: "fixed", bottom: 48, left: "50%", transform: "translateX(-50%)", zIndex: 2000, background: CARD_WHITE, border: `1px solid ${CARD_BORDER}`, borderRadius: 12, padding: "12px 20px", maxWidth: 340, textAlign: "center", boxShadow: "0 8px 32px rgba(90,60,40,0.12)", cursor: "pointer" }
+    : { position: "fixed", top: 20, left: "50%", transform: "translateX(-50%)", zIndex: 2000, background: CARD_WHITE, border: `1px solid ${CARD_BORDER}`, borderRadius: 12, padding: "12px 20px", maxWidth: 340, textAlign: "center", boxShadow: "0 8px 32px rgba(90,60,40,0.12)", cursor: "pointer" };
+
+  // ── DESKTOP FULL-SCREEN LAYOUT ───────────────────────────────────────────
+  if (wide) {
+    return (
+      <div style={{ width: "100vw", height: "100vh", overflow: "hidden", background: CREAM, fontFamily: '-apple-system, "SF Pro Text", system-ui, sans-serif', color: TEXT_DARK, display: "flex", flexDirection: "column" }}>
+        <style>{`
+          @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+          @keyframes fade-up { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+          @keyframes btn-pulse { 0%,100% { box-shadow:0 4px 16px rgba(92,32,40,0.25); } 50% { box-shadow:0 4px 28px rgba(92,32,40,0.4); } }
+          @keyframes stat-flash { 0% { background: transparent; } 30% { background: rgba(92,32,40,0.12); } 100% { background: transparent; } }
+          @keyframes delta-fade { 0% { opacity:0; transform:translateY(-6px) scale(0.9); } 15% { opacity:1; transform:translateY(0) scale(1); } 75% { opacity:1; } 100% { opacity:0; transform:translateY(4px); } }
+          * { box-sizing: border-box; }
+          body { margin: 0; background: ${CREAM}; }
+        `}</style>
+
+        {alert && (
+          <div style={alertStyle} onClick={() => setAlert(null)}>
+            <div style={{ fontSize: 14, fontWeight: 700, color: TEXT_DARK, marginBottom: 4 }}>{alert.emoji} {alert.title}</div>
+            <div style={{ fontSize: 13, color: TEXT_BODY }}>{alert.msg}</div>
+          </div>
+        )}
+
+        {/* EVENT overlay — fixed on top of columns, columns dim underneath */}
+        {phase === PHASES.EVENT && (
+          <div style={{ position: "fixed", inset: 0, zIndex: 500, display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div style={{ position: "absolute", inset: 0, background: "rgba(30,15,10,0.55)", backdropFilter: "blur(2px)" }} />
+            <div style={{ position: "relative", zIndex: 1, width: "100%", maxWidth: 520, padding: "0 16px" }}>
+              <EventScreen onContinue={handleEventContinue} wide={wide} />
+            </div>
+          </div>
+        )}
+
+        {phase === PHASES.BIRTH && (
+          <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <BirthScreen onBorn={handleBorn} onBegin={handleBegin} born={born} charData={born ? { name, country, flag } : null} mobile={false} />
+          </div>
+        )}
+
+        {(phase === PHASES.LIFE || phase === PHASES.EVENT) && (
+          <div style={{ flex: 1, display: "grid", gridTemplateColumns: "260px 1fr 320px", height: "100vh", overflow: "hidden" }}>
+            {/* Left sidebar */}
+            <div className="game-col" style={{ height: "100vh", overflowY: "auto", borderRight: `1px solid ${CARD_BORDER}`, background: CARD_WHITE }}>
+              <div style={{ padding: "16px 12px" }}>
+                <CharacterSidebar tab={tab} onSelect={setTab} onSave={handleSave} onLoad={handleLoad} />
+              </div>
+            </div>
+
+            {/* Center panel */}
+            <div className="game-col" style={{ height: "100vh", overflowY: "auto", padding: "20px 20px 32px" }}>
+              <AgeHero onAgeUp={handleAgeUp} />
+              {tab === "life" && <LifeDashboard />}
+              {tab === "job" && <JobPanel showAlert={showAlert} />}
+              {tab === "assets" && <AssetsPanel showAlert={showAlert} />}
+              {tab === "relationships" && <RelationshipsPanel showAlert={showAlert} />}
+              {tab === "activities" && <ActivitiesPanel showAlert={showAlert} />}
+              <div style={{ textAlign: "center", marginTop: 16, paddingBottom: 8 }}>
+                <span style={{ fontSize: 11, color: TEXT_BODY, opacity: 0.45, letterSpacing: "0.05em" }}>Press Space to age</span>
+              </div>
+            </div>
+
+            {/* Right log */}
+            <div className="game-col" style={{ height: "100vh", overflowY: "auto", borderLeft: `1px solid ${CARD_BORDER}`, background: CARD_WHITE }}>
+              <div style={{ padding: "16px 12px" }}>
+                <LifeLog />
+              </div>
+            </div>
+          </div>
+        )}
+
+        {phase === PHASES.DEATH && (
+          <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <DeathScreen onViewRecap={handleViewRecap} mobile={false} />
+          </div>
+        )}
+
+        {phase === PHASES.RECAP && (
+          <div style={{ flex: 1, overflowY: "auto" }}>
+            <RecapScreen onPlayAgain={handlePlayAgain} mobile={false} />
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  // ── MOBILE LAYOUT (unchanged) ────────────────────────────────────────────
   const containerStyle = {
     minHeight: "100vh",
     background: CREAM,
@@ -1542,7 +2484,7 @@ export default function AnotherLife() {
     justifyContent: "center",
     alignItems: "flex-start",
     padding: phase === PHASES.BIRTH ? 0 : "24px 16px",
-    paddingBottom: phase === PHASES.LIFE && !wide ? 80 : 24,
+    paddingBottom: phase === PHASES.LIFE ? 80 : 24,
   };
 
   return (
@@ -1551,12 +2493,14 @@ export default function AnotherLife() {
         @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
         @keyframes fade-up { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
         @keyframes btn-pulse { 0%,100% { box-shadow:0 4px 16px rgba(92,32,40,0.25); } 50% { box-shadow:0 4px 28px rgba(92,32,40,0.4); } }
+        @keyframes stat-flash { 0% { background: transparent; } 30% { background: rgba(92,32,40,0.12); } 100% { background: transparent; } }
+        @keyframes delta-fade { 0% { opacity:0; transform:translateY(-6px) scale(0.9); } 15% { opacity:1; transform:translateY(0) scale(1); } 75% { opacity:1; } 100% { opacity:0; transform:translateY(4px); } }
         * { box-sizing: border-box; }
         body { margin: 0; background: ${CREAM}; }
       `}</style>
 
       {alert && (
-        <div style={{ position: "fixed", top: 20, left: "50%", transform: "translateX(-50%)", zIndex: 2000, background: CARD_WHITE, border: `1px solid ${CARD_BORDER}`, borderRadius: 12, padding: "12px 20px", maxWidth: 340, textAlign: "center", boxShadow: "0 8px 32px rgba(90,60,40,0.12)" }} onClick={() => setAlert(null)}>
+        <div style={alertStyle} onClick={() => setAlert(null)}>
           <div style={{ fontSize: 14, fontWeight: 700, color: TEXT_DARK, marginBottom: 4 }}>{alert.emoji} {alert.title}</div>
           <div style={{ fontSize: 13, color: TEXT_BODY }}>{alert.msg}</div>
         </div>
@@ -1566,34 +2510,13 @@ export default function AnotherLife() {
         <BirthScreen onBorn={handleBorn} onBegin={handleBegin} born={born} charData={born ? { name, country, flag } : null} mobile={mobile} />
       )}
 
-      {phase === PHASES.LIFE && wide && (
-        <div style={{ width: "100%", maxWidth: 1240, display: "grid", gridTemplateColumns: "300px minmax(0, 1fr) 340px", gap: 24, alignItems: "start" }}>
-          <div style={{ position: "sticky", top: 24 }}>
-            <CharacterSidebar tab={tab} onSelect={setTab} onSave={handleSave} onLoad={handleLoad} />
-          </div>
-          <div>
-            <AgeHero onAgeUp={handleAgeUp} />
-            {tab === "life" && <LifeDashboard />}
-            {tab === "job" && <JobPanel showAlert={showAlert} />}
-            {tab === "assets" && <AssetsPanel showAlert={showAlert} />}
-            {tab === "relationships" && <RelationshipsPanel showAlert={showAlert} />}
-            {tab === "activities" && <ActivitiesPanel showAlert={showAlert} />}
-          </div>
-          <div style={{ position: "sticky", top: 24 }}>
-            <LifeLog />
-          </div>
-        </div>
-      )}
-
-      {phase === PHASES.LIFE && !wide && (
+      {phase === PHASES.LIFE && (
         <div style={{ width: "100%", maxWidth: 520 }}>
           {tab === "life" && (
             <div>
               <LifeMainPanel mobile={mobile} />
               <div style={{ textAlign: "center", margin: "24px 0" }}>
-                <button onClick={handleAgeUp} style={{ background: MAROON, border: "none", borderRadius: 50, padding: mobile ? "14px 32px" : "16px 48px", color: CREAM, fontSize: mobile ? 16 : 20, fontWeight: 700, cursor: "pointer", boxShadow: "0 4px 16px rgba(92,32,40,0.25)", animation: "btn-pulse 2s infinite" }}>
-                  ⚡ Age +1
-                </button>
+                <button onClick={handleAgeUp} style={{ background: MAROON, border: "none", borderRadius: 50, padding: mobile ? "14px 32px" : "16px 48px", color: CREAM, fontSize: mobile ? 16 : 20, fontWeight: 700, cursor: "pointer", boxShadow: "0 4px 16px rgba(92,32,40,0.25)", animation: "btn-pulse 2s infinite" }}>⚡ Age +1</button>
               </div>
               <div style={{ display: "flex", gap: 8, justifyContent: "center", marginBottom: 24 }}>
                 <button onClick={handleSave} style={{ background: CARD_WHITE, border: `1px solid ${CARD_BORDER}`, borderRadius: 10, padding: "8px 16px", color: TEXT_BODY, fontSize: 12, fontWeight: 600, cursor: "pointer" }}>💾 Save</button>
@@ -1610,7 +2533,7 @@ export default function AnotherLife() {
 
       {phase === PHASES.EVENT && (
         <div style={{ width: "100%", maxWidth: 520 }}>
-          <EventScreen onContinue={handleEventContinue} />
+          <EventScreen onContinue={handleEventContinue} wide={false} />
         </div>
       )}
 
@@ -1624,7 +2547,7 @@ export default function AnotherLife() {
         <RecapScreen onPlayAgain={handlePlayAgain} mobile={mobile} />
       )}
 
-      {!wide && <TabBar active={tab} onSelect={setTab} phase={phase} />}
+      <TabBar active={tab} onSelect={setTab} phase={phase} />
     </div>
   );
 }

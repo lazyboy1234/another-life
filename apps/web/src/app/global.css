@@ -7,3 +7,103 @@
     @apply outline-none focus:outline-none;
   }
 }
+
+/* ── DESKTOP GAME FEEL ── */
+
+/* Remove default body scroll — JS controls it on wide screens */
+html, body {
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar styling for the 3 columns */
+.game-col::-webkit-scrollbar {
+  width: 4px;
+}
+.game-col::-webkit-scrollbar-track {
+  background: transparent;
+}
+.game-col::-webkit-scrollbar-thumb {
+  background: rgba(184,160,112,0.35);
+  border-radius: 4px;
+}
+.game-col::-webkit-scrollbar-thumb:hover {
+  background: rgba(184,160,112,0.6);
+}
+
+/* Choice button hover animation */
+.choice-btn {
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+}
+.choice-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(90,60,40,0.12) !important;
+}
+.choice-btn:active {
+  transform: translateY(0);
+}
+
+/* Action button hover */
+.action-btn {
+  transition: opacity 0.12s ease, transform 0.1s ease;
+}
+.action-btn:hover:not(:disabled) {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+.action-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Nav tab item hover */
+.nav-tab {
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+/* Stat bar fill animation */
+.stat-fill {
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Age number pop animation */
+@keyframes age-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+.age-pop {
+  animation: age-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Stat delta pill fade */
+@keyframes delta-fade {
+  0% { opacity: 0; transform: translateY(-8px); }
+  20% { opacity: 1; transform: translateY(0); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-6px); }
+}
+.delta-pill {
+  animation: delta-fade 1.8s ease forwards;
+}
+
+/* Event card entrance */
+@keyframes event-entrance {
+  from { opacity: 0; transform: scale(0.95) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.event-card {
+  animation: event-entrance 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Keyboard shortcut badge */
+.kbd-hint {
+  display: inline-block;
+  background: rgba(0,0,0,0.07);
+  border: 1px solid rgba(0,0,0,0.12);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 10px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  color: #6B6560;
+  vertical-align: middle;
+  margin-left: 4px;
+}
