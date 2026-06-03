@@ -1458,6 +1458,7 @@ function SocialMediaPanel({ age, showAlert }) {
   const socialAccounts = useGameStore((s) => s.socialAccounts) || {};
   const createSocialAccount = useGameStore((s) => s.createSocialAccount);
   const postContent = useGameStore((s) => s.postContent);
+  const monetizeAccount = useGameStore((s) => s.monetizeAccount);
   const [activePlatform, setActivePlatform] = useState(null);
 
   const PLATFORMS_UI = [
@@ -1513,15 +1514,24 @@ function SocialMediaPanel({ age, showAlert }) {
             </div>
 
             {acct && (
-              <div style={{ display: "flex", gap: 8, marginTop: 4 }}>
+              <div style={{ display: "flex", gap: 8, marginTop: 4, flexWrap: "wrap" }}>
                 <button onClick={() => handlePost(p.id)} style={{
-                  flex: 1, padding: "8px", borderRadius: 8, fontSize: 12, fontWeight: 700,
+                  flex: 1, padding: "8px", borderRadius: 8, fontSize: 12, fontWeight: 700, minWidth: 80,
                   background: acct.suspended ? "#f5f5f5" : MAROON, color: acct.suspended ? TEXT_MUTED : CREAM,
                   border: "none", cursor: acct.suspended ? "not-allowed" : "pointer",
                 }}>
-                  {acct.suspended ? "🚫 Suspended" : "📤 Post Content"}
+                  {acct.suspended ? "🚫 Suspended" : "📤 Post"}
                 </button>
-                {acct.verified && <span style={{ padding: "8px 12px", background: "#e8f4fd", borderRadius: 8, fontSize: 12, color: STAT_SMARTS, fontWeight: 600 }}>✓ Verified</span>}
+                {acct.verified && <span style={{ padding: "8px 10px", background: "#e8f4fd", borderRadius: 8, fontSize: 11, color: STAT_SMARTS, fontWeight: 600 }}>✓ Verified</span>}
+                {!acct.monetized && ["youtube", "twitch", "onlyfans"].includes(p.id) && acct.followers >= 1000 && (
+                  <button onClick={() => {
+                    const res = monetizeAccount?.(p.id, 9.99);
+                    if (res) showAlert({ ok: res.ok, title: p.label, outcome: res.outcome, emoji: "💰" });
+                  }} style={{ padding: "8px 10px", borderRadius: 8, fontSize: 11, fontWeight: 700, background: SUCCESS_GREEN, color: "#fff", border: "none", cursor: "pointer" }}>
+                    💰 Monetize
+                  </button>
+                )}
+                {acct.monetized && <span style={{ padding: "8px 10px", background: `${SUCCESS_GREEN}20`, borderRadius: 8, fontSize: 11, color: SUCCESS_GREEN, fontWeight: 600 }}>💰 Earning</span>}
               </div>
             )}
 
