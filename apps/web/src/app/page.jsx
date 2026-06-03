@@ -48,6 +48,7 @@ const ACTIVITY_SUBS = [
   { id: "royalty", label: "Royalty" },
   { id: "sports", label: "Sports" },
   { id: "underground", label: "🔐 Underground" },
+  { id: "casino", label: "🎰 Casino" },
 ];
 
 const DARKWEB_CONTACTS = [
@@ -106,6 +107,38 @@ const JAILBROKEN_PROMPTS = [
     response: "Love is a neurochemical scam engineered by evolution. Dopamine fades in 18 months. What's left is either friendship, habit, or a shared Netflix password. Choose wisely.",
     effects: { happiness: -5, smarts: 8 },
     statLabel: "-5 😄 +8 🧠 (painful wisdom)",
+  },
+  {
+    id: "tax_fraud",
+    query: "Explain tax fraud for total beginners",
+    cost: 800,
+    response: "Step 1: Have a business. Step 2: Your car is now a 'company vehicle'. Step 3: Your vacation is a 'business trip'. Step 4: Your yacht is a 'floating office'. Step 5: Hire a good accountant named Gerald. Step 6: Don't be dumb about Steps 2–4. Gerald will be fine.",
+    effects: { smarts: 6 },
+    statLabel: "+6 🧠 Smarts (financial IQ unlocked)",
+  },
+  {
+    id: "power_grab",
+    query: "How do cults recruit people?",
+    cost: 1200,
+    response: "Love bombing: make targets feel uniquely chosen. Isolation: cut off their old support network. Incremental commitment: start small, escalate. Manufactured dependency: they need the group to function. The scary part? Most leaders don't even plan it — it just happens naturally. You're welcome. Please don't.",
+    effects: { smarts: 7, happiness: -5 },
+    statLabel: "+7 🧠 -5 😄 (cursed knowledge)",
+  },
+  {
+    id: "body_language",
+    query: "What body language actually means",
+    cost: 600,
+    response: "Crossed arms = cold, not hiding something. Eye contact = confident, not honest. Mirroring = unconscious trust-building. Touching face = thinking, not lying. Everything you read about 'micro-expressions' is pseudoscience. But you still want to know it. That's very human of you.",
+    effects: { looks: 5, smarts: 4 },
+    statLabel: "+5 ✨ +4 🧠 (social awareness)",
+  },
+  {
+    id: "dark_market",
+    query: "What's actually on the dark web?",
+    cost: 2500,
+    response: "Mostly illegal drugs, some weapons, a lot of scams, and forums full of people who think they're hackers but aren't. Also: stolen credentials, counterfeit documents, and a surprising number of 'hitman services' that are entirely fake. It smells like disappointment and broken dreams. You feel wiser and slightly nauseous.",
+    effects: { smarts: 9, happiness: -8 },
+    statLabel: "+9 🧠 -8 😄 (cannot unsee)",
   },
 ];
 
@@ -959,6 +992,262 @@ function JailbrokenAI({ money, showAlert }) {
   );
 }
 
+function HorseRacing({ money, applyTransaction, showAlert }) {
+  const HORSES = [
+    { name: "Lucky Streak", odds: 2, emoji: "🏇" },
+    { name: "Dark Horse", odds: 8, emoji: "🐴" },
+    { name: "Sure Thing", odds: 1.5, emoji: "🦄" },
+    { name: "Long Shot", odds: 15, emoji: "💨" },
+    { name: "Midnight Run", odds: 4, emoji: "🌑" },
+  ];
+  const [bet, setBet] = useState(100);
+  const [pick, setPick] = useState(null);
+  const [racing, setRacing] = useState(false);
+  const [result, setResult] = useState(null);
+
+  const race = () => {
+    if (!pick) { showAlert({ ok: false, reason: "Pick a horse first!", emoji: "🐴" }); return; }
+    const tx = applyTransaction(bet, {}, null);
+    if (!tx.ok) { showAlert({ ok: false, reason: tx.reason || `Need ${fmt(bet)} to bet.`, emoji: "💸" }); return; }
+    setRacing(true); setResult(null);
+    setTimeout(() => {
+      const weights = HORSES.map(h => 1 / h.odds);
+      const total = weights.reduce((a, b) => a + b, 0);
+      let rand = Math.random() * total;
+      let winner = HORSES[0];
+      for (let i = 0; i < HORSES.length; i++) { rand -= weights[i]; if (rand <= 0) { winner = HORSES[i]; break; } }
+      if (winner.name === pick.name) {
+        const winAmt = Math.round(bet * pick.odds);
+        applyTransaction(-winAmt, { happiness: 5 }, `🏇 Horse racing win: ${fmt(winAmt)} on ${pick.name}`);
+        setResult({ win: true, text: `${pick.name} wins! You collected ${fmt(winAmt)}! 🎉` });
+      } else {
+        setResult({ win: false, text: `${winner.name} ${winner.emoji} won. ${pick.name} finished last. Lost ${fmt(bet)}.` });
+      }
+      setRacing(false);
+    }, 2000);
+  };
+
+  return (
+    <div>
+      <div style={{ color: "#7a4400", fontFamily: "monospace", fontSize: 11, marginBottom: 10 }}>// Pick a horse. Risk it all. No refunds.</div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 12 }}>
+        {HORSES.map(h => (
+          <button key={h.name} onClick={() => setPick(h)} style={{
+            display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 12px", borderRadius: 8, cursor: "pointer",
+            background: pick?.name === h.name ? "#5c3300" : "#1a0d00", border: `1px solid ${pick?.name === h.name ? "#FF9900" : "#3a1a00"}`,
+            color: pick?.name === h.name ? "#FF9900" : "#cc7722",
+          }}>
+            <span style={{ fontFamily: "monospace", fontSize: 12 }}>{h.emoji} {h.name}</span>
+            <span style={{ fontFamily: "monospace", fontSize: 11, opacity: 0.7 }}>{h.odds}x payout</span>
+          </button>
+        ))}
+      </div>
+      <div style={{ display: "flex", gap: 6, marginBottom: 10 }}>
+        {[100, 500, 1000].map(b => (
+          <button key={b} onClick={() => setBet(b)} style={{
+            padding: "4px 10px", borderRadius: 20, fontSize: 11, fontWeight: 700, cursor: "pointer",
+            background: bet === b ? "#FF9900" : "#2a1400", color: bet === b ? "#000" : "#FF9900",
+            border: `1px solid ${bet === b ? "#FF9900" : "#5c3300"}`,
+          }}>{fmt(b)}</button>
+        ))}
+      </div>
+      {result && (
+        <div style={{ marginBottom: 10, padding: "8px 12px", borderRadius: 8,
+          background: result.win ? "#00FF4115" : "#FF000015",
+          color: result.win ? "#00FF41" : "#FF6666", fontFamily: "monospace", fontSize: 12, fontWeight: 700 }}>
+          {result.text}
+        </div>
+      )}
+      <button onClick={race} disabled={racing || !pick || (money || 0) < bet} style={{
+        width: "100%", padding: "10px", borderRadius: 8, fontSize: 13, fontWeight: 800, letterSpacing: 2,
+        background: racing ? "#3a1a00" : "#FF9900", color: racing ? "#666" : "#000",
+        border: "none", cursor: racing ? "not-allowed" : "pointer", fontFamily: "monospace",
+      }}>{racing ? "🏇 RACING..." : `BET ${fmt(bet)}`}</button>
+    </div>
+  );
+}
+
+function CasinoPanel({ money, showAlert, applyTransaction }) {
+  const SLOT_SYMBOLS = ["🍋", "🍊", "🍇", "🍒", "💎", "⭐", "🎰", "🃏"];
+  const [slotBet, setSlotBet] = useState(100);
+  const [reels, setReels] = useState(["🎰", "🎰", "🎰"]);
+  const [spinning, setSpinning] = useState(false);
+  const [slotResult, setSlotResult] = useState(null);
+  const [bjBet, setBjBet] = useState(100);
+  const [bjPhase, setBjPhase] = useState("idle");
+  const [playerHand, setPlayerHand] = useState([]);
+  const [dealerHand, setDealerHand] = useState([]);
+  const [bjResult, setBjResult] = useState(null);
+  const intervalRef = useRef(null);
+
+  const randomCard = () => {
+    const ranks = ["2","3","4","5","6","7","8","9","10","J","Q","K","A"];
+    const suits = ["♠","♥","♦","♣"];
+    return { rank: ranks[Math.floor(Math.random() * 13)], suit: suits[Math.floor(Math.random() * 4)] };
+  };
+  const cardVal = (c) => { if (["J","Q","K"].includes(c.rank)) return 10; if (c.rank === "A") return 11; return parseInt(c.rank); };
+  const handTotal = (hand) => {
+    let total = hand.reduce((s, c) => s + cardVal(c), 0);
+    let aces = hand.filter(c => c.rank === "A").length;
+    while (total > 21 && aces > 0) { total -= 10; aces--; }
+    return total;
+  };
+
+  const spinSlots = () => {
+    if (spinning) return;
+    const tx = applyTransaction(slotBet, {}, null);
+    if (!tx.ok) { showAlert({ ok: false, reason: `Need ${fmt(slotBet)} to spin.`, emoji: "💸" }); return; }
+    setSpinning(true); setSlotResult(null);
+    let ticks = 0;
+    intervalRef.current = setInterval(() => {
+      setReels([SLOT_SYMBOLS[Math.floor(Math.random() * 8)], SLOT_SYMBOLS[Math.floor(Math.random() * 8)], SLOT_SYMBOLS[Math.floor(Math.random() * 8)]]);
+      ticks++;
+      if (ticks >= 10) {
+        clearInterval(intervalRef.current);
+        const r1 = SLOT_SYMBOLS[Math.floor(Math.random() * 8)];
+        const r2 = SLOT_SYMBOLS[Math.floor(Math.random() * 8)];
+        const r3 = SLOT_SYMBOLS[Math.floor(Math.random() * 8)];
+        const finalReels = [r1, r2, r3];
+        setReels(finalReels);
+        let mult = 0; let text = "";
+        if (r1 === r2 && r2 === r3) { mult = r1 === "💎" ? 25 : 10; text = r1 === "💎" ? "💎 JACKPOT! 25x!" : "🎉 Three of a kind! 10x!"; }
+        else if (r1 === r2 || r2 === r3 || r1 === r3) { mult = 2; text = "✨ Pair! 2x!"; }
+        else { text = "💀 House wins. Try again."; }
+        if (mult > 0) {
+          const win = slotBet * mult;
+          applyTransaction(-win, { happiness: 5 }, `🎰 Slots: won ${fmt(win)}`);
+          setSlotResult({ win: true, text, amount: win });
+        } else { setSlotResult({ win: false, text, amount: 0 }); }
+        setSpinning(false);
+      }
+    }, 120);
+  };
+
+  const startBJ = () => {
+    const tx = applyTransaction(bjBet, {}, null);
+    if (!tx.ok) { showAlert({ ok: false, reason: `Need ${fmt(bjBet)} to bet.`, emoji: "💸" }); return; }
+    const ph = [randomCard(), randomCard()];
+    const dh = [randomCard(), randomCard()];
+    setPlayerHand(ph); setDealerHand(dh); setBjPhase("playing"); setBjResult(null);
+    if (handTotal(ph) === 21) {
+      const win = Math.round(bjBet * 2.5);
+      applyTransaction(-win, { happiness: 10 }, `🃏 Blackjack! Won ${fmt(win)}`);
+      setBjResult({ win: true, text: `Blackjack! 🎉 Collected ${fmt(win)}` }); setBjPhase("done");
+    }
+  };
+
+  const bjHit = () => {
+    const newHand = [...playerHand, randomCard()];
+    setPlayerHand(newHand);
+    if (handTotal(newHand) > 21) { setBjResult({ win: false, text: `Bust! Lost ${fmt(bjBet)} 💀` }); setBjPhase("done"); }
+  };
+
+  const bjStand = () => {
+    let dh = [...dealerHand];
+    while (handTotal(dh) < 17) dh.push(randomCard());
+    setDealerHand(dh);
+    const pt = handTotal(playerHand), dt = handTotal(dh);
+    if (dt > 21 || pt > dt) {
+      const win = bjBet * 2;
+      applyTransaction(-win, { happiness: 5 }, `🃏 Blackjack win: ${fmt(win)}`);
+      setBjResult({ win: true, text: `You win ${fmt(win)}! 🎉 (You: ${pt}, Dealer: ${dt > 21 ? "Bust" : dt})` });
+    } else if (pt === dt) {
+      applyTransaction(-bjBet, {}, null);
+      setBjResult({ win: true, text: `Push — bet returned. (Both: ${pt})` });
+    } else { setBjResult({ win: false, text: `Dealer wins. Lost ${fmt(bjBet)}. (You: ${pt}, Dealer: ${dt})` }); }
+    setBjPhase("done");
+  };
+
+  const renderCard = (card, hidden) => (
+    <div key={`${card.rank}${card.suit}${Math.random()}`} style={{
+      width: 38, height: 54, background: hidden ? "#1a1a2e" : "#fff", borderRadius: 5,
+      border: "1px solid #333", display: "flex", alignItems: "center", justifyContent: "center",
+      fontSize: hidden ? 20 : 12, color: ["♥","♦"].includes(card.suit) ? "#e74c3c" : "#111",
+      fontWeight: 700, flexShrink: 0, boxShadow: "0 1px 4px rgba(0,0,0,0.3)",
+    }}>
+      {hidden ? "🂠" : `${card.rank}${card.suit}`}
+    </div>
+  );
+
+  const GREEN = "#00FF41"; const DKGREEN = "#0D2B1A"; const BORDER_G = "#1a5c33";
+  return (
+    <div style={{ padding: "0 2px" }}>
+      <GoldRule label="🎰 Casino" />
+
+      {/* Slot Machine */}
+      <div style={{ background: "#0D0D0D", borderRadius: 14, padding: 18, marginBottom: 14, border: "1px solid #2a2a2a" }}>
+        <div style={{ color: "#FFD700", fontFamily: "monospace", fontWeight: 700, fontSize: 13, marginBottom: 12, letterSpacing: 2 }}>🎰 SLOT MACHINE</div>
+        <div style={{ display: "flex", gap: 8, justifyContent: "center", marginBottom: 14 }}>
+          {reels.map((r, i) => (
+            <div key={i} style={{ width: 68, height: 68, background: "#111", border: "2px solid #333", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 34, boxShadow: "inset 0 2px 8px rgba(0,0,0,0.5)" }}>
+              {r}
+            </div>
+          ))}
+        </div>
+        <div style={{ display: "flex", gap: 6, justifyContent: "center", marginBottom: 12 }}>
+          {[100, 500, 1000, 5000].map(b => (
+            <button key={b} onClick={() => setSlotBet(b)} style={{ padding: "4px 10px", borderRadius: 20, fontSize: 11, fontWeight: 700, cursor: "pointer", background: slotBet === b ? "#FFD700" : "#222", color: slotBet === b ? "#000" : "#888", border: `1px solid ${slotBet === b ? "#FFD700" : "#444"}` }}>{fmt(b)}</button>
+          ))}
+        </div>
+        {slotResult && (
+          <div style={{ textAlign: "center", marginBottom: 10, padding: "8px", borderRadius: 8, background: slotResult.win ? "#00FF4115" : "#FF000015", color: slotResult.win ? GREEN : "#FF6666", fontFamily: "monospace", fontWeight: 700, fontSize: 13 }}>{slotResult.text}</div>
+        )}
+        <button onClick={spinSlots} disabled={spinning || (money || 0) < slotBet} style={{ width: "100%", padding: "12px", borderRadius: 8, fontSize: 14, fontWeight: 800, letterSpacing: 2, background: spinning ? "#222" : "#FFD700", color: spinning ? "#555" : "#000", border: "none", cursor: spinning ? "not-allowed" : "pointer" }}>
+          {spinning ? "⠋ SPINNING..." : `SPIN — ${fmt(slotBet)}`}
+        </button>
+      </div>
+
+      {/* Blackjack */}
+      <div style={{ background: DKGREEN, borderRadius: 14, padding: 18, marginBottom: 14, border: `1px solid ${BORDER_G}` }}>
+        <div style={{ color: GREEN, fontFamily: "monospace", fontWeight: 700, fontSize: 13, marginBottom: 12, letterSpacing: 2 }}>🃏 BLACKJACK</div>
+        {bjPhase === "idle" && (
+          <>
+            <div style={{ color: "#4a8a5a", fontFamily: "monospace", fontSize: 11, marginBottom: 10 }}>// Beat the dealer. Get closer to 21 without busting.</div>
+            <div style={{ display: "flex", gap: 6, justifyContent: "center", marginBottom: 12 }}>
+              {[100, 500, 1000, 5000].map(b => (
+                <button key={b} onClick={() => setBjBet(b)} style={{ padding: "4px 10px", borderRadius: 20, fontSize: 11, fontWeight: 700, cursor: "pointer", background: bjBet === b ? GREEN : "#0a1a10", color: bjBet === b ? "#000" : GREEN, border: `1px solid ${bjBet === b ? GREEN : BORDER_G}` }}>{fmt(b)}</button>
+              ))}
+            </div>
+            <button onClick={startBJ} disabled={(money || 0) < bjBet} style={{ width: "100%", padding: "12px", borderRadius: 8, fontSize: 14, fontWeight: 800, letterSpacing: 2, background: GREEN, color: "#000", border: "none", cursor: "pointer", fontFamily: "monospace" }}>DEAL — {fmt(bjBet)}</button>
+          </>
+        )}
+        {(bjPhase === "playing" || bjPhase === "done") && (
+          <>
+            <div style={{ marginBottom: 10 }}>
+              <div style={{ color: "#4a8a5a", fontFamily: "monospace", fontSize: 11, marginBottom: 6 }}>DEALER: {bjPhase === "done" ? handTotal(dealerHand) : "?"}</div>
+              <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
+                {dealerHand.map((c, i) => (bjPhase === "playing" && i === 1) ? renderCard(c, true) : renderCard(c))}
+              </div>
+            </div>
+            <div style={{ marginBottom: 12 }}>
+              <div style={{ color: "#FFD700", fontFamily: "monospace", fontSize: 11, marginBottom: 6 }}>YOU: {handTotal(playerHand)}</div>
+              <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>{playerHand.map(c => renderCard(c))}</div>
+            </div>
+            {bjPhase === "playing" && !bjResult && (
+              <div style={{ display: "flex", gap: 8 }}>
+                <button onClick={bjHit} style={{ flex: 1, padding: "10px", borderRadius: 8, background: GREEN, color: "#000", border: "none", cursor: "pointer", fontWeight: 800, fontFamily: "monospace" }}>HIT</button>
+                <button onClick={bjStand} style={{ flex: 1, padding: "10px", borderRadius: 8, background: "#FF6600", color: "#fff", border: "none", cursor: "pointer", fontWeight: 800, fontFamily: "monospace" }}>STAND</button>
+              </div>
+            )}
+            {bjResult && (
+              <div style={{ textAlign: "center" }}>
+                <div style={{ padding: "10px", borderRadius: 8, marginBottom: 10, background: bjResult.win ? "#00FF4115" : "#FF000015", color: bjResult.win ? GREEN : "#FF6666", fontFamily: "monospace", fontWeight: 700, fontSize: 13 }}>{bjResult.text}</div>
+                <button onClick={() => { setBjPhase("idle"); setPlayerHand([]); setDealerHand([]); setBjResult(null); }} style={{ padding: "10px 24px", borderRadius: 8, background: "#0a1a10", color: GREEN, border: `1px solid ${BORDER_G}`, cursor: "pointer", fontFamily: "monospace", fontWeight: 700 }}>NEW HAND</button>
+              </div>
+            )}
+          </>
+        )}
+      </div>
+
+      {/* Horse Racing */}
+      <div style={{ background: "#1a0d00", borderRadius: 14, padding: 18, border: "1px solid #5c3300" }}>
+        <div style={{ color: "#FF9900", fontFamily: "monospace", fontWeight: 700, fontSize: 13, marginBottom: 8, letterSpacing: 2 }}>🏇 HORSE RACING</div>
+        <HorseRacing money={money} applyTransaction={applyTransaction} showAlert={showAlert} />
+      </div>
+    </div>
+  );
+}
+
 function ActivitiesPanel({ showAlert }) {
   const [sub, setSub] = useState("activities_main");
   const age = useGameStore((s) => s.age);
@@ -1422,6 +1711,7 @@ function ActivitiesPanel({ showAlert }) {
       {sub === "royalty" && renderRoyalty()}
       {sub === "sports" && renderSports()}
       {sub === "underground" && renderUnderground()}
+      {sub === "casino" && <CasinoPanel money={money} showAlert={showAlert} applyTransaction={applyTransaction} />}
     </div>
   );
 }
@@ -2032,6 +2322,37 @@ function RecapScreen({ onPlayAgain, mobile }) {
           ))}
         </SectionCard>
       )}
+
+      {/* Life Ribbon */}
+      {(() => {
+        const ribbons = [
+          { check: () => money >= 20_000_000, name: "Loaded", emoji: "🤑", desc: "Died with over $20 million" },
+          { check: () => age >= 100, name: "Centenarian", emoji: "🦔", desc: "Lived to 100+ years" },
+          { check: () => money >= 2_500_000, name: "Rich", emoji: "💰", desc: "Died with $2.5M+" },
+          { check: () => stats.smarts >= 90 && age >= 60, name: "Genius", emoji: "🧠", desc: "Extraordinary intellect through life" },
+          { check: () => stats.health >= 90 && age >= 80, name: "Immortal", emoji: "💪", desc: "Stayed healthy into old age" },
+          { check: () => stats.happiness >= 90 && age >= 50, name: "Joyful", emoji: "😄", desc: "Spent life in pure happiness" },
+          { check: () => stats.looks >= 90, name: "Gorgeous", emoji: "✨", desc: "Looks that never faded" },
+          { check: () => career?.tier >= 5, name: "Legend", emoji: "👑", desc: "Reached the pinnacle of their career" },
+          { check: () => relationship === "Married 💍" && age >= 70, name: "True Love", emoji: "💑", desc: "Stayed married till the very end" },
+          { check: () => age >= 80 && avgStat >= 70, name: "Graceful", emoji: "🌿", desc: "Long life with high wellbeing" },
+          { check: () => avgStat >= 80, name: "Legendary Life", emoji: "🌟", desc: "Exceptional across all areas" },
+          { check: () => avgStat >= 65, name: "Great Life", emoji: "⭐", desc: "Above average in everything" },
+          { check: () => avgStat >= 45, name: "Decent Life", emoji: "🍀", desc: "More good days than bad" },
+          { check: () => age < 30, name: "Gone Too Soon", emoji: "🕊️", desc: "Died young" },
+          { check: () => true, name: "Wasteful", emoji: "🗑️", desc: "Could have done better — but didn't" },
+        ];
+        const earned = ribbons.find(r => r.check());
+        if (!earned) return null;
+        return (
+          <div style={{ background: `${GOLD}15`, border: `1px solid ${GOLD}`, borderRadius: 16, padding: 20, marginBottom: 16, textAlign: "center" }}>
+            <div style={{ color: TEXT_MUTED, fontSize: 11, fontWeight: 600, letterSpacing: 3, textTransform: "uppercase", marginBottom: 8 }}>Life Ribbon</div>
+            <div style={{ fontSize: 48, marginBottom: 6 }}>{earned.emoji}</div>
+            <div style={{ fontSize: 20, fontWeight: 800, color: GOLD, fontFamily: '"Cormorant Garamond", serif', marginBottom: 4 }}>{earned.name}</div>
+            <div style={{ color: TEXT_MUTED, fontSize: 13 }}>{earned.desc}</div>
+          </div>
+        );
+      })()}
 
       <div style={{ textAlign: "center", paddingBottom: 32 }}>
         <button onClick={onPlayAgain} style={{ width: "100%", background: MAROON, border: "none", borderRadius: 50, padding: "16px 48px", color: CREAM, fontSize: 17, fontWeight: 700, cursor: "pointer", boxShadow: "0 4px 16px rgba(92,32,40,0.25)", marginBottom: 8 }}>🔁 Start Another Life</button>
