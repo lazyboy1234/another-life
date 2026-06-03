@@ -1839,7 +1839,7 @@ function CharacterSidebar({ tab, onSelect, onSave, onLoad }) {
   const money = useGameStore((s) => s.money);
   const netWorth = useGameStore((s) => s.netWorth);
   const relationship = useGameStore((s) => s.relationship);
-  const [hoveredTab, setHoveredTab] = React.useState(null);
+  const [hoveredTab, setHoveredTab] = useState(null);
   const HEADER_DARK = "#3A1018";
   return (
     <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
@@ -2031,7 +2031,7 @@ function AgeHero({ onAgeUp }) {
     const prev = prevStatsRef.current;
     const statMeta = [
       { key: "health", emoji: "❤️", color: STAT_HEALTH },
-      { key: "happy",  emoji: "😄", color: STAT_HAPPY  },
+      { key: "happiness", emoji: "😄", color: STAT_HAPPY },
       { key: "smarts", emoji: "🧠", color: STAT_SMARTS },
       { key: "looks",  emoji: "✨", color: STAT_LOOKS  },
     ];
@@ -2175,7 +2175,7 @@ function LifeDashboard() {
       label: "Career",
       emoji: currentJob ? "💼" : career.emoji,
       value: currentJob ? currentJob.title : career.label,
-      detail: currentJob && currentJob.salary ? `$${fmt(currentJob.salary)}/yr` : null,
+      detail: currentJob && currentJob.baseSalary ? `${fmt(currentJob.baseSalary)}/yr` : null,
       color: STAT_SMARTS,
     },
     {
