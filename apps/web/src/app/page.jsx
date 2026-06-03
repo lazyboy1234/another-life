@@ -36,6 +36,7 @@ const TABS = [
   { id: "assets", label: "Assets", emoji: "💰" },
   { id: "relationships", label: "People", emoji: "❤️" },
   { id: "activities", label: "Activities", emoji: "⚡" },
+  { id: "achievements", label: "Goals", emoji: "🏅" },
 ];
 
 const ACTIVITY_SUBS = [
@@ -484,6 +485,91 @@ function BirthScreen({ onBorn, onBegin, born, charData, mobile }) {
     <div style={{ position: "fixed", inset: 0, display: "flex", fontFamily: '"Cormorant Garamond", serif' }}>
       {leftPanel}
       {rightPanel}
+    </div>
+  );
+}
+
+function AchievementsPanel() {
+  const age = useGameStore((s) => s.age);
+  const stats = useGameStore((s) => s.stats);
+  const money = useGameStore((s) => s.money);
+  const netWorth = useGameStore((s) => s.netWorth);
+  const career = useGameStore((s) => s.career);
+  const relationship = useGameStore((s) => s.relationship);
+  const children = useGameStore((s) => s.children) || [];
+  const eventLog = useGameStore((s) => s.eventLog) || [];
+  const criminalRecord = useGameStore((s) => s.criminalRecord) || [];
+  const isInPrison = useGameStore((s) => s.isInPrison);
+  const socialAccounts = useGameStore((s) => s.socialAccounts) || {};
+  const specialCareerIsActive = useGameStore((s) => s.specialCareerIsActive);
+  const specialCareerCurrent = useGameStore((s) => s.specialCareerCurrent);
+  const proHobbyProgress = useGameStore((s) => s.proHobbyProgress) || {};
+  const lawsuits = useGameStore((s) => s.lawsuits) || [];
+
+  const totalFollowers = Object.values(socialAccounts).reduce((sum, a) => sum + (a.followers || 0), 0);
+
+  const ACHIEVEMENTS = [
+    // Stat milestones
+    { id: "health_90", emoji: "💪", label: "Iron Constitution", desc: "Reach 90 health", check: () => stats.health >= 90, cat: "Stats" },
+    { id: "happy_90", emoji: "😄", label: "Pure Joy", desc: "Reach 90 happiness", check: () => stats.happiness >= 90, cat: "Stats" },
+    { id: "smart_90", emoji: "🧠", label: "Genius Intellect", desc: "Reach 90 smarts", check: () => stats.smarts >= 90, cat: "Stats" },
+    { id: "looks_90", emoji: "✨", label: "Model Material", desc: "Reach 90 looks", check: () => stats.looks >= 90, cat: "Stats" },
+    // Money milestones
+    { id: "money_10k", emoji: "💵", label: "First $10K", desc: "Save $10,000", check: () => (money || 0) >= 10000, cat: "Money" },
+    { id: "money_100k", emoji: "💰", label: "Six Figures", desc: "Save $100,000", check: () => (money || 0) >= 100000, cat: "Money" },
+    { id: "money_1m", emoji: "🤑", label: "Millionaire", desc: "Reach $1,000,000", check: () => (money || 0) >= 1_000_000, cat: "Money" },
+    { id: "money_10m", emoji: "🏦", label: "Decamillionaire", desc: "Reach $10M net worth", check: () => (netWorth || 0) >= 10_000_000, cat: "Money" },
+    // Career milestones
+    { id: "career_exec", emoji: "🏆", label: "Executive", desc: "Reach Executive career tier", check: () => career?.tier >= 4, cat: "Career" },
+    { id: "career_legend", emoji: "👑", label: "Legend", desc: "Reach Legend career tier", check: () => career?.tier >= 5, cat: "Career" },
+    { id: "special_career", emoji: "⭐", label: "Special Path", desc: "Start a special career", check: () => specialCareerIsActive, cat: "Career" },
+    // Life milestones
+    { id: "age_50", emoji: "🧓", label: "Half Century", desc: "Reach age 50", check: () => age >= 50, cat: "Life" },
+    { id: "age_80", emoji: "🌿", label: "Elder Sage", desc: "Reach age 80", check: () => age >= 80, cat: "Life" },
+    { id: "married", emoji: "💍", label: "Married Life", desc: "Get married", check: () => relationship === "Married 💍", cat: "Life" },
+    { id: "parent", emoji: "👶", label: "Parent", desc: "Have or adopt a child", check: () => children.length > 0, cat: "Life" },
+    { id: "big_family", emoji: "👨‍👩‍👧‍👦", label: "Big Family", desc: "Have 3+ children", check: () => children.length >= 3, cat: "Life" },
+    // Social media
+    { id: "first_account", emoji: "📱", label: "Digital Native", desc: "Create a social media account", check: () => Object.keys(socialAccounts).length > 0, cat: "Social" },
+    { id: "10k_followers", emoji: "📊", label: "Micro-Influencer", desc: "Reach 10K total followers", check: () => totalFollowers >= 10000, cat: "Social" },
+    { id: "100k_followers", emoji: "🌟", label: "Verified Creator", desc: "Reach 100K total followers", check: () => totalFollowers >= 100000, cat: "Social" },
+    { id: "1m_followers", emoji: "🚀", label: "Mega Influencer", desc: "Reach 1M total followers", check: () => totalFollowers >= 1_000_000, cat: "Social" },
+    // Other
+    { id: "first_event", emoji: "📖", label: "First Chapter", desc: "Experience your first life event", check: () => eventLog.length >= 1, cat: "Other" },
+    { id: "50_events", emoji: "📚", label: "Well Lived", desc: "Experience 50 life events", check: () => eventLog.length >= 50, cat: "Other" },
+    { id: "criminal", emoji: "🚔", label: "Criminal Record", desc: "Commit a crime", check: () => criminalRecord.length > 0, cat: "Other" },
+    { id: "lawsuit_won", emoji: "⚖️", label: "Successful Litigant", desc: "Win a lawsuit", check: () => lawsuits.some(l => l.status === "won"), cat: "Other" },
+    { id: "pro_hobby", emoji: "🎨", label: "Renaissance Person", desc: "Start a pro hobby", check: () => Object.keys(proHobbyProgress).length > 0, cat: "Other" },
+  ];
+
+  const cats = [...new Set(ACHIEVEMENTS.map(a => a.cat))];
+  const earned = ACHIEVEMENTS.filter(a => a.check());
+
+  return (
+    <div style={{ padding: "0 2px" }}>
+      <GoldRule label="🏅 Achievements" />
+      <div style={{ textAlign: "center", marginBottom: 16 }}>
+        <span style={{ fontSize: 28, fontWeight: 800, color: GOLD }}>{earned.length}</span>
+        <span style={{ fontSize: 14, color: TEXT_MUTED }}> / {ACHIEVEMENTS.length} earned</span>
+      </div>
+      {cats.map(cat => (
+        <div key={cat} style={{ marginBottom: 16 }}>
+          <div style={{ color: TEXT_MUTED, fontSize: 11, fontWeight: 600, textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 8 }}>{cat}</div>
+          {ACHIEVEMENTS.filter(a => a.cat === cat).map(a => {
+            const done = a.check();
+            return (
+              <div key={a.id} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 14px", borderRadius: 10, marginBottom: 6, background: done ? `${GOLD}12` : "#fafafa", border: `1px solid ${done ? GOLD : CARD_BORDER}`, opacity: done ? 1 : 0.5 }}>
+                <span style={{ fontSize: 22, filter: done ? "none" : "grayscale(1)" }}>{a.emoji}</span>
+                <div style={{ flex: 1 }}>
+                  <div style={{ fontWeight: 700, fontSize: 13, color: done ? TEXT_DARK : TEXT_MUTED }}>{a.label}</div>
+                  <div style={{ fontSize: 11, color: TEXT_MUTED }}>{a.desc}</div>
+                </div>
+                {done && <span style={{ fontSize: 14 }}>✓</span>}
+              </div>
+            );
+          })}
+        </div>
+      ))}
     </div>
   );
 }
@@ -3201,6 +3287,15 @@ function LifeDashboard() {
   const age = useGameStore((s) => s.age);
   const stats = useGameStore((s) => s.stats);
   const eventLog = useGameStore((s) => s.eventLog) || [];
+  const socialAccounts = useGameStore((s) => s.socialAccounts) || {};
+  const specialCareerCurrent = useGameStore((s) => s.specialCareerCurrent);
+  const specialCareerIsActive = useGameStore((s) => s.specialCareerIsActive);
+  const specialCareerRank = useGameStore((s) => s.specialCareerRank) || 0;
+  const lawsuits = useGameStore((s) => s.lawsuits) || [];
+  const proHobbyProgress = useGameStore((s) => s.proHobbyProgress) || {};
+
+  const totalFollowers = Object.values(socialAccounts).reduce((sum, a) => sum + (a.followers || 0), 0);
+  const activeHobbies = Object.keys(proHobbyProgress).length;
 
   const cards = [
     {
@@ -3245,6 +3340,10 @@ function LifeDashboard() {
       detail: "life experiences",
       color: STAT_SMARTS,
     },
+    ...(totalFollowers > 0 ? [{ label: "Social", emoji: "📱", value: totalFollowers >= 1_000_000 ? `${(totalFollowers/1_000_000).toFixed(1)}M followers` : totalFollowers >= 1000 ? `${(totalFollowers/1000).toFixed(1)}K followers` : `${totalFollowers} followers`, detail: `${Object.keys(socialAccounts).length} platforms`, color: STAT_LOOKS }] : []),
+    ...(specialCareerIsActive && specialCareerCurrent ? [{ label: "Special Career", emoji: specialCareerCurrent.emoji || "⭐", value: `${specialCareerCurrent.title}`, detail: specialCareerCurrent.ranks?.[specialCareerRank] || "Active", color: WARN_AMBER }] : []),
+    ...(lawsuits.length > 0 ? [{ label: "Lawsuits", emoji: "⚖️", value: `${lawsuits.filter(l=>l.status==="won").length}W / ${lawsuits.filter(l=>l.status==="lost").length}L`, detail: `${lawsuits.length} total cases`, color: STAT_SMARTS }] : []),
+    ...(activeHobbies > 0 ? [{ label: "Hobbies", emoji: "🎨", value: `${activeHobbies} pro ${activeHobbies === 1 ? "hobby" : "hobbies"}`, detail: "actively practicing", color: SUCCESS_GREEN }] : []),
   ];
 
   const FLAVOR = [
@@ -3482,6 +3581,7 @@ export default function AnotherLife() {
               {tab === "assets" && <AssetsPanel showAlert={showAlert} />}
               {tab === "relationships" && <RelationshipsPanel showAlert={showAlert} />}
               {tab === "activities" && <ActivitiesPanel showAlert={showAlert} />}
+              {tab === "achievements" && <AchievementsPanel />}
               <div style={{ textAlign: "center", marginTop: 16, paddingBottom: 8 }}>
                 <span style={{ fontSize: 11, color: TEXT_BODY, opacity: 0.45, letterSpacing: "0.05em" }}>Press Space to age</span>
               </div>
@@ -3549,6 +3649,7 @@ export default function AnotherLife() {
 
       {phase === PHASES.LIFE && (
         <div style={{ width: "100%", maxWidth: 520 }}>
+          {tab === "achievements" && <AchievementsPanel />}
           {tab === "life" && (
             <div>
               <LifeMainPanel mobile={mobile} />
@@ -3565,6 +3666,7 @@ export default function AnotherLife() {
           {tab === "assets" && <AssetsPanel showAlert={showAlert} />}
           {tab === "relationships" && <RelationshipsPanel showAlert={showAlert} />}
           {tab === "activities" && <ActivitiesPanel showAlert={showAlert} />}
+          {tab === "achievements" && <AchievementsPanel />}
         </div>
       )}
 
