@@ -333,6 +333,7 @@ function TabBar({ active, onSelect, phase }) {
 
 function BirthScreen({ onBorn, onBegin, born, charData, mobile }) {
   const [selectedTrait, setSelectedTrait] = useState(null);
+  const legacyInheritance = useGameStore((s) => s.legacyInheritance);
   const traitOptions = CHARACTER_TRAITS.slice(0, 6);
 
   const TraitPicker = () => (
@@ -440,6 +441,12 @@ function BirthScreen({ onBorn, onBegin, born, charData, mobile }) {
       <div style={{ marginTop: 20 }}><OrnamentDivider width={160} /></div>
       <div style={{ marginTop: 16, fontSize: 32, fontWeight: 700, color: TEXT_DARK, fontFamily: '"Playfair Display", serif', textAlign: "center" }}>{charData.name}</div>
       <div style={{ marginTop: 6, fontSize: 15, fontStyle: "italic", color: TEXT_BODY }}>{charData.flag} {charData.country}</div>
+      {legacyInheritance && (
+        <div style={{ marginTop: 12, background: `${GOLD}15`, border: `1px solid ${GOLD}`, borderRadius: 10, padding: "8px 16px", textAlign: "center" }}>
+          <div style={{ fontSize: 12, color: GOLD, fontWeight: 700 }}>💰 Legacy Inheritance</div>
+          <div style={{ fontSize: 11, color: TEXT_BODY, marginTop: 2 }}>Starting with {fmt(legacyInheritance.amount)} from {legacyInheritance.fromFlag} {legacyInheritance.fromName}</div>
+        </div>
+      )}
       <TraitPicker />
       <button
         onClick={() => onBegin(selectedTrait)}

@@ -204,6 +204,7 @@ const DEFAULT_STATE = {
   pendingEvent: null,
   hydrated: false,
   traits: [],
+  legacyInheritance: null,
 };
 
 // ─── Character Traits ────────────────────────────────────────────────────────
@@ -429,6 +430,12 @@ function loadPersistedState() {
   }
 }
 
+const LEGACY_KEY = "@another_life:legacy_v1";
+
+export function getStoredLegacy() {
+  try { return JSON.parse(localStorage.getItem(LEGACY_KEY) || "null"); } catch { return null; }
+}
+
 function archiveLife(life) {
   try {
     const raw = localStorage.getItem(ARCHIVE_KEY);
@@ -450,6 +457,23 @@ function archiveLife(life) {
     };
     const next = [entry, ...arr].slice(0, 50);
     localStorage.setItem(ARCHIVE_KEY, JSON.stringify(next));
+
+    // Legacy system: if you die with significant wealth, leave an inheritance
+    const netWorth = life.money || 0;
+    if (netWorth > 50000) {
+      const inheritanceRate = netWorth >= 5_000_000 ? 0.15 : netWorth >= 1_000_000 ? 0.10 : netWorth >= 100000 ? 0.05 : 0.02;
+      const inheritance = Math.min(Math.round(netWorth * inheritanceRate), 500000);
+      const smarts = Math.min(life.stats?.smarts || 0, 80);
+      const legacy = {
+        fromName: life.name,
+        fromFlag: life.flag,
+        inheritance,
+        smartsBonus: Math.floor(smarts * 0.1),
+        timestamp: Date.now(),
+      };
+      localStorage.setItem(LEGACY_KEY, JSON.stringify(legacy));
+    }
+
     return next;
   } catch {
     return [];
@@ -503,6 +527,11 @@ export const useGameStore = create((set, get) => ({
     const fatherName = generatePersonName({ countryName: char.country });
     const startingMoney = Math.floor(Math.random() * 500);
 
+    // Apply legacy bonus from previous life
+    const legacy = getStoredLegacy();
+    const legacyMoney = (legacy && (Date.now() - legacy.timestamp) < 86400000 * 30) ? (legacy.inheritance || 0) : 0;
+    const legacySmarts = (legacy && (Date.now() - legacy.timestamp) < 86400000 * 30) ? (legacy.smartsBonus || 0) : 0;
+
     // Apply trait stat bonuses
     const traitStatMod = selectedTraits.reduce((acc, tid) => {
       const t = CHARACTER_TRAITS.find(t => t.id === tid);
@@ -518,10 +547,10 @@ export const useGameStore = create((set, get) => ({
     const baseStats = {
       health: 100,
       happiness: 40 + Math.floor(Math.random() * 30),
-      smarts: 40 + Math.floor(Math.random() * 30),
+      smarts: 40 + Math.floor(Math.random() * 30) + legacySmarts,
       looks: 40 + Math.floor(Math.random() * 40),
     };
-    const startMoney = startingMoney + traitMoneyBonus;
+    const startMoney = startingMoney + traitMoneyBonus + legacyMoney;
 
     const fresh = {
       ...DEFAULT_STATE,
@@ -531,6 +560,7 @@ export const useGameStore = create((set, get) => ({
       flag: char.flag,
       gender: char.gender,
       traits: selectedTraits,
+      legacyInheritance: legacyMoney > 0 ? { amount: legacyMoney, fromName: legacy?.fromName, fromFlag: legacy?.fromFlag } : null,
       stats: {
         health: clamped(baseStats.health + (traitStatMod.health || 0)),
         happiness: clamped(baseStats.happiness + (traitStatMod.happiness || 0)),
