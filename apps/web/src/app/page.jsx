@@ -3079,6 +3079,12 @@ function CharacterSidebar({ tab, onSelect, onSave, onLoad }) {
   const netWorth = useGameStore((s) => s.netWorth);
   const relationship = useGameStore((s) => s.relationship);
   const traits = useGameStore((s) => s.traits) || [];
+  const godModeEnabled = useGameStore((s) => s.godModeEnabled);
+  const enableGodMode = useGameStore((s) => s.enableGodMode);
+  const godModeEditStat = useGameStore((s) => s.godModeEditStat);
+  const applyTransactionGod = useGameStore((s) => s.applyTransaction);
+  const [portraitClicks, setPortraitClicks] = useState(0);
+  const [showGodMode, setShowGodMode] = useState(false);
   const [hoveredTab, setHoveredTab] = useState(null);
   const HEADER_DARK = "#3A1018";
   return (
@@ -3090,7 +3096,14 @@ function CharacterSidebar({ tab, onSelect, onSave, onLoad }) {
           <span style={{ fontSize: 15, fontWeight: 800, color: CREAM, fontFamily: '"Cormorant Garamond", serif', letterSpacing: "0.04em" }}>Another Life</span>
         </div>
         <div style={{ display: "flex", justifyContent: "center", marginBottom: 10 }}>
-          <Portrait seed={name} age={age} size={80} />
+          <div onClick={() => {
+            const newCount = portraitClicks + 1;
+            setPortraitClicks(newCount);
+            if (newCount >= 5 && !godModeEnabled) { enableGodMode?.(); setShowGodMode(true); }
+            if (newCount >= 5 && godModeEnabled) setShowGodMode(!showGodMode);
+          }} style={{ cursor: "pointer" }}>
+            <Portrait seed={name} age={age} size={80} />
+          </div>
         </div>
         <div style={{ fontSize: 18, fontWeight: 800, color: CREAM, fontFamily: '"Cormorant Garamond", serif', lineHeight: 1.2 }}>{name} {flag}</div>
         <div style={{ fontSize: 12, color: "rgba(245,240,232,0.65)", marginTop: 3, marginBottom: 8 }}>{country} · {relationship}</div>
@@ -3174,6 +3187,34 @@ function CharacterSidebar({ tab, onSelect, onSave, onLoad }) {
           );
         })}
       </nav>
+
+      {/* God Mode Panel */}
+      {godModeEnabled && showGodMode && (
+        <div style={{ background: "#0D0D0D", border: "1px solid #FFD700", borderRadius: 12, padding: 12, marginBottom: 8 }}>
+          <div style={{ color: "#FFD700", fontFamily: "monospace", fontSize: 11, fontWeight: 700, marginBottom: 10, letterSpacing: 2 }}>⚡ GOD MODE</div>
+          {[
+            { key: "health", emoji: "❤️", color: STAT_HEALTH },
+            { key: "happiness", emoji: "😄", color: STAT_HAPPY },
+            { key: "smarts", emoji: "🧠", color: STAT_SMARTS },
+            { key: "looks", emoji: "✨", color: STAT_LOOKS },
+          ].map(({ key, emoji, color }) => (
+            <div key={key} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
+              <span style={{ fontSize: 12, width: 16 }}>{emoji}</span>
+              <input type="range" min="0" max="100" value={stats[key] || 0}
+                onChange={(e) => godModeEditStat?.(key, parseInt(e.target.value))}
+                style={{ flex: 1, accentColor: color, height: 4 }} />
+              <span style={{ fontSize: 11, color: "#FFD700", fontFamily: "monospace", width: 24, textAlign: "right" }}>{Math.round(stats[key] || 0)}</span>
+            </div>
+          ))}
+          <div style={{ marginTop: 8, display: "flex", gap: 6 }}>
+            {[1000, 10000, 100000].map(amt => (
+              <button key={amt} onClick={() => applyTransactionGod?.(-amt, {}, `⚡ God Mode: +${fmt(amt)}`)} style={{ flex: 1, padding: "4px", borderRadius: 6, fontSize: 10, fontWeight: 700, background: "#FFD70020", color: "#FFD700", border: "1px solid #FFD700", cursor: "pointer" }}>
+                +{fmt(amt)}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Save/Load pinned to bottom */}
       <div style={{ display: "flex", gap: 8, marginTop: "auto", paddingTop: 8 }}>

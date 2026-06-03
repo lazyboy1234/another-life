@@ -173,6 +173,16 @@ const SLICE_DEFAULT_STATE = {
   proHobbyFame: 0,
   proHobbyEventLog: [],
   proHobbyAnnualIncome: 0,
+  // Time Mechanics
+  timeMachineCharges: 0,
+  timeMachineUnlimited: false,
+  snapshots: [],
+  saveSlots: [],
+  currentSlotId: null,
+  generationCount: 0,
+  generationUnlimited: false,
+  godModeEnabled: false,
+  goldenPassport: false,
 };
 
 const DEFAULT_STATE = {
