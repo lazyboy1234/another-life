@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { OrnamentDivider, CornerOrnaments, Portrait, EventScene, SectionIllustration, GoldRule, Tombstone, OpenBook, Trophy, QuillPen, Hourglass, Crown, CompassRose, HeartLocket, CoinStack, PageBorder } from "./Illustrations";
 import { useGameStore, CAREER_LEVELS, EDUCATION_LEVELS, RELATIONSHIP_STATUS, CHARACTER_TRAITS, loadArchive } from "./store/gameStore";
+import { COUNTRIES } from "./data/names";
 import { JOBS, EDUCATION_LEVELS as EDU_LEVELS_LIST } from "./systems/career";
 import { CRIMES, ESCAPE_METHODS, GANGS } from "./systems/crime";
 import { MIND_BODY_ACTIVITIES, NIGHTLIFE, VACATIONS, PLASTIC_SURGERY, HOBBIES } from "./systems/activities";
@@ -581,7 +582,7 @@ function AchievementsPanel() {
   );
 }
 
-function LifeMainPanel({ mobile }) {
+function LifeMainPanel({ mobile, showAlert }) {
   const age = useGameStore((s) => s.age);
   const name = useGameStore((s) => s.name);
   const flag = useGameStore((s) => s.flag);
@@ -594,6 +595,8 @@ function LifeMainPanel({ mobile }) {
   const lifeMoments = useGameStore((s) => s.lifeMoments);
   const eventLog = useGameStore((s) => s.eventLog);
   const traits = useGameStore((s) => s.traits) || [];
+  const emigrate = useGameStore((s) => s.emigrate);
+  const [showEmigrate, setShowEmigrate] = useState(false);
 
   const [archive] = useState(() => loadArchive());
 
@@ -663,6 +666,33 @@ function LifeMainPanel({ mobile }) {
               <span style={{ color: TEXT_MUTED, fontSize: 11 }}>Age {m.age}</span>
             </div>
           ))}
+        </SectionCard>
+      )}
+
+      {age >= 18 && (
+        <SectionCard title="✈️ Emigrate">
+          <div style={{ color: TEXT_BODY, fontSize: 13, marginBottom: 10 }}>
+            Currently in: {flag} {country}
+          </div>
+          {!showEmigrate ? (
+            <ActionBtn label="Move to Another Country" onClick={() => setShowEmigrate(true)} color={STAT_SMARTS} />
+          ) : (
+            <div>
+              <div style={{ color: TEXT_MUTED, fontSize: 12, marginBottom: 8 }}>Choose a destination (costs $5K–$10K):</div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 6, maxHeight: 160, overflowY: "auto" }}>
+                {COUNTRIES.filter(c => c.name !== country).slice(0, 20).map(c => (
+                  <button key={c.name} onClick={() => {
+                    const res = emigrate?.(c.name, c.flag, COUNTRIES.map(x => x.name));
+                    if (res) { showAlert?.({ ok: res.ok, title: "Emigration", outcome: res.outcome, emoji: c.flag }); }
+                    setShowEmigrate(false);
+                  }} style={{ padding: "4px 10px", borderRadius: 20, fontSize: 12, cursor: "pointer", background: CARD_WHITE, border: `1px solid ${CARD_BORDER}`, color: TEXT_DARK, fontWeight: 500 }}>
+                    {c.flag} {c.name}
+                  </button>
+                ))}
+              </div>
+              <button onClick={() => setShowEmigrate(false)} style={{ marginTop: 8, background: "none", border: "none", color: TEXT_MUTED, fontSize: 12, cursor: "pointer" }}>Cancel</button>
+            </div>
+          )}
         </SectionCard>
       )}
 
@@ -3852,7 +3882,7 @@ export default function AnotherLife() {
           {tab === "achievements" && <AchievementsPanel />}
           {tab === "life" && (
             <div>
-              <LifeMainPanel mobile={mobile} />
+              <LifeMainPanel mobile={mobile} showAlert={showAlert} />
               <div style={{ textAlign: "center", margin: "24px 0" }}>
                 <button onClick={handleAgeUp} style={{ background: MAROON, border: "none", borderRadius: 50, padding: mobile ? "14px 32px" : "16px 48px", color: CREAM, fontSize: mobile ? 16 : 20, fontWeight: 700, cursor: "pointer", boxShadow: "0 4px 16px rgba(92,32,40,0.25)", animation: "btn-pulse 2s infinite" }}>⚡ Age +1</button>
               </div>
