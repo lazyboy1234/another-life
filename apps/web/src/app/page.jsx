@@ -947,6 +947,12 @@ function RelationshipsPanel({ showAlert }) {
   const children = useGameStore((s) => s.children) || [];
   const friends = useGameStore((s) => s.friends) || [];
   const interactPartner = useGameStore((s) => s.interactPartner);
+  const goOnDate = useGameStore((s) => s.goOnDate);
+  const askToBePartner = useGameStore((s) => s.askToBePartner);
+  const getEngaged = useGameStore((s) => s.getEngaged);
+  const planWedding = useGameStore((s) => s.planWedding);
+  const breakup = useGameStore((s) => s.breakup);
+  const engagedId = useGameStore((s) => s.engagedId);
 
   const [selectedPerson, setSelectedPerson] = useState(null);
   const marriage_prenupTier = useGameStore((s) => s.marriage_prenupTier) || "none";
@@ -986,11 +992,28 @@ function RelationshipsPanel({ showAlert }) {
 
       {partner && (
         <SectionCard title={`💕 ${partner.name} (${status})`}>
-          <div style={{ color: TEXT_BODY, fontSize: 13, marginBottom: 8 }}>Mood: {Math.round(partner.mood || 0)}%</div>
+          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 10 }}>
+            <div>
+              <div style={{ color: TEXT_DARK, fontWeight: 600, fontSize: 14 }}>{partner.name}</div>
+              <div style={{ color: TEXT_MUTED, fontSize: 12 }}>Mood: {Math.round(partner.mood || 0)}% · Met at {partner.ageMet ? `age ${partner.ageMet}` : "some point"}</div>
+            </div>
+            <div style={{ width: 48, height: 48, borderRadius: "50%", background: `${STAT_LOOKS}20`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22 }}>
+              {status === "Married 💍" ? "💍" : status === "Dating" ? "💕" : "💑"}
+            </div>
+          </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-            {PARTNER_ACTIONS.map((a) => (
+            {datingId && !marriedTo && !engagedId && <>
+              <ActionBtn label="Go on Date" onClick={() => showAlert(goOnDate?.(partner.id || datingId))} small />
+              <ActionBtn label="Propose" onClick={() => { const res = askToBePartner?.(partner.id || datingId); showAlert(res); }} small color={STAT_LOOKS} />
+            </>}
+            {engagedId && !marriedTo && <>
+              <ActionBtn label="Plan Wedding" onClick={() => { const res = planWedding?.(partner.id || engagedId, 10000); showAlert(res); }} small color={STAT_LOOKS} />
+              <ActionBtn label="Get Engaged Gift" onClick={() => showAlert(getEngaged?.(partner.id || engagedId, "silver"))} small color={GOLD} />
+            </>}
+            {PARTNER_ACTIONS.filter(a => !["propose","breakup"].includes(a)).map((a) => (
               <ActionBtn key={a} label={a} onClick={() => showAlert(interactPartner?.(a))} small />
             ))}
+            {datingId && !marriedTo && <ActionBtn label="Break Up" onClick={() => { const res = breakup?.(partner.id || datingId); showAlert(res); }} color={STAT_HEALTH} secondary small />}
           </div>
         </SectionCard>
       )}
