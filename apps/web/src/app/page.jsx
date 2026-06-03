@@ -2906,7 +2906,15 @@ function RecapScreen({ onPlayAgain, mobile }) {
   const choiceCount = useGameStore((s) => s.choiceCount);
   const wealth = useGameStore((s) => s.wealth);
   const traits = useGameStore((s) => s.traits) || [];
+  const children = useGameStore((s) => s.children) || [];
+  const lifeMoments = useGameStore((s) => s.lifeMoments) || [];
+  const socialAccounts = useGameStore((s) => s.socialAccounts) || {};
+  const specialCareerCurrent = useGameStore((s) => s.specialCareerCurrent);
+  const specialCareerIsActive = useGameStore((s) => s.specialCareerIsActive);
   const [copied, setCopied] = useState(false);
+
+  const totalFollowers = Object.values(socialAccounts).reduce((sum, a) => sum + (a.followers || 0), 0);
+  const legacyAmount = money >= 50000 ? Math.min(Math.round(money * (money >= 5_000_000 ? 0.15 : money >= 1_000_000 ? 0.10 : money >= 100000 ? 0.05 : 0.02)), 500000) : 0;
 
   const avgStat = Math.round((stats.health + stats.happiness + stats.smarts + stats.looks) / 4);
   const verdict = avgStat >= 80 ? { label: "Legendary Life", color: STAT_SMARTS, emoji: "🌟" } : avgStat >= 65 ? { label: "Great Life", color: SUCCESS_GREEN, emoji: "⭐" } : avgStat >= 50 ? { label: "Decent Life", color: MAROON, emoji: "✨" } : avgStat >= 35 ? { label: "Rough Life", color: WARN_AMBER, emoji: "⚡" } : { label: "Brutal Life", color: STAT_HEALTH, emoji: "💀" };
@@ -2998,6 +3006,37 @@ function RecapScreen({ onPlayAgain, mobile }) {
           </div>
         );
       })()}
+
+      {/* Special career achievement */}
+      {specialCareerIsActive && specialCareerCurrent && (
+        <div style={{ background: `${WARN_AMBER}12`, border: `1px solid ${WARN_AMBER}`, borderRadius: 14, padding: 16, marginBottom: 14, textAlign: "center" }}>
+          <div style={{ fontSize: 28 }}>{specialCareerCurrent.emoji}</div>
+          <div style={{ fontWeight: 700, fontSize: 15, color: WARN_AMBER, fontFamily: '"Cormorant Garamond", serif' }}>{specialCareerCurrent.title}</div>
+          <div style={{ fontSize: 12, color: TEXT_MUTED, marginTop: 4 }}>Special career pursued this life</div>
+        </div>
+      )}
+
+      {/* Social media legacy */}
+      {totalFollowers >= 10000 && (
+        <div style={{ background: `${STAT_LOOKS}12`, border: `1px solid ${STAT_LOOKS}`, borderRadius: 14, padding: 14, marginBottom: 14, display: "flex", alignItems: "center", gap: 12 }}>
+          <span style={{ fontSize: 28 }}>📱</span>
+          <div>
+            <div style={{ fontWeight: 700, fontSize: 14, color: STAT_LOOKS }}>Social Media Legacy</div>
+            <div style={{ fontSize: 12, color: TEXT_MUTED }}>
+              {totalFollowers >= 1_000_000 ? `${(totalFollowers/1_000_000).toFixed(1)}M` : `${(totalFollowers/1000).toFixed(1)}K`} total followers across {Object.keys(socialAccounts).length} platforms
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Legacy inheritance preview */}
+      {legacyAmount > 0 && (
+        <div style={{ background: `${GOLD}12`, border: `1px solid ${GOLD}`, borderRadius: 14, padding: 16, marginBottom: 14, textAlign: "center" }}>
+          <div style={{ color: GOLD, fontWeight: 700, fontSize: 14, marginBottom: 4 }}>💰 Legacy Left Behind</div>
+          <div style={{ fontSize: 22, fontWeight: 800, color: TEXT_DARK, fontFamily: '"Cormorant Garamond", serif' }}>{fmt(legacyAmount)}</div>
+          <div style={{ fontSize: 12, color: TEXT_MUTED, marginTop: 4 }}>Your next character inherits this as starting wealth</div>
+        </div>
+      )}
 
       <div style={{ textAlign: "center", paddingBottom: 32 }}>
         <button onClick={onPlayAgain} style={{ width: "100%", background: MAROON, border: "none", borderRadius: 50, padding: "16px 48px", color: CREAM, fontSize: 17, fontWeight: 700, cursor: "pointer", boxShadow: "0 4px 16px rgba(92,32,40,0.25)", marginBottom: 12 }}>🔁 Start Another Life</button>
