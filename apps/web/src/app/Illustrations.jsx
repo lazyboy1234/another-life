@@ -94,7 +94,7 @@ const HAIR_PATHS = {
 export function Portrait({ seed = "luna", age = 8, size = 168, skinTone = null, overrideHair = null, overrideShirt = null }) {
   const h = hash(String(seed));
   const skinTones = ["#F0CFA9", "#E0B080", "#9C6840", "#F4D8B5", "#C68A5C"];
-  const hairColors = ["#2A1810", "#4A2818", "#7C4A22", "#B8854A", "#D9A86B", "#5C1E12", "#1A1A1A", "#7A5C3A"];
+  const hairColors = ["#2A1810", "#4A2818", "#663D1C", "#5B4124", "#56422A", "#5C1E12", "#1A1A1A", "#574229"];
   const bgColors = ["#3A2E22", "#1F2E2A", "#2E1F2E", "#2A2218", "#1F2A36", "#1E1E2A"];
   const shirtColors = ["#1E2D4A", "#3A1520", "#162A1E", "#252530", "#2E2544", "#3A2A0A", "#4A3010", "#1A2A3A"];
   const onesieColors = ["#2A4A7A", "#6A2A3A", "#2A5A4A", "#3A3A6A", "#5A3A2A", "#2A5A2A"];
@@ -112,7 +112,7 @@ export function Portrait({ seed = "luna", age = 8, size = 168, skinTone = null, 
   const elder = age > 50;
   const HY = baby ? 78 : 82, HR = baby ? 46 : 48;
   const greyHair = elder && rnd(h, 15) > 0.35;
-  const HC = greyHair ? "#B0A8A0" : hairColor;
+  const HC = greyHair ? "#4A4540" : hairColor;
 
   return (
     <svg width={size} height={size * 1.2} viewBox="0 0 200 240" style={{ display: "block", margin: "0 auto", borderRadius: 8, border: `2.5px solid ${GOLD_DEEP}`, boxShadow: "0 8px 28px rgba(30,10,5,0.5)" }}>
@@ -144,8 +144,16 @@ export function Portrait({ seed = "luna", age = 8, size = 168, skinTone = null, 
       {/* ── Clothing ── */}
       {!baby && (
         <>
-          {/* Wide shoulder/arm skin base — spans shirt width so no background gap in shoulder area */}
-          <path d="M20 240 L28 154 Q56 143 100 142 Q144 143 172 154 L180 240 Z" fill={skin} opacity="0.88" />
+          {/* Shoulder/arm skin base — narrowed for shirts with tight shoulder slopes (9,10,11,13) to avoid skin gap in armpit crease; wide for sleeveless (8,12) arms */}
+          {(shirtStyle === 9 || shirtStyle === 10 || shirtStyle === 11) && (
+            <path d="M20 240 L42 160 Q56 148 100 147 Q144 148 158 160 L180 240 Z" fill={skin} opacity="0.88" />
+          )}
+          {shirtStyle === 13 && (
+            <path d="M20 240 L44 160 Q58 147 100 146 Q142 147 156 160 L180 240 Z" fill={skin} opacity="0.88" />
+          )}
+          {(shirtStyle !== 9 && shirtStyle !== 10 && shirtStyle !== 11 && shirtStyle !== 13) && (
+            <path d="M20 240 L28 154 Q56 143 100 142 Q144 143 172 154 L180 240 Z" fill={skin} opacity="0.88" />
+          )}
           {shirtStyle === 0 && (
             <g transform="scale(0.7576)"><g transform="translate(0,170)">
               <path d={SHIRT_PATHS.vneck} fill={`url(#shirtG-${h})`} />
@@ -196,11 +204,14 @@ export function Portrait({ seed = "luna", age = 8, size = 168, skinTone = null, 
               <polygon points="132,62 138,75 152,75 141,84 145,97 132,89 119,97 123,84 112,75 126,75" fill="white" opacity="0.25" />
             </g></g>
           )}
-          {/* Tank top — wide straps, sleeveless */}
+          {/* Tank top — wide straps, sleeveless; tapered arm shape avoids flat-slab appearance */}
           {shirtStyle === 8 && <>
             <path d="M52 240 L60 158 L74 146 L126 146 L140 158 L148 240 Z" fill={`url(#shirtG-${h})`} />
             <path d="M74 146 L70 130 L84 136 L84 146 Z" fill={`url(#shirtG-${h})`} />
             <path d="M126 146 L130 130 L116 136 L116 146 Z" fill={`url(#shirtG-${h})`} />
+            {/* Arm shaping — taper the exposed skin columns with a skin-matching overlay so arms look rounded */}
+            <path d="M20 240 L28 154 L38 148 L38 240 Z" fill={skin} opacity="0.88" />
+            <path d="M180 240 L172 154 L162 148 L162 240 Z" fill={skin} opacity="0.88" />
           </>}
           {/* Turtleneck — wide body + tall folded collar */}
           {shirtStyle === 9 && <>
@@ -226,12 +237,15 @@ export function Portrait({ seed = "luna", age = 8, size = 168, skinTone = null, 
             <line x1="100" y1="152" x2="100" y2="180" stroke="white" strokeWidth="1.5" opacity="0.25" />
             {[156,164,172].map(y => <circle key={y} cx="100" cy={y} r="1.8" fill="white" opacity="0.35" />)}
           </>}
-          {/* Jersey — sleeveless, number, side stripes */}
+          {/* Jersey — sleeveless, number, side stripes; tapered arm shape avoids flat-slab appearance */}
           {shirtStyle === 12 && <>
             <path d="M54 240 L60 158 L76 146 L124 146 L140 158 L146 240 Z" fill={`url(#shirtG-${h})`} />
             <path d="M54 240 L60 158 L72 154 L72 240 Z" fill="white" opacity="0.28" />
             <path d="M146 240 L140 158 L128 154 L128 240 Z" fill="white" opacity="0.28" />
             <text x="100" y="204" textAnchor="middle" fill="white" fontSize="34" fontWeight="bold" opacity="0.6" fontFamily="serif">23</text>
+            {/* Arm shaping overlays — taper exposed skin to rounded limb silhouette */}
+            <path d="M20 240 L28 154 L40 150 L40 240 Z" fill={skin} opacity="0.88" />
+            <path d="M180 240 L172 154 L160 150 L160 240 Z" fill={skin} opacity="0.88" />
           </>}
           {/* Military jacket — lapels, epaulettes, cargo pockets, medals */}
           {shirtStyle === 13 && <>
@@ -269,12 +283,12 @@ export function Portrait({ seed = "luna", age = 8, size = 168, skinTone = null, 
           // Long bob (avataaars LongHairBob, inner translate 39,19)
           case 1: return <g transform="translate(0,14) scale(0.7576)"><g transform="translate(39,19)"><path d={HAIR_PATHS.bob} fill={C} /></g></g>;
           // Afro (custom) — wide dome ending at forehead, not covering eyes
-          case 2: return <path d={`M${100-HR+4},${HY-HR+14} C${100-HR-26},${HY-HR-10} ${100-HR+2},${HY-HR-38} 100,${HY-HR-40} C${100+HR-2},${HY-HR-38} ${100+HR+26},${HY-HR-10} ${100+HR-4},${HY-HR+14} Q100,${HY-HR+20} ${100-HR+4},${HY-HR+14} Z`} fill={C} />;
+          // Apex lowered to HY-HR-26 (y=8 with HY=82,HR=48) to stay inside viewport; base raised to HY-HR+18 to meet head surface
+          case 2: return <path d={`M${100-HR+4},${HY-HR+18} C${100-HR-20},${HY-HR-4} ${100-HR+2},${HY-HR-22} 100,${HY-HR-26} C${100+HR-2},${HY-HR-22} ${100+HR+20},${HY-HR-4} ${100+HR-4},${HY-HR+18} Q100,${HY-HR+26} ${100-HR+4},${HY-HR+18} Z`} fill={C} />;
           // Short wave (avataaars ShortHairShortWaved)
           case 3: return <g transform="translate(0,14) scale(0.7576)"><path d={HAIR_PATHS.shortWaved} fill={C} /></g>;
-          // Caesar cut (avataaars ShortHairTheCaesar, inner translate 75,34)
-          // translate(75,24) not (75,34): brings cap top from y=40.5 to y=32.9, covering head top at y=34
-          case 4: return <g transform="translate(0,14) scale(0.7576)"><g transform="translate(75,24)"><path d={HAIR_PATHS.caesar} fill={C} /></g></g>;
+          // Caesar cut — direct flat-cap path, same coord system as other custom cuts
+          case 4: return <path d={`M${100-HR+4},${HY-HR+20} C${100-HR-8},${HY-HR+4} ${100-8},${HY-HR-8} 100,${HY-HR-10} C${100+8},${HY-HR-8} ${100+HR+8},${HY-HR+4} ${100+HR-4},${HY-HR+20} Q100,${HY-HR+28} ${100-HR+4},${HY-HR+20} Z`} fill={C} />;
           // Mohawk (custom) — wide central strip, shaved sides implied
           case 5: return <path d={`M${100-14},${HY-HR+10} C${100-16},${HY-HR-8} ${100-10},${HY-HR-28} 100,${HY-HR-40} C${100+10},${HY-HR-28} ${100+16},${HY-HR-8} ${100+14},${HY-HR+10} C${100+8},${HY-HR+18} ${100-8},${HY-HR+18} Z`} fill={C} />;
           // Long straight (avataaars LongHairStraight, inner translate 59,18)
@@ -289,13 +303,45 @@ export function Portrait({ seed = "luna", age = 8, size = 168, skinTone = null, 
           case 10: return <><path d={`M${100-HR+12},${HY-HR+14} Q${100-20},${HY-HR-4} ${100-6},${HY-HR-20} Q100,${HY-HR-26} ${100+6},${HY-HR-20} Q${100+20},${HY-HR-4} ${100+HR-12},${HY-HR+14} Q100,${HY-HR+22} ${100-HR+12},${HY-HR+14} Z`} fill={C} /><circle cx="100" cy={HY-HR-28} r="20" fill={C} /></>;
           // Undercut (custom) — long top only, shaved sides implied
           case 11: return <path d={`M${100-18},${HY-HR+10} C${100-22},${HY-HR-8} ${100-14},${HY-HR-30} 100,${HY-HR-34} C${100+14},${HY-HR-30} ${100+22},${HY-HR-8} ${100+18},${HY-HR+10} C${100+10},${HY-HR+20} ${100-10},${HY-HR+20} Z`} fill={C} />;
-          // Loose curls (custom)
-          case 12: return <path d={`M${100-HR-6},${HY+10} C${100-HR-14},${HY-HR+8} ${100-HR},${HY-HR-24} ${100-4},${HY-HR-28} Q100,${HY-HR-32} ${100+4},${HY-HR-28} C${100+HR},${HY-HR-24} ${100+HR+14},${HY-HR+8} ${100+HR+6},${HY+10} C${100+HR+14},${HY+24} ${100+HR+10},${HY+44} ${100+HR+2},${HY+52} Q100,${HY+58} ${100-HR-2},${HY+52} C${100-HR-10},${HY+44} ${100-HR-14},${HY+24} ${100-HR-6},${HY+10}`} fill={C} />;
-          // Braids (custom)
-          case 13: return <><path d={`M${100-HR-3},${HY+10} C${100-HR-8},${HY-HR+4} ${100-HR+3},${HY-HR-16} 100,${HY-HR-18} C${100+HR-3},${HY-HR-16} ${100+HR+8},${HY-HR+4} ${100+HR+3},${HY+10} L${100+HR+5},178 Q100,188 ${100-HR-5},178 Z`} fill={C} /><path d={`M${100-14},${HY-HR+4} Q${100-8},${HY} ${100-12},${HY+20} M100,${HY-HR} Q100,${HY+4} 100,${HY+20} M${100+14},${HY-HR+4} Q${100+8},${HY} ${100+12},${HY+20}`} stroke={C} strokeWidth="2" fill="none" opacity="0.4" /></>;
-          // Double buns (custom)
-          // Closed connecting shapes replace the open compound path that rendered incorrectly
-          case 14: return <><path d={`M${100-HR+6},${HY+10} Q${100-HR-2},${HY-HR+14} ${100-36},${HY-HR+2} L${100-20},${HY-HR-2} Q${100-20},${HY-HR+14} ${100-14},${HY+12} Z`} fill={C} /><path d={`M${100+HR-6},${HY+10} Q${100+HR+2},${HY-HR+14} ${100+36},${HY-HR+2} L${100+20},${HY-HR-2} Q${100+20},${HY-HR+14} ${100+14},${HY+12} Z`} fill={C} /><circle cx={100-28} cy={HY-HR-10} r="16" fill={C} /><circle cx={100+28} cy={HY-HR-10} r="16" fill={C} /></>;
+          // Loose curls (custom) — side-only arcs leave face visible
+          case 12: return (
+            <>
+              {/* Left curl mass — exterior of left side only */}
+              <path d={`M${100-HR-6},${HY+10} C${100-HR-14},${HY-HR+8} ${100-HR+2},${HY-HR-18} ${100-10},${HY-HR-20} Q${100-4},${HY-HR-24} 100,${HY-HR-24} L100,${HY-HR-12} C${100-8},${HY-HR-12} ${100-HR+8},${HY-HR+4} ${100-HR-2},${HY+16} C${100-HR-6},${HY+28} ${100-HR-8},${HY+44} ${100-HR},${HY+52} Q${100-HR+4},${HY+56} ${100-HR},${HY+52} Z`} fill={C} />
+              {/* Right curl mass */}
+              <path d={`M${100+HR+6},${HY+10} C${100+HR+14},${HY-HR+8} ${100+HR-2},${HY-HR-18} ${100+10},${HY-HR-20} Q${100+4},${HY-HR-24} 100,${HY-HR-24} L100,${HY-HR-12} C${100+8},${HY-HR-12} ${100+HR-8},${HY-HR+4} ${100+HR+2},${HY+16} C${100+HR+6},${HY+28} ${100+HR+8},${HY+44} ${100+HR},${HY+52} Q${100+HR-4},${HY+56} ${100+HR},${HY+52} Z`} fill={C} />
+              {/* Top cap connecting the two sides */}
+              <path d={`M${100-10},${HY-HR-20} C${100-HR+6},${HY-HR-16} ${100-HR+4},${HY-HR+6} ${100-HR+6},${HY+10} Q100,${HY-HR-4} ${100+HR-6},${HY+10} C${100+HR-4},${HY-HR+6} ${100+HR-6},${HY-HR-16} ${100+10},${HY-HR-20} Q100,${HY-HR-28} ${100-10},${HY-HR-20} Z`} fill={C} />
+            </>
+          );
+          // Braids (custom) — scalp cap only, face not covered; falling braid tails on sides
+          case 13: return (
+            <>
+              {/* Scalp cap — top half of head only, closes back through top of head so face is not filled */}
+              <path d={`M${100-HR-3},${HY+10} C${100-HR-8},${HY-HR+4} ${100-HR+3},${HY-HR-16} 100,${HY-HR-18} C${100+HR-3},${HY-HR-16} ${100+HR+8},${HY-HR+4} ${100+HR+3},${HY+10} Q${100+HR},${HY+4} 100,${HY+2} Q${100-HR},${HY+4} ${100-HR-3},${HY+10} Z`} fill={C} />
+              {/* Left braid tail */}
+              <rect x={100-HR-6} y={HY+8} width="14" height="70" rx="7" fill={C} />
+              {/* Right braid tail */}
+              <rect x={100+HR-8} y={HY+8} width="14" height="70" rx="7" fill={C} />
+              {/* Braid texture lines */}
+              <path d={`M${100-14},${HY-HR+4} Q${100-8},${HY} ${100-12},${HY+20} M100,${HY-HR} Q100,${HY+4} 100,${HY+20} M${100+14},${HY-HR+4} Q${100+8},${HY} ${100+12},${HY+20}`} stroke={C} strokeWidth="2" fill="none" opacity="0.4" />
+            </>
+          );
+          // Double buns (custom) — center bridge closes scalp gap between the two sweeps
+          case 14: return (
+            <>
+              {/* Left sweep */}
+              <path d={`M${100-HR+6},${HY+10} Q${100-HR-2},${HY-HR+14} ${100-36},${HY-HR+2} L${100-20},${HY-HR-2} Q${100-20},${HY-HR+14} ${100-14},${HY+12} Z`} fill={C} />
+              {/* Right sweep */}
+              <path d={`M${100+HR-6},${HY+10} Q${100+HR+2},${HY-HR+14} ${100+36},${HY-HR+2} L${100+20},${HY-HR-2} Q${100+20},${HY-HR+14} ${100+14},${HY+12} Z`} fill={C} />
+              {/* Center scalp bridge — fills the 28px gap between sweeps */}
+              <rect x={100-14} y={HY-HR} width="28" height="16" rx="8" fill={C} />
+              {/* Left bun circle */}
+              <circle cx={100-28} cy={HY-HR-10} r="16" fill={C} />
+              {/* Right bun circle */}
+              <circle cx={100+28} cy={HY-HR-10} r="16" fill={C} />
+            </>
+          );
           default: return <g transform="translate(0,14) scale(0.7576)"><path d={HAIR_PATHS.shortFlat} fill={C} /></g>;
         }
       })()}
