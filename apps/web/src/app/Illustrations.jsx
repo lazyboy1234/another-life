@@ -51,64 +51,295 @@ export function CornerOrnaments() {
   );
 }
 
-function hash(s) {
+export function hash(s) {
   let h = 2166136261;
   for (let i = 0; i < String(s).length; i++) {
     h = (h ^ String(s).charCodeAt(i)) * 16777619 >>> 0;
   }
   return h;
 }
-function rnd(seed, salt = 0) {
+export function rnd(seed, salt = 0) {
   const x = Math.sin((seed + salt) * 9999) * 10000;
   return x - Math.floor(x);
 }
 
-export function Portrait({ seed = "luna", age = 8, size = 168 }) {
+// Avatar path data from fangpenlin/avataaars (MIT License)
+// https://github.com/fangpenlin/avataaars — coordinate system 264×280
+// Shirts: local frame y:0–110 inside translate(0,170); rendered with scale(0.7576) > translate(0,170)
+// Hair: full 264×280 canvas; rendered with translate(0,14) scale(0.7576)
+const SHIRT_PATHS = {
+  vneck: "M171.319631,29.9364358 C205.706337,35.3665707 232,65.13854 232,101.051724 L232,110 L32,110 L32,101.051724 C32,65.1380521 58.2943778,35.3657617 92.6817711,29.9362145 C93.5835973,35.0053598 96.116393,39.8238432 100.236125,43.5389794 L129.321203,69.7676333 C130.843316,71.1402598 133.156684,71.1402598 134.678797,69.7676333 L163.763875,43.5389794 C168.414164,38.7873666 170.517305,34.4520434 171.319628,29.9364354 Z",
+  blazerL: "M68.784807,1.12 C30.512317,2.80 0,34.36 0,73.05 L0,82 L69.36,82 C65.96,69.92 64,55.71 64,40.5 C64,26.17 65.74,12.73 68.784807,1.12 Z",
+  blazerR: "M131.638323,82 L200,82 L200,73.05 C200,34.71 170.02,3.36 132.23,1.17 C135.27,12.77 137,26.19 137,40.5 C137,55.71 135.04,69.92 131.638323,82 Z",
+  blazerWL: "M69,0 C65,19.33 66.67,46.67 74,82 L58,82 L44,46 L50,37 L44,31 L63,1 C65.03,0.37 67.03,0.04 69,0 Z",
+  blazerWR: "M151,0 C147,19.33 148.67,46.67 156,82 L140,82 L126,46 L132,37 L126,31 L145,1 C147.03,0.37 149.03,0.04 151,0 Z",
+  crewNeck: "M165.960472,29.2949161 C202.936473,32.3249982 232,63.2942856 232,101.051724 L232,110 L32,110 L32,101.051724 C32,62.9525631 61.591985,31.7649812 99.0454063,29.2195264 C99.0152598,29.5931145 99,29.9692272 99,30.3476251 C99,42.2107177 113.998461,51.8276544 132.5,51.8276544 C151.001539,51.8276544 166,42.2107177 166,30.3476251 C166,29.9946691 165.986723,29.6437014 165.960472,29.2949161 Z",
+  scoopNeck: "M181.544255,32.3304167 C210.784209,41.4878872 232,68.7921987 232,101.051724 L232,110 L32,110 L32,101.051724 C32,68.3969699 53.7388273,40.8195914 83.5340368,32.0020332 C83.182234,33.4201865 83,34.8712315 83,36.3476251 C83,52.6289957 105.161905,65.8276544 132.5,65.8276544 C159.838095,65.8276544 182,52.6289957 182,36.3476251 C182,34.9849859 181.844766,33.6439396 181.544255,32.3304167 Z",
+  hoodie: "M108,13.0708856 C90.0813006,15.075938 76.2798424,20.5518341 76.004203,34.6449676 C50.1464329,45.5680933 32,71.1646257 32,100.999485 L32,110 L232,110 L232,100.999485 C232,71.1646257 213.853567,45.5680933 187.995797,34.6449832 C187.720158,20.5518341 173.918699,15.075938 156,13.0708856 L156,32 C156,45.254834 145.254834,56 132,56 C118.745166,56 108,45.254834 108,32 Z",
+  collarSweater: "M105.192402,29.0517235 L104,29.0517235 C64.235498,29.0517235 32,61.2872215 32,101.051724 L32,110 L232,110 L232,101.051724 C232,61.2872215 199.764502,29.0517235 160,29.0517235 L158.807598,29.0517235 C158.934638,30.0353144 159,31.0364513 159,32.0517235 C159,45.8588423 146.911688,57.0517235 132,57.0517235 C117.088312,57.0517235 105,45.8588423 105,32.0517235 C105,31.0364513 105.065362,30.0353144 105.192402,29.0517235 Z",
+  overall: "M94,29.6883435 L94,74 L170,74 L170,29.6883435 C179.362956,30.9893126 188.149952,34.0907916 196.00002,38.6318143 L196,110 L68,110 L68,38.6318027 C75.8500482,34.0907916 84.6370437,30.9893126 94,29.6883435 Z",
+  graphicShirt: "M165.624032,29.2681342 C202.760022,32.1373245 232,63.1798426 232,101.051724 L232,110 L32,110 L32,101.051724 C32,62.8348009 61.7752018,31.5722494 99.3929298,29.1967444 C99.1342224,30.2735458 99,31.3767131 99,32.5 C99,44.3741221 113.998461,54 132.5,54 C151.001539,54 166,44.3741221 166,32.5 C166,31.4015235 165.871641,30.3222877 165.624025,29.2681336 Z",
+};
+
+const HAIR_PATHS = {
+  shortFlat: "M180.14998,39.9204083 C177.390206,37.1003988 174.185913,34.7068297 171.069252,32.3065503 C170.381566,31.777442 169.682843,31.2610833 169.010544,30.7118441 C168.857687,30.5870323 167.291999,29.4657388 167.104691,29.0530544 C166.653816,28.0602634 166.915042,28.8332916 166.977255,27.6485857 C167.055857,26.150508 170.11064,21.9193194 167.831176,20.9490079 C166.828413,20.522232 165.039628,21.6579526 164.077671,22.0330592 C162.196235,22.7671676 160.291721,23.3932399 158.346734,23.9330847 C159.278588,22.0763407 161.055333,18.3594977 157.71591,19.3543018 C155.114345,20.1293431 152.690052,22.1219709 150.075777,23.0594018 C150.940735,21.6415124 154.399901,17.2479341 151.274209,17.0023366 C150.301549,16.925839 147.471201,18.7503735 146.423952,19.1395717 C143.287223,20.3054888 140.083264,21.0590571 136.789999,21.6525844 C125.59203,23.6707114 112.497238,23.0953019 102.1368,28.1934632 C94.1494796,32.1236942 86.262502,38.2220278 81.648386,45.987539 C77.2011742,53.472559 75.537818,61.6641751 74.6069673,70.2412987 C73.9239644,76.535909 73.8684412,83.0425652 74.1878671,89.3599905 C74.2922241,91.4297869 74.5250203,100.970847 77.5319724,98.0813859 C79.0300967,96.641688 79.019059,90.8282073 79.3963495,88.8604076 C80.1472513,84.9452748 80.870057,81.0126951 82.122006,77.2227096 C84.3282191,70.5439339 86.9307879,63.4296587 92.4269209,58.8297383 C95.9539853,55.8782066 98.4307906,51.8889248 101.806002,48.9112229 C103.322188,47.5738572 102.165231,47.7130963 104.602902,47.888571 C106.240504,48.006337 107.885464,48.0512961 109.52641,48.0942421 C113.322394,48.1928837 117.124399,48.16772 120.921387,48.1811407 C128.56821,48.208653 136.179243,48.316689 143.818708,47.9164188 C147.213653,47.7385955 150.617965,47.6423024 154.00388,47.3282597 C155.895349,47.152785 159.251496,45.9405668 160.808488,46.8669256 C162.233362,47.7144383 163.71309,50.4817719 164.736257,51.615144 C167.153525,54.2935659 170.035717,56.3392052 172.862385,58.5354911 C178.756547,63.114945 181.732392,68.8666908 183.522515,76.023241 C185.305949,83.1532854 184.805905,89.76815 187.013456,96.78479 C187.401784,98.0184813 188.428965,100.14498 189.695296,98.2389151 C189.930434,97.8849461 189.869559,95.9390277 189.869559,94.819339 C189.869559,90.2995934 191.014141,86.9083772 190.999758,82.3591197 C190.943566,68.5271489 190.49637,50.4908308 180.14998,39.9204083 Z",
+  caesar: "M1,64 C1.34685629,65.488448 2.67275588,65.2226722 3,64 C2.53726005,62.445722 6.29594493,35.2480719 16,28 C19.618222,25.4833872 39.0082164,23.2319099 58.3126144,23.245568 C77.4086061,23.2590787 96.4208396,25.5105561 100,28 C109.704055,35.2480719 113.46274,62.445722 113,64 C113.327244,65.2226722 114.653144,65.488448 115,64 C115.719178,53.7019177 115,0.274362825 58,1 C1,1.72563718 0.280821545,53.7019177 1,64 Z",
+  frizzle: "M90.9102919,55.3613196 L175.085702,55.3613196 C193.333279,44.8338001 196.759397,26.1510357 183.849606,9.92600089 C180.635746,5.88682054 175.085702,21.6755614 158.028596,22.6504878 C140.97149,23.6254143 142.608865,16.3498661 124.45759,19.0739248 C106.306316,21.7979835 108.311575,36.37843 96.4671989,39.8768239 C88.5709482,42.2090865 86.7186458,47.370585 90.9102919,55.3613196 Z",
+  shortWaved: "M183.679824,38.9488198 C189.086072,33.9985622 190.387393,23.9615454 187.317704,17.4493246 C183.549263,9.45385312 175.901319,8.45217737 168.572342,11.9686703 C161.664469,15.2835661 155.515175,16.3878671 147.950196,14.7817319 C140.691624,13.2406923 133.805566,10.5226172 126.303388,10.0762471 C113.978028,9.34292483 102.003367,13.914565 93.6031232,23.1292512 C92.0003538,24.8871655 90.7089493,26.8971594 89.4882796,28.9343872 C88.5115454,30.5644351 87.4105298,32.3133822 86.9950459,34.1921885 C86.7973853,35.0855929 87.165272,37.2898774 86.7203704,38.0218712 C86.2391099,38.8123183 84.4244668,39.5373375 83.6510124,40.1238625 C82.0842713,41.3125222 80.7267597,42.6539573 79.4713836,44.1710842 C76.8052796,47.3926541 75.3376994,50.7577001 74.1034777,54.7428152 C70.0005333,67.9877849 69.6528094,83.7412616 74.9569218,96.7467724 C75.6639385,98.4811062 77.8550622,102.098564 79.1431613,98.3847912 C79.3976741,97.6508047 78.8086588,95.1907873 78.8099809,94.4501584 C78.8146084,91.7300906 80.3160587,73.7213568 86.857084,63.6330196 C88.9862338,60.3491948 98.8298903,48.0522456 100.840541,47.9536058 C101.9058,49.6464245 112.720532,60.4624529 140.783385,59.1948919 C153.445253,58.6229725 163.18265,52.9341181 165.520833,50.4680909 C166.549375,56.0008881 178.51323,64.2839965 180.33625,67.6921976 C185.602529,77.5376948 186.770677,97.9957204 188.780988,97.9573368 C190.791299,97.9189532 192.234429,92.7197798 192.647929,91.7270713 C195.719601,84.351669 196.242509,75.0948338 195.914948,67.1684434 C195.487565,56.9663626 191.276535,45.9419513 183.679824,38.9488198 Z",
+  bob: "M38,79.3595521 L38,111 C38,133.339168 51.0804213,152.623239 70,161.610951 L70,174.74565 C50.3625813,177.434228 34.6409914,182.163507 23.3845374,181.000327 C9.16164761,179.530612 1.49623627,150.795665 1,126 C0.382878875,95.1640258 29.3189583,30.7950013 40,18 C47.9231015,8.50878211 69.6952966,0.550643437 94.0001685,1 C118.30504,1.44935656 140.861928,6.81215989 149.000169,17 C161.324059,32.4276364 186.868727,91.0786423 187.000169,126 C187.093514,150.800049 177.46255,175.65995 164.000169,177 C152.920532,178.102871 137.475571,175.511343 118,173.997342 L118,161.610951 C136.919579,152.623239 150,133.339168 150,111 L150,82.9882378 C140.478735,78.1305678 131.863294,72.248172 124.153679,65.3410505 C127.362309,70.6368571 130.848786,75.1475352 134.61311,78.8730846 C107.596314,71.2928169 86.1055278,58.4501118 70.1407506,40.3449693 C62.1597317,56.8095313 51.4461487,69.8143919 38.0000014,79.3595511 Z",
+  bun: "M114.939716,28.3372418 C113.953527,28.5587334 112.985531,28.7906134 112.036894,29.0299707 C96.9448338,32.8379559 88.0168242,43.6513048 80.3566792,59.6480618 C76.5956048,67.5028569 74.3660182,76.7914798 74.0230569,85.4813651 C73.8884429,88.8932666 74.3484305,92.415154 75.267729,95.7003546 C75.6049405,96.9061873 77.4232441,101.086987 77.9224658,97.70885 C78.0885348,96.584253 77.4804043,95.0327505 77.4215529,93.8376154 C77.3444374,92.2693977 77.4273028,90.6807875 77.5341822,89.1149098 C77.7340739,86.1874141 78.2559568,83.3154127 79.1847257,80.524647 C80.5119249,76.5367405 82.2013644,72.212859 84.7874413,68.8480942 C91.1883705,60.5205939 95.7648164,43.2055199 133,41.6707324 C170.235184,40.1359449 181.748751,67.461069 185.182761,73.3006826 C189.2479,80.2147477 187.37751,88.7073939 188.619138,96.2008069 C189.091302,99.05041 190.164155,98.986558 190.751315,96.4378281 C191.748406,92.1082634 192.219217,87.6102098 191.901961,83.1592929 C191.183568,73.1114668 187.496636,46.7057251 167.308863,35.006118 C161.866498,31.8520537 156.438352,29.6874962 151.116597,28.2827668 C154.176091,25.3110645 156,21.5675963 156,17.5 C156,7.83501688 145.702549,0 133,0 C120.297451,0 110,7.83501688 110,17.5 C110,21.5924906 111.846303,25.3568736 114.939716,28.3372418 Z",
+  longStraight: "M133.506381,81.3351151 C137.363649,83.3307002 140,87.3574737 140,92 L140,105 C140,111.018625 135.569129,116.002364 129.791419,116.867187 C128.048193,137.114792 115.530782,154.282984 98,162.610951 L98,181 L102,181 C119.490913,181 135.525121,187.236892 148,197.608051 L148,74 C148,53.5654643 139.717268,35.0654643 126.325902,21.6740982 C112.934536,8.28273213 94.4345357,0 74,0 C33.1309285,0 0,33.1309285 0,74 L0,257.716445 C13.5691766,255.775526 24,244.105888 24,230 L24,184.423101 C30.9346808,182.200199 38.3271796,181 46,181 L50,181 L50,162.610951 C38.7726252,157.277407 29.6015372,148.317951 24,137.245847 L24,75.2659587 C33.1467898,72.2910056 42.777598,68.0170651 52.3415164,62.4953343 C67.7445474,53.6023901 80.4313947,42.9409152 89.0661426,32.3970356 C90.8310687,37.5951441 93.1752556,42.8009742 96.1104311,47.8848473 C104.877881,63.0705152 117.224186,74.2337047 130,79.9170491 L130,80.1659169 Z",
+};
+
+export function Portrait({ seed = "luna", age = 8, size = 168, skinTone = null, overrideHair = null, overrideShirt = null }) {
   const h = hash(String(seed));
   const skinTones = ["#F0CFA9", "#E0B080", "#9C6840", "#F4D8B5", "#C68A5C"];
-  const hairColors = ["#2A1810", "#4A2818", "#7C4A22", "#B8854A", "#D9A86B", "#5C1E12"];
-  const bgColors = ["#3A2E22", "#1F2E2A", "#2E1F2E", "#2A2218", "#1F2A36"];
+  const hairColors = ["#2A1810", "#4A2818", "#7C4A22", "#B8854A", "#D9A86B", "#5C1E12", "#1A1A1A", "#7A5C3A"];
+  const bgColors = ["#3A2E22", "#1F2E2A", "#2E1F2E", "#2A2218", "#1F2A36", "#1E1E2A"];
+  const shirtColors = ["#1E2D4A", "#3A1520", "#162A1E", "#252530", "#2E2544", "#3A2A0A", "#4A3010", "#1A2A3A"];
+  const onesieColors = ["#2A4A7A", "#6A2A3A", "#2A5A4A", "#3A3A6A", "#5A3A2A", "#2A5A2A"];
 
-  const skin = skinTones[Math.floor(rnd(h, 1) * skinTones.length)];
-  const hairColor = hairColors[Math.floor(rnd(h, 2) * hairColors.length)];
+  const skin = skinTone || skinTones[Math.floor(rnd(h, 1) * skinTones.length)];
   const bg = bgColors[Math.floor(rnd(h, 3) * bgColors.length)];
   const eyeColor = ["#4A3520", "#2E4A6E", "#3E5E3A", "#5C2A1A"][Math.floor(rnd(h, 7) * 4)];
+  const onesieColor = onesieColors[Math.floor(rnd(h, 11) * onesieColors.length)];
+  const hairStyle = overrideHair !== null ? overrideHair : Math.floor(rnd(h, 9) * 15);
+  const shirtStyle = overrideShirt !== null ? overrideShirt : Math.floor(rnd(h, 10) * 14);
+  const hairColor = overrideHair !== null ? hairColors[overrideHair % hairColors.length] : hairColors[Math.floor(rnd(h, 2) * hairColors.length)];
+  const shirtColor = overrideShirt !== null ? shirtColors[overrideShirt % shirtColors.length] : shirtColors[Math.floor(rnd(h, 8) * shirtColors.length)];
 
   const baby = age <= 2;
   const elder = age > 50;
-  const headY = baby ? 88 : 78;
-  const headR = baby ? 56 : 50;
+  const HY = baby ? 78 : 82, HR = baby ? 46 : 48;
+  const greyHair = elder && rnd(h, 15) > 0.35;
+  const HC = greyHair ? "#B0A8A0" : hairColor;
 
   return (
-    <svg width={size} height={size * 1.2} viewBox="0 0 200 240" style={{ display: "block", margin: "0 auto", borderRadius: 6, border: `3px solid ${GOLD_DEEP}`, boxShadow: "0 8px 24px rgba(60,30,10,0.35)" }}>
+    <svg width={size} height={size * 1.2} viewBox="0 0 200 240" style={{ display: "block", margin: "0 auto", borderRadius: 8, border: `2.5px solid ${GOLD_DEEP}`, boxShadow: "0 8px 28px rgba(30,10,5,0.5)" }}>
       <defs>
-        <radialGradient id={`bgGrad-${h}`} cx="50%" cy="40%" r="70%">
-          <stop offset="0%" stopColor={bg} stopOpacity="0.8" />
-          <stop offset="100%" stopColor="#0a0805" />
+        <radialGradient id={`bgGrad-${h}`} cx="50%" cy="28%" r="72%">
+          <stop offset="0%" stopColor={bg} stopOpacity="0.92" />
+          <stop offset="100%" stopColor="#030101" />
         </radialGradient>
+        <linearGradient id={`shirtG-${h}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={shirtColor} />
+          <stop offset="100%" stopColor={shirtColor} stopOpacity="0.6" />
+        </linearGradient>
       </defs>
+
+      {/* Background */}
       <rect width="200" height="240" fill={`url(#bgGrad-${h})`} />
-      {!baby && <ellipse cx="100" cy={195} rx={55} ry={45} fill={elder ? "#D4A574" : "#4A3520"} />}
-      <circle cx="100" cy={headY} r={headR} fill={skin} />
-      {!baby && <path d={`M${100 - headR + 5} ${headY - 10} Q100 ${headY - headR - 15} ${100 + headR - 5} ${headY - 10}`} fill={hairColor} />}
+
+      {/* ── Baby body / onesie ── */}
       {baby && (
-        <g>
-          <circle cx="88" cy={headY - 20} r="4" fill={hairColor} opacity="0.6" />
-          <circle cx="100" cy={headY - 24} r="5" fill={hairColor} opacity="0.7" />
-          <circle cx="112" cy={headY - 20} r="4" fill={hairColor} opacity="0.6" />
+        <>
+          <path d={`M52 240 L62 148 Q100 160 138 148 L148 240 Z`} fill={onesieColor} />
+          <ellipse cx="100" cy="150" rx="38" ry="10" fill={onesieColor} />
+          <circle cx="100" cy="183" r="4.5" fill="white" opacity="0.55" />
+          <circle cx="100" cy="206" r="4.5" fill="white" opacity="0.55" />
+          <circle cx="100" cy="229" r="4.5" fill="white" opacity="0.55" />
+        </>
+      )}
+
+      {/* ── Clothing ── */}
+      {!baby && (
+        <>
+          {/* Wide shoulder/arm skin base — spans shirt width so no background gap in shoulder area */}
+          <path d="M20 240 L28 154 Q56 143 100 142 Q144 143 172 154 L180 240 Z" fill={skin} opacity="0.88" />
+          {shirtStyle === 0 && (
+            <g transform="scale(0.7576)"><g transform="translate(0,170)">
+              <path d={SHIRT_PATHS.vneck} fill={`url(#shirtG-${h})`} />
+            </g></g>
+          )}
+          {shirtStyle === 1 && (
+            <g transform="scale(0.7576)"><g transform="translate(0,170)"><g transform="translate(32,28)">
+              <path d={SHIRT_PATHS.blazerL} fill={`url(#shirtG-${h})`} />
+              <path d={SHIRT_PATHS.blazerR} fill={`url(#shirtG-${h})`} />
+              <path d={SHIRT_PATHS.blazerWL} fill={shirtColor} opacity="0.9" />
+              <path d={SHIRT_PATHS.blazerWR} fill={shirtColor} opacity="0.9" transform="translate(141,41) scale(-1,1) translate(-141,-41)" />
+              <path d="M149,58 L158.56,50.83 C160,49.75 162,49.77 163.41,50.88 L170,56 L149,58 Z" fill="#E8DCC8" opacity="0.8" />
+            </g></g></g>
+          )}
+          {shirtStyle === 2 && (
+            <g transform="scale(0.7576)"><g transform="translate(0,170)">
+              <path d={SHIRT_PATHS.crewNeck} fill={`url(#shirtG-${h})`} />
+            </g></g>
+          )}
+          {shirtStyle === 3 && (
+            <g transform="scale(0.7576)"><g transform="translate(0,170)">
+              <path d={SHIRT_PATHS.scoopNeck} fill={`url(#shirtG-${h})`} />
+            </g></g>
+          )}
+          {shirtStyle === 4 && (
+            <g transform="scale(0.7576)"><g transform="translate(0,170)">
+              <path d={SHIRT_PATHS.hoodie} fill={`url(#shirtG-${h})`} />
+              <line x1="132" y1="56" x2="118" y2="110" stroke="white" strokeWidth="2" opacity="0.12" />
+              <line x1="132" y1="56" x2="146" y2="110" stroke="white" strokeWidth="2" opacity="0.12" />
+            </g></g>
+          )}
+          {shirtStyle === 5 && (
+            <g transform="scale(0.7576)"><g transform="translate(0,170)">
+              <path d={SHIRT_PATHS.collarSweater} fill={`url(#shirtG-${h})`} />
+              <path d="M115,29 Q132,22 149,29" fill="none" stroke={shirtColor} strokeWidth="6" strokeLinecap="round" opacity="0.6" />
+            </g></g>
+          )}
+          {shirtStyle === 6 && (
+            <g transform="scale(0.7576)"><g transform="translate(0,170)">
+              <path d={SHIRT_PATHS.overall} fill={`url(#shirtG-${h})`} />
+              <circle cx="81" cy="83" r="5" fill="white" opacity="0.5" />
+              <circle cx="183" cy="83" r="5" fill="white" opacity="0.5" />
+            </g></g>
+          )}
+          {shirtStyle === 7 && (
+            <g transform="scale(0.7576)"><g transform="translate(0,170)">
+              <path d={SHIRT_PATHS.graphicShirt} fill={`url(#shirtG-${h})`} />
+              <polygon points="132,62 138,75 152,75 141,84 145,97 132,89 119,97 123,84 112,75 126,75" fill="white" opacity="0.25" />
+            </g></g>
+          )}
+          {/* Tank top — wide straps, sleeveless */}
+          {shirtStyle === 8 && <>
+            <path d="M52 240 L60 158 L74 146 L126 146 L140 158 L148 240 Z" fill={`url(#shirtG-${h})`} />
+            <path d="M74 146 L70 130 L84 136 L84 146 Z" fill={`url(#shirtG-${h})`} />
+            <path d="M126 146 L130 130 L116 136 L116 146 Z" fill={`url(#shirtG-${h})`} />
+          </>}
+          {/* Turtleneck — wide body + tall folded collar */}
+          {shirtStyle === 9 && <>
+            <path d="M18 240 L30 160 Q56 148 82 146 L118 146 Q144 148 170 160 L182 240 Z" fill={`url(#shirtG-${h})`} />
+            <path d="M82 146 L80 124 Q100 118 120 124 L118 146 Z" fill={shirtColor} />
+            <path d="M83 138 L81 126 Q100 121 119 126 L117 138 Z" fill={shirtColor} opacity="0.6" />
+          </>}
+          {/* Suit — dress shirt base + blazer lapels + tie */}
+          {shirtStyle === 10 && <>
+            <path d="M18 240 L30 160 Q56 148 82 146 L118 146 Q144 148 170 160 L182 240 Z" fill="#E8E4DC" />
+            <path d="M82 146 L54 172 L46 240 L18 240 L30 160 Q56 148 82 146 Z" fill={`url(#shirtG-${h})`} />
+            <path d="M118 146 L146 172 L154 240 L182 240 L170 160 Q144 148 118 146 Z" fill={`url(#shirtG-${h})`} />
+            <path d="M82 146 L70 160 L84 170 L92 157 Z" fill="#F0ECE4" opacity="0.9" />
+            <path d="M118 146 L130 160 L116 170 L108 157 Z" fill="#F0ECE4" opacity="0.9" />
+            <path d="M96 157 L104 157 L106 186 L100 193 L94 186 Z" fill="#8B1A1A" opacity="0.85" />
+            {[168,180,192].map(y => <circle key={y} cx="100" cy={y} r="2" fill="#A89878" opacity="0.5" />)}
+          </>}
+          {/* Polo — body + fold-down collar + placket buttons */}
+          {shirtStyle === 11 && <>
+            <path d="M18 240 L30 160 Q56 148 82 146 L118 146 Q144 148 170 160 L182 240 Z" fill={`url(#shirtG-${h})`} />
+            <path d="M83 146 L78 135 L88 140 L100 137 L100 152 Z" fill={shirtColor} opacity="0.88" />
+            <path d="M117 146 L122 135 L112 140 L100 137 L100 152 Z" fill={shirtColor} opacity="0.88" />
+            <line x1="100" y1="152" x2="100" y2="180" stroke="white" strokeWidth="1.5" opacity="0.25" />
+            {[156,164,172].map(y => <circle key={y} cx="100" cy={y} r="1.8" fill="white" opacity="0.35" />)}
+          </>}
+          {/* Jersey — sleeveless, number, side stripes */}
+          {shirtStyle === 12 && <>
+            <path d="M54 240 L60 158 L76 146 L124 146 L140 158 L146 240 Z" fill={`url(#shirtG-${h})`} />
+            <path d="M54 240 L60 158 L72 154 L72 240 Z" fill="white" opacity="0.28" />
+            <path d="M146 240 L140 158 L128 154 L128 240 Z" fill="white" opacity="0.28" />
+            <text x="100" y="204" textAnchor="middle" fill="white" fontSize="34" fontWeight="bold" opacity="0.6" fontFamily="serif">23</text>
+          </>}
+          {/* Military jacket — lapels, epaulettes, cargo pockets, medals */}
+          {shirtStyle === 13 && <>
+            <path d="M18 240 L30 158 Q55 146 80 144 L120 144 Q145 146 170 158 L182 240 Z" fill={`url(#shirtG-${h})`} />
+            <path d="M80 144 L70 158 L84 168 L92 155 Z" fill={shirtColor} opacity="0.85" />
+            <path d="M120 144 L130 158 L116 168 L108 155 Z" fill={shirtColor} opacity="0.85" />
+            <rect x="60" y="147" width="18" height="7" fill={shirtColor} opacity="0.75" rx="2" />
+            <rect x="122" y="147" width="18" height="7" fill={shirtColor} opacity="0.75" rx="2" />
+            <rect x="68" y="168" width="24" height="19" fill={shirtColor} opacity="0.4" rx="2" />
+            <rect x="108" y="168" width="24" height="19" fill={shirtColor} opacity="0.4" rx="2" />
+            {[176,186,196].map(y => <circle key={y} cx="92" cy={y} r="2.5" fill="#D4A820" opacity="0.7" />)}
+          </>}
+        </>
+      )}
+
+      {/* Bottom fill: avataaars shirts end at y≈212; extend to portrait bottom, width matches skin base */}
+      {!baby && shirtStyle <= 7 && (
+        <rect x="20" y="207" width="160" height="33" fill={`url(#shirtG-${h})`} />
+      )}
+
+      {/* ── Neck ── */}
+      {!baby && (
+        <path d={`M88,${HY+HR-8} Q100,${HY+HR+2} 112,${HY+HR-8} L114,150 Q100,154 86,150 Z`} fill={skin} />
+      )}
+
+      {/* ── Head ── */}
+      <circle cx="100" cy={HY} r={HR} fill={skin} />
+
+      {/* ── Hair — avataaars paths (MIT) scaled to 200×240 canvas ── */}
+      {!baby && (() => {
+        const C = HC;
+        switch (hairStyle) {
+          // Flat top fade (avataaars ShortHairShortFlat)
+          case 0: return <g transform="translate(0,14) scale(0.7576)"><path d={HAIR_PATHS.shortFlat} fill={C} /></g>;
+          // Long bob (avataaars LongHairBob, inner translate 39,19)
+          case 1: return <g transform="translate(0,14) scale(0.7576)"><g transform="translate(39,19)"><path d={HAIR_PATHS.bob} fill={C} /></g></g>;
+          // Afro (custom) — wide dome ending at forehead, not covering eyes
+          case 2: return <path d={`M${100-HR+4},${HY-HR+14} C${100-HR-26},${HY-HR-10} ${100-HR+2},${HY-HR-38} 100,${HY-HR-40} C${100+HR-2},${HY-HR-38} ${100+HR+26},${HY-HR-10} ${100+HR-4},${HY-HR+14} Q100,${HY-HR+20} ${100-HR+4},${HY-HR+14} Z`} fill={C} />;
+          // Short wave (avataaars ShortHairShortWaved)
+          case 3: return <g transform="translate(0,14) scale(0.7576)"><path d={HAIR_PATHS.shortWaved} fill={C} /></g>;
+          // Caesar cut (avataaars ShortHairTheCaesar, inner translate 75,34)
+          // translate(75,24) not (75,34): brings cap top from y=40.5 to y=32.9, covering head top at y=34
+          case 4: return <g transform="translate(0,14) scale(0.7576)"><g transform="translate(75,24)"><path d={HAIR_PATHS.caesar} fill={C} /></g></g>;
+          // Mohawk (custom) — wide central strip, shaved sides implied
+          case 5: return <path d={`M${100-14},${HY-HR+10} C${100-16},${HY-HR-8} ${100-10},${HY-HR-28} 100,${HY-HR-40} C${100+10},${HY-HR-28} ${100+16},${HY-HR-8} ${100+14},${HY-HR+10} C${100+8},${HY-HR+18} ${100-8},${HY-HR+18} Z`} fill={C} />;
+          // Long straight (avataaars LongHairStraight, inner translate 59,18)
+          case 6: return <g transform="translate(0,14) scale(0.7576)"><g transform="translate(59,18)"><path d={HAIR_PATHS.longStraight} fill={C} /></g></g>;
+          // Top bun (avataaars LongHairBun)
+          case 7: return <g transform="translate(0,14) scale(0.7576)"><path d={HAIR_PATHS.bun} fill={C} /></g>;
+          // Frizzle (avataaars ShortHairFrizzle)
+          case 8: return <g transform="translate(0,14) scale(0.7576)"><path d={HAIR_PATHS.frizzle} fill={C} /></g>;
+          // Pixie (custom) — short all-around cap ending above brows
+          case 9: return <path d={`M${100-HR+8},${HY-HR+12} C${100-HR+2},${HY-HR-6} ${100-14},${HY-HR-20} 100,${HY-HR-22} C${100+14},${HY-HR-20} ${100+HR-2},${HY-HR-6} ${100+HR-8},${HY-HR+12} Q100,${HY-HR+22} ${100-HR+8},${HY-HR+12} Z`} fill={C} />;
+          // High bun (custom) — side sweeps + round bun circle on top
+          case 10: return <><path d={`M${100-HR+12},${HY-HR+14} Q${100-20},${HY-HR-4} ${100-6},${HY-HR-20} Q100,${HY-HR-26} ${100+6},${HY-HR-20} Q${100+20},${HY-HR-4} ${100+HR-12},${HY-HR+14} Q100,${HY-HR+22} ${100-HR+12},${HY-HR+14} Z`} fill={C} /><circle cx="100" cy={HY-HR-28} r="20" fill={C} /></>;
+          // Undercut (custom) — long top only, shaved sides implied
+          case 11: return <path d={`M${100-18},${HY-HR+10} C${100-22},${HY-HR-8} ${100-14},${HY-HR-30} 100,${HY-HR-34} C${100+14},${HY-HR-30} ${100+22},${HY-HR-8} ${100+18},${HY-HR+10} C${100+10},${HY-HR+20} ${100-10},${HY-HR+20} Z`} fill={C} />;
+          // Loose curls (custom)
+          case 12: return <path d={`M${100-HR-6},${HY+10} C${100-HR-14},${HY-HR+8} ${100-HR},${HY-HR-24} ${100-4},${HY-HR-28} Q100,${HY-HR-32} ${100+4},${HY-HR-28} C${100+HR},${HY-HR-24} ${100+HR+14},${HY-HR+8} ${100+HR+6},${HY+10} C${100+HR+14},${HY+24} ${100+HR+10},${HY+44} ${100+HR+2},${HY+52} Q100,${HY+58} ${100-HR-2},${HY+52} C${100-HR-10},${HY+44} ${100-HR-14},${HY+24} ${100-HR-6},${HY+10}`} fill={C} />;
+          // Braids (custom)
+          case 13: return <><path d={`M${100-HR-3},${HY+10} C${100-HR-8},${HY-HR+4} ${100-HR+3},${HY-HR-16} 100,${HY-HR-18} C${100+HR-3},${HY-HR-16} ${100+HR+8},${HY-HR+4} ${100+HR+3},${HY+10} L${100+HR+5},178 Q100,188 ${100-HR-5},178 Z`} fill={C} /><path d={`M${100-14},${HY-HR+4} Q${100-8},${HY} ${100-12},${HY+20} M100,${HY-HR} Q100,${HY+4} 100,${HY+20} M${100+14},${HY-HR+4} Q${100+8},${HY} ${100+12},${HY+20}`} stroke={C} strokeWidth="2" fill="none" opacity="0.4" /></>;
+          // Double buns (custom)
+          // Closed connecting shapes replace the open compound path that rendered incorrectly
+          case 14: return <><path d={`M${100-HR+6},${HY+10} Q${100-HR-2},${HY-HR+14} ${100-36},${HY-HR+2} L${100-20},${HY-HR-2} Q${100-20},${HY-HR+14} ${100-14},${HY+12} Z`} fill={C} /><path d={`M${100+HR-6},${HY+10} Q${100+HR+2},${HY-HR+14} ${100+36},${HY-HR+2} L${100+20},${HY-HR-2} Q${100+20},${HY-HR+14} ${100+14},${HY+12} Z`} fill={C} /><circle cx={100-28} cy={HY-HR-10} r="16" fill={C} /><circle cx={100+28} cy={HY-HR-10} r="16" fill={C} /></>;
+          default: return <g transform="translate(0,14) scale(0.7576)"><path d={HAIR_PATHS.shortFlat} fill={C} /></g>;
+        }
+      })()}
+      {baby && (
+        <g stroke={hairColor} strokeWidth="3" fill="none" strokeLinecap="round">
+          <path d={`M90,${HY-HR+2} Q86,${HY-HR-12} 91,${HY-HR-20}`} />
+          <path d={`M100,${HY-HR} Q100,${HY-HR-16} 100,${HY-HR-24}`} />
+          <path d={`M110,${HY-HR+2} Q114,${HY-HR-12} 109,${HY-HR-20}`} />
         </g>
       )}
-      <circle cx="88" cy={headY - 4} r={baby ? 6 : 5} fill="white" />
-      <circle cx="112" cy={headY - 4} r={baby ? 6 : 5} fill="white" />
-      <circle cx="88" cy={headY - 4} r={baby ? 3.5 : 3} fill={eyeColor} />
-      <circle cx="112" cy={headY - 4} r={baby ? 3.5 : 3} fill={eyeColor} />
-      <circle cx="78" cy={headY + 8} r="8" fill="#E8A090" opacity="0.25" />
-      <circle cx="122" cy={headY + 8} r="8" fill="#E8A090" opacity="0.25" />
-      <path d={`M92 ${headY + 16} Q100 ${headY + 22} 108 ${headY + 16}`} stroke={INK_SOFT} strokeWidth="1.5" fill="none" />
+
+      {/* ── Brows ── */}
+      {!baby && (
+        <g stroke={hairColor} strokeWidth="1.6" strokeLinecap="round" fill="none" opacity="0.9">
+          <path d={`M81,${HY-14} Q87,${HY-17} 93,${HY-14}`} />
+          <path d={`M107,${HY-14} Q113,${HY-17} 119,${HY-14}`} />
+        </g>
+      )}
+
+      {/* ── Eyes ── */}
+      <ellipse cx="87" cy={HY-5} rx={baby?7:5.5} ry={baby?6:4.5} fill="white" />
+      <ellipse cx="113" cy={HY-5} rx={baby?7:5.5} ry={baby?6:4.5} fill="white" />
+      <circle cx="87" cy={HY-5} r={baby?4:3} fill={eyeColor} />
+      <circle cx="113" cy={HY-5} r={baby?4:3} fill={eyeColor} />
+      <circle cx="88.5" cy={HY-6.5} r={baby?1.5:1} fill="white" opacity="0.8" />
+      <circle cx="114.5" cy={HY-6.5} r={baby?1.5:1} fill="white" opacity="0.8" />
+
+      {/* ── Nose ── */}
+      <path d={`M97,${HY+5} Q100,${HY+12} 103,${HY+5}`} stroke={INK_MUTED} strokeWidth="1.2" fill="none" opacity="0.5" />
+
+      {/* ── Cheeks ── */}
+      <circle cx="76" cy={HY+10} r="9" fill="#E88888" opacity="0.14" />
+      <circle cx="124" cy={HY+10} r="9" fill="#E88888" opacity="0.14" />
+
+      {/* ── Mouth ── */}
+      <path d={`M91,${HY+20} Q100,${HY+27} 109,${HY+20}`} stroke={INK_SOFT} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+
+      {/* ── Elder lines ── */}
       {elder && (
-        <g stroke={INK_MUTED} strokeWidth="0.5" opacity="0.4">
-          <path d={`M82 ${headY - 14} Q88 ${headY - 16} 94 ${headY - 14}`} fill="none" />
-          <path d={`M106 ${headY - 14} Q112 ${headY - 16} 118 ${headY - 14}`} fill="none" />
+        <g stroke={INK_MUTED} strokeWidth="0.7" opacity="0.38" fill="none">
+          <path d={`M88,${HY+22} Q91,${HY+26} 94,${HY+22}`} />
+          <path d={`M106,${HY+22} Q109,${HY+26} 112,${HY+22}`} />
+          <path d={`M80,${HY-2} Q77,${HY+5} 80,${HY+11}`} />
+          <path d={`M120,${HY-2} Q123,${HY+5} 120,${HY+11}`} />
         </g>
       )}
     </svg>
